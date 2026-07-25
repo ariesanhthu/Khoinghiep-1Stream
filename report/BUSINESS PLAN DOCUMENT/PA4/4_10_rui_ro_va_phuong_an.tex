@@ -1,0 +1,26 @@
+\subsection{Rủi ro chính và phương án giảm thiểu rủi ro}
+Dựa trên đặc thù mô hình phát triển phần mềm công nghệ AI, dự án đã xác định các rủi ro trọng yếu và đề ra chiến lược quản trị rủi ro cụ thể nhằm đảm bảo vận hành an toàn và bảo vệ nguồn vốn đầu tư:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.3\textwidth}|p{0.11\textwidth}|p{0.48\textwidth}|}
+        \hline
+        \textbf{Rủi ro / Vấn đề} & \textbf{Khả năng xảy ra} & \textbf{Phương án giảm thiểu (Mitigation)} \\
+        \hline
+        \textbf{Chi phí thuê máy chủ và GPU cao:} Việc lưu trữ và chạy các mô hình AI tạo video, hình ảnh trên Cloud/GPU tạo ra chi phí cố định tương đối lớn trước khi sản phẩm đạt quy mô đủ rộng. & Cao & 
+        - Triển khai theo giai đoạn: duy trì các dịch vụ cơ bản trên VPS/CPU; chỉ thuê GPU chuyên dụng cho các tác vụ nặng như gen video, lip-sync và render. \newline
+        - Tối ưu hóa hệ thống bằng cách bổ sung hàng đợi công việc (job queue), xử lý bất đồng bộ (async processing) và render hàng loạt nhằm giảm thời gian GPU nhàn rỗi. \\
+        \hline
+        \textbf{Thiếu đồng nhất Video và phụ thuộc dữ liệu đầu vào:} Video/hình ảnh đầu vào của người dùng kém chất lượng có thể gây biến dạng khuôn mặt hoặc sai lệch chuyển động trong AI Video. & Cao & 
+        - Bổ sung kiểm duyệt đầu vào: yêu cầu hình ảnh khuôn mặt nhìn thẳng, ánh sáng tốt, khẩu hình miệng rõ ràng và video tham chiếu ổn định. \newline
+        - Thực hiện các bước kiểm tra tiền xử lý (pre-checks) tự động như nhận diện khuôn mặt và kiểm tra độ phân giải. \newline
+        - Cho phép người dùng chỉnh sửa giữa chừng, chỉ cần tạo lại những phần bị lỗi thay vì phải chạy lại toàn bộ quy trình sinh video. \\
+        \hline
+        \textbf{Rủi ro về chính sách nền tảng đối với nội dung AI:} Các nền tảng thương mại điện tử và mạng xã hội liên tục thay đổi chính sách đối với nội dung do AI tạo ra. & Trung bình &
+        - Liên tục theo dõi quy định, tuân thủ nguyên tắc cộng đồng và cập nhật API của các nền tảng phân phối. \newline
+        - Thiết kế 1Stream dưới dạng nền tảng quản lý đa kênh (Multi-channel) để linh hoạt phân tán luồng phát sóng, tránh rủi ro phụ thuộc vào một kênh duy nhất. \\
+        \hline
+    \end{tabular}
+    \caption{Bảng phân tích rủi ro và phương án giảm thiểu rủi ro của dự án 1Stream}
+\end{table}
