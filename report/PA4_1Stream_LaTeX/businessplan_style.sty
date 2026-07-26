@@ -1,0 +1,145 @@
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{businessplan_style}[2026/07/25 1Stream Business Plan style]
+
+\RequirePackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.1cm,right=2.1cm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage[vietnamese]{babel}
+\RequirePackage{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage[table]{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{ragged2e}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{hyperref}
+\RequirePackage{xurl}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{adjustbox}
+\RequirePackage{lastpage}
+\RequirePackage{setspace}
+\RequirePackage{pdflscape}
+
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\renewcommand{\familydefault}{\rmdefault}
+
+\definecolor{StreamNavy}{HTML}{153D6F}
+\definecolor{StreamBlue}{HTML}{2D6596}
+\definecolor{StreamOrange}{HTML}{F7A30A}
+\definecolor{StreamGreen}{HTML}{3E9A82}
+\definecolor{StreamCream}{HTML}{FFF8F3}
+\definecolor{StreamLight}{HTML}{F4F7FA}
+\definecolor{StreamPeach}{HTML}{FFE9DC}
+\definecolor{StreamGray}{HTML}{5F6B7A}
+\definecolor{StreamRed}{HTML}{B42318}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=StreamNavy,
+  urlcolor=StreamBlue,
+  citecolor=StreamNavy,
+  pdfauthor={Nhóm 05 - 1Stream},
+  pdftitle={PA4 - Tài chính và Gọi vốn - 1Stream}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.08}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{StreamGray}1Stream}
+\fancyhead[R]{\sffamily\color{StreamGray}Business Plan -- PA4}
+\fancyfoot[C]{\sffamily\color{StreamGray}Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{StreamNavy}}
+  {\filleft\colorbox{StreamOrange}{\color{white}\Large\strut\thechapter}}
+  {0.8ex}
+  {\Huge}
+  [\vspace{0.4ex}\color{StreamOrange}\titlerule]
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{StreamNavy}}
+  {\thesection}{0.65em}{}
+  [\vspace{-0.3ex}\color{StreamOrange}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{StreamBlue}}
+  {\thesubsection}{0.55em}{}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=StreamNavy},
+  textfont={color=StreamGray},
+  justification=centering
+}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}{>{\Centering\arraybackslash}X}
+\newcolumntype{R}{>{\RaggedLeft\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\newcommand{\TableHeader}{\rowcolor{StreamNavy}\color{white}\sffamily\bfseries}
+\newcommand{\TableSubHeader}{\rowcolor{StreamBlue!12}\sffamily\bfseries\color{StreamNavy}}
+\newcommand{\KeyNumber}[1]{\textcolor{StreamOrange}{\sffamily\bfseries #1}}
+\newcommand{\Negative}[1]{\textcolor{StreamRed}{(#1)}}
+\newcommand{\Positive}[1]{\textcolor{StreamGreen}{#1}}
+\newcommand{\SourceNote}[1]{\par{\footnotesize\itshape\color{StreamGray}Nguồn và vị trí kiểm chứng: #1\par}}
+\newcommand{\FinancialSheet}{\href{https://docs.google.com/spreadsheets/d/1yNhISo4ttDG57ADeBGgVN5B06B395UI_SW_YFjtIJBk/edit?usp=sharing}{Bảng tính tài chính 1Stream}}
+\newcommand{\BusinessPlanDrive}{\href{https://drive.google.com/file/d/1poJFoDGGiupzSgejJaE6ZqKi-kJdrTKr/view?usp=sharing}{Business Plan 1Stream v3.6.0}}
+\newcommand{\SheetRef}[2]{\SourceNote{\FinancialSheet, sheet \textbf{#1}, #2.}}
+\newcommand{\BPRef}[1]{\SourceNote{\BusinessPlanDrive, #1.}}
+
+\newtcolorbox{keybox}[1][]{
+  colback=StreamPeach,
+  colframe=StreamOrange,
+  boxrule=0.9pt,
+  arc=3mm,
+  left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+  fonttitle=\sffamily\bfseries,
+  coltitle=StreamNavy,
+  title=#1
+}
+\newtcolorbox{infobox}[1][]{
+  colback=StreamLight,
+  colframe=StreamBlue,
+  boxrule=0.7pt,
+  arc=2mm,
+  left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+  fonttitle=\sffamily\bfseries,
+  coltitle=StreamNavy,
+  title=#1
+}
+\newtcolorbox{riskbox}[1][]{
+  colback=StreamRed!4,
+  colframe=StreamRed,
+  boxrule=0.7pt,
+  arc=2mm,
+  left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+  fonttitle=\sffamily\bfseries,
+  coltitle=StreamRed,
+  title=#1
+}
+
+\newcommand{\mVND}[1]{#1\,triệu VNĐ}
+\newcommand{\bVND}[1]{#1\,tỷ VNĐ}
+\newcommand{\pct}[1]{#1\%}
+
+\AtBeginEnvironment{longtable}{\small}

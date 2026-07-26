@@ -1,0 +1,245 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{businessplan_style}[2026/07/26 1Stream Business Plan unified style]
+
+% Page, language and typography
+\RequirePackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.1cm,right=2.1cm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage[vietnamese]{babel}
+\RequirePackage{microtype}
+\RequirePackage{setspace}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\renewcommand{\familydefault}{\rmdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.08}
+
+% Graphics, tables and utilities
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage[table,dvipsnames]{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{ragged2e}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{xurl}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,patterns,decorations.pathmorphing,shadows.blur}
+\RequirePackage{adjustbox}
+\RequirePackage{lastpage}
+\RequirePackage{pdflscape}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{csquotes}
+\DeclareQuoteAlias{english}{vietnamese}
+\RequirePackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=nyt,
+  language=english,
+  autolang=none,
+  giveninits=true,
+  maxbibnames=8,
+  doi=false,
+  isbn=false
+]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\RequirePackage{hyperref}
+
+% Work around table-tagging compatibility differences across TeX distributions.
+\makeatletter
+\let\insert@pcolumn\insert@column
+\makeatother
+\ExplSyntaxOn
+\cs_if_exist:NF \tag_mc_end: { \cs_new:Npn \tag_mc_end: {} }
+\cs_if_exist:NF \tbl_gdecr_row_count: { \cs_new:Npn \tbl_gdecr_row_count: {} }
+\ExplSyntaxOff
+
+% 1Stream palette from PA4_1Stream_LaTeX
+\definecolor{StreamNavy}{HTML}{153D6F}
+\definecolor{StreamBlue}{HTML}{2D6596}
+\definecolor{StreamOrange}{HTML}{F7A30A}
+\definecolor{StreamGreen}{HTML}{3E9A82}
+\definecolor{StreamCream}{HTML}{FFF8F3}
+\definecolor{StreamLight}{HTML}{F4F7FA}
+\definecolor{StreamPeach}{HTML}{FFE9DC}
+\definecolor{StreamGray}{HTML}{5F6B7A}
+\definecolor{StreamRed}{HTML}{B42318}
+
+% Compatibility aliases used by PA1--PA3; all resolve to the unified palette.
+\colorlet{brandNavy}{StreamNavy}
+\colorlet{brandInk}{StreamNavy}
+\colorlet{brandBlue}{StreamBlue}
+\colorlet{brandCyan}{StreamGreen}
+\colorlet{brandTeal}{StreamGreen}
+\colorlet{brandCoral}{StreamOrange}
+\colorlet{brandGold}{StreamOrange}
+\colorlet{brandRed}{StreamRed}
+\colorlet{brandGreen}{StreamGreen}
+\colorlet{paperBg}{StreamLight}
+\colorlet{softTeal}{StreamGreen!10}
+\colorlet{softBlue}{StreamBlue!12}
+\colorlet{softGold}{StreamOrange!15}
+\colorlet{softCoral}{StreamPeach}
+\colorlet{softGreen}{StreamGreen!12}
+\colorlet{lineGray}{StreamBlue!25}
+\colorlet{textMuted}{StreamGray}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=StreamNavy,
+  urlcolor=StreamBlue,
+  citecolor=StreamNavy,
+  pdfauthor={Nhóm 05 -- 1Stream},
+  pdftitle={Business Plan Document -- 1Stream}
+}
+
+% Bibliography links: display the entry title as a clickable link instead of the full URL
+\DeclareFieldFormat{url}{%
+  \iffieldundef{title}
+    {\mkbibacro{URL}}
+    {\href{#1}{\mkbibemph{\thefield{title}}}}%
+}
+\renewbibmacro*{url+urldate}{%
+  \iffieldundef{url}
+    {}
+    {\setunit*{\addspace}%
+     \printfield{url}%
+     \setunit*{\addspace}%
+     \printurldate}}%
+
+% Lists
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+% Header and footer
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{StreamGray}1Stream}
+\fancyhead[R]{\sffamily\small\color{StreamGray}Business Plan Document}
+\fancyfoot[C]{\sffamily\small\color{StreamGray}Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Heading hierarchy
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{StreamNavy}}
+  {\filleft\colorbox{StreamOrange}{\color{white}\Large\strut\thechapter}}
+  {0.8ex}
+  {\Huge}
+  [\vspace{0.4ex}\color{StreamOrange}\titlerule]
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\titleformat{name=\chapter,numberless}[display]
+  {\sffamily\bfseries\color{StreamNavy}}
+  {}
+  {0pt}
+  {\Huge}
+  [\vspace{0.4ex}\color{StreamOrange}\titlerule]
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{StreamNavy}}
+  {\thesection}{0.65em}{}
+  [\vspace{-0.3ex}\color{StreamOrange}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{StreamBlue}}
+  {\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{StreamNavy}}
+  {\thesubsubsection}{0.5em}{}
+\titleformat{\paragraph}[runin]
+  {\sffamily\normalsize\bfseries\color{StreamBlue}}
+  {}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+
+% Captions
+\captionsetup{
+  font=small,
+  labelfont={bf,color=StreamNavy},
+  textfont={color=StreamGray},
+  justification=centering,
+  skip=6pt
+}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+
+% Table system
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}{>{\Centering\arraybackslash}X}
+\newcolumntype{R}{>{\RaggedLeft\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\TableHeader}{\rowcolor{StreamNavy}\color{white}\sffamily\bfseries}
+\newcommand{\TableSubHeader}{\rowcolor{StreamBlue!12}\sffamily\bfseries\color{StreamNavy}}
+
+% Unified callout boxes
+\tcbset{enhanced,boxsep=4pt,left=8pt,right=8pt,top=7pt,bottom=7pt}
+\newtcolorbox{keybox}[1][]{
+  colback=StreamPeach,colframe=StreamOrange,boxrule=0.9pt,arc=3mm,
+  fonttitle=\sffamily\bfseries,coltitle=StreamNavy,title=#1
+}
+\newtcolorbox{infobox}[1][]{
+  colback=StreamLight,colframe=StreamBlue,boxrule=0.7pt,arc=2mm,
+  fonttitle=\sffamily\bfseries,coltitle=white,title=#1
+}
+\newtcolorbox{riskbox}[1][]{
+  colback=StreamRed!4,colframe=StreamRed,boxrule=0.7pt,arc=2mm,
+  fonttitle=\sffamily\bfseries,coltitle=white,title=#1
+}
+\newtcolorbox{ExecutiveBox}[1][]{
+  colback=StreamPeach,colframe=StreamOrange,boxrule=0.9pt,arc=3mm,
+  fonttitle=\sffamily\bfseries,coltitle=StreamNavy,title=#1
+}
+\newtcolorbox{NoteBox}[1][]{
+  colback=StreamLight,colframe=StreamBlue,boxrule=0.7pt,arc=2mm,
+  fonttitle=\sffamily\bfseries,coltitle=white,title=#1
+}
+\newtcolorbox{WarningBox}[1][]{
+  colback=StreamOrange!10,colframe=StreamOrange,boxrule=0.8pt,arc=2mm,
+  fonttitle=\sffamily\bfseries,coltitle=StreamNavy,title=#1
+}
+\newtcolorbox{MetricBox}[2]{
+  colback=white,colframe=StreamBlue!25,boxrule=0.6pt,arc=2mm,
+  width=#1,height=2.7cm,valign=center,
+  overlay={\node[anchor=north east,text=StreamGreen,opacity=.22]
+    at (frame.north east) {\fontsize{32}{32}\selectfont #2};}
+}
+
+% Financial and source helpers
+\newcommand{\KeyNumber}[1]{\textcolor{StreamOrange}{\sffamily\bfseries #1}}
+\newcommand{\Negative}[1]{\textcolor{StreamRed}{(#1)}}
+\newcommand{\Positive}[1]{\textcolor{StreamGreen}{#1}}
+\newcommand{\mVND}[1]{#1\,triệu VNĐ}
+\newcommand{\bVND}[1]{#1\,tỷ VNĐ}
+\newcommand{\pct}[1]{#1\%}
+\newcommand{\SourceNote}[1]{%
+  \par{\footnotesize\itshape\color{StreamGray}Nguồn và vị trí kiểm chứng: #1\par}}
+\newcommand{\FinancialSheet}{Bảng tính tài chính 1Stream}
+\newcommand{\BusinessPlanDrive}{Business Plan 1Stream v3.6.0}
+\newcommand{\SheetRef}[2]{%
+  \SourceNote{\FinancialSheet, sheet \textbf{#1}, #2 \cite{internal-financial-model}.}}
+\newcommand{\BPRef}[1]{%
+  \SourceNote{\BusinessPlanDrive, #1 \cite{internal-business-plan-v36}.}}
+
+% Bibliography presentation
+\DeclareFieldFormat{url}{\mkbibacro{URL}\addcolon\space\url{#1}}
+\DeclareFieldFormat{urldate}{truy cập #1}
+\renewbibmacro*{in:}{}
+\setlength{\bibitemsep}{0.55\baselineskip}
+\AtBeginBibliography{\small\sloppy}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburllcpenalty}{8000}

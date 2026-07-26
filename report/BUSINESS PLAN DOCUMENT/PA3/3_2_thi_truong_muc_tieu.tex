@@ -24,7 +24,7 @@
 %     - Mức độ phù hợp với 1Stream
 % ============================================================
 
-\subsection{Thị trường mục tiêu}
+\section{Thị trường mục tiêu}
 
 Phần này xác định thị trường mục tiêu và chiến lược Go-To-Market cho MVP 1Stream trong 6--12 tháng đầu. Trọng tâm là các trung tâm đào tạo livestream tuyển sinh thường xuyên, có nhu cầu tự động hóa và đủ khả năng chi trả thuê bao định kỳ.
 
@@ -32,27 +32,27 @@ Phần này xác định thị trường mục tiêu và chiến lược Go-To-M
 % 1. BỐI CẢNH VĨ MÔ VÀ KIẾN TRÚC PHÂN LỚP THỊ TRƯỜNG
 % ============================================================
 
-\subsubsection{Bối cảnh vĩ mô và kiến trúc phân lớp thị trường chiến lược (TAM -- SAM -- SOM)}
+\subsection{Bối cảnh vĩ mô và kiến trúc phân lớp thị trường chiến lược (TAM -- SAM -- SOM)}
 
 Chiến lược thâm nhập thị trường của 1Stream không dàn trải trên toàn bộ thương mại điện tử hay giáo dục trực tuyến. Dựa trên năng lực quản lý livestream đa kênh tích hợp AI, thị trường được phân thành ba tầng TAM -- SAM -- SOM để bảo đảm tập trung nguồn lực và khả thi về tài chính.
 
-\paragraph{Thị trường tổng thể (TAM -- Tiềm năng dài hạn của nền kinh tế số)}
+\subsubsection{Thị trường tổng thể (TAM -- Tiềm năng dài hạn của nền kinh tế số)}
 
 Thị trường tổng thể (Total Addressable Market -- TAM) gồm các trung tâm đào tạo, đơn vị bán khóa học và tổ chức giáo dục dùng nội dung số cho truyền thông và tuyển sinh. TAM cho thấy dư địa phát triển dài hạn của 1Stream.
 
-Thị trường giáo dục số toàn cầu ước đạt 155 tỷ USD năm 2024 và có thể đạt 600 tỷ USD năm 2032\footnote{VTV.vn, ``Công nghệ giáo dục chuyển động thực tiễn tại Việt Nam'', truy cập 16/07/2026. \href{https://vtv.vn/cong-nghe-giao-duc-chuyen-dong-thuc-tien-tai-viet-nam-100251126151950065.htm}{Xem nguồn}.}. Việt Nam thuộc top 10 thị trường EdTech phát triển nhanh nhất thế giới và top 3 Đông Nam Á\footnote{VTV.vn, ``Việt Nam nằm trong top 10 thị trường EdTech thế giới'', truy cập 16/07/2026. \href{https://vtv.vn/viet-nam-nam-trong-top-10-thi-truong-edtech-the-gioi-100250818170306599.htm}{Xem nguồn}.}, cho thấy nền tảng thuận lợi để 1Stream mở rộng dài hạn.
+Thị trường giáo dục số toàn cầu ước đạt 155 tỷ USD năm 2024 và có thể đạt 600 tỷ USD năm 2032\cite{web-012}. Việt Nam thuộc top 10 thị trường EdTech phát triển nhanh nhất thế giới và top 3 Đông Nam Á\cite{web-013}, cho thấy nền tảng thuận lợi để 1Stream mở rộng dài hạn.
 
 Bên cạnh đó, sự hội tụ giữa thương mại điện tử và video đang tạo ra những động lực mới. Quy mô thị trường thương mại điện tử Việt Nam dự kiến đạt 25 tỷ USD trong năm 2024, và được dự báo sẽ chạm mức 49,9 tỷ USD vào năm 2028. Đáng chú ý, 67\% chi tiêu trực tuyến tại Việt Nam hiện nay được thúc đẩy thông qua các hoạt động livestreaming. Tại khu vực Đông Nam Á, tổng giá trị hàng hóa (GMV) từ video commerce đã tăng trưởng gấp 2,5 lần chỉ trong hai năm, dự kiến chiếm 25\% tổng GMV thương mại điện tử vào năm 2025.
 
 TAM rất rộng nhưng không phải mọi tổ chức đều phù hợp để khai thác ngay: các đơn vị lớn thường có quy trình tuyển sinh, bảo mật và CNTT phức tạp. Vì vậy, TAM là định hướng dài hạn; 1Stream sẽ mở rộng sau khi làm chủ thị trường ngách.
 
-\paragraph{Thị trường có thể phục vụ (SAM -- Phạm vi sản phẩm tạo ra giá trị)}
+\subsubsection{Thị trường có thể phục vụ (SAM -- Phạm vi sản phẩm tạo ra giá trị)}
 
 Thị trường có thể phục vụ (Serviceable Available Market -- SAM) là một tập hợp con được tinh lọc từ TAM. Phạm vi của SAM bao gồm các đơn vị bán khóa học đang có hoạt động tích cực trên các nền tảng mạng xã hội như Facebook hoặc TikTok, đã thiết lập được một quy trình thu thập dữ liệu khách hàng tiềm năng (lead generation) và đặc biệt là có nhu cầu tổ chức livestream thường xuyên.
 
 SAM là phân khúc mà các tính năng cốt lõi của 1Stream giải quyết trực tiếp điểm nghẽn vận hành: tạo video AI, phát theo lịch và AI Sales Agent trả lời câu hỏi, phân loại ý định. Các đơn vị này đã đầu tư cho livestream, nên 1Stream chỉ cần chứng minh hiệu quả và chi phí tốt hơn.
 
-\paragraph{Thị trường có thể tiếp cận ban đầu (SOM -- Đối tượng Pilot và khách hàng đầu tiên)}
+\subsubsection{Thị trường có thể tiếp cận ban đầu (SOM -- Đối tượng Pilot và khách hàng đầu tiên)}
 
 SOM trong 6--12 tháng đầu gồm các trung tâm ngoại ngữ, ưu tiên tiếng Anh, tại nội thành TP.HCM; có đội nội dung/marketing 3--5 người và sẵn sàng thử nghiệm gói tạo video AI hoặc phát sóng 30 giờ/kênh.
 
@@ -69,37 +69,37 @@ Nhóm này được tiếp cận trực tiếp, phỏng vấn và chạy pilot �
 % 2. GIẢI MÃ CHÂN DUNG VÀ HÀNH VI THỊ TRƯỜNG TIẾP CẬN THỰC TẾ
 % ============================================================
 
-\subsubsection{Giải mã chân dung và hành vi thị trường tiếp cận thực tế (Phân khúc MVP)}
+\subsection{Giải mã chân dung và hành vi thị trường tiếp cận thực tế (Phân khúc MVP)}
 
 Năm câu hỏi dưới đây làm rõ phạm vi, hành vi và nhu cầu của phân khúc MVP.
 
-\paragraph{Thị trường mà 1Stream thực sự có thể tiếp cận trong 6--12 tháng đầu là gì?}
+\subsubsection{Thị trường mà 1Stream thực sự có thể tiếp cận trong 6--12 tháng đầu là gì?}
 
 Trong 6--12 tháng đầu, 1Stream tập trung vào \textbf{trung tâm ngoại ngữ SME, ưu tiên tiếng Anh, hoạt động B2C và phụ thuộc vào mạng xã hội để tuyển sinh}, thay vì toàn ngành giáo dục hay mọi đơn vị có livestream.
 
 Khóa học là sản phẩm cần tư vấn nhiều dữ kiện như đầu vào, phương pháp, lộ trình, lịch học và học phí. Các dữ liệu tương đối chuẩn hóa này phù hợp với cơ chế TF-IDF kết hợp LLM của 1Stream: truy xuất thông tin do trung tâm cung cấp, phản hồi đúng trọng tâm và hạn chế ``ảo giác'' AI.
 
-Chi phí nhân sự là điểm đau rõ rệt: host bán thời gian có giá 200.000--300.000 VNĐ/giờ\footnote{TopCV, ``CTV Giáo viên Livestream dạy tiếng Anh -- Casalink'', truy cập 16/07/2026. \href{https://www.topcv.vn/viec-lam/cong-tac-vien-giao-vien-livestream-day-tieng-anh/2153769.html}{Xem nguồn}.}, còn nhân sự toàn thời gian khoảng 10--30 triệu VNĐ/tháng, chưa kể KPI và hoa hồng\footnote{TopCV, ``Việc làm Livestream TikTok'', cập nhật 15/07/2026, truy cập 16/07/2026. \href{https://www.topcv.vn/tim-viec-lam-livestream-tiktok}{Xem nguồn}.}. Với quỹ lương hạn chế, SME khó duy trì lịch phát sóng và trực bình luận liên tục.
+Chi phí nhân sự là điểm đau rõ rệt: host bán thời gian có giá 200.000--300.000 VNĐ/giờ\cite{web-014}, còn nhân sự toàn thời gian khoảng 10--30 triệu VNĐ/tháng, chưa kể KPI và hoa hồng\cite{web-015}. Với quỹ lương hạn chế, SME khó duy trì lịch phát sóng và trực bình luận liên tục.
 
 1Stream đáp ứng nhu cầu duy trì hiện diện ngoài giờ với chi phí thấp hơn: phát nội dung theo kịch bản, phản hồi 24/7 và thu thập lead để giảm bỏ sót cơ hội tuyển sinh.
 
-\paragraph{Phạm vi địa lý ban đầu là TP.HCM, toàn quốc hay một khu vực nhỏ hơn?}
+\subsubsection{Phạm vi địa lý ban đầu là TP.HCM, toàn quốc hay một khu vực nhỏ hơn?}
 
 Trong 6--12 tháng triển khai MVP, 1Stream chỉ tập trung tại \textbf{nội thành TP.HCM}. Hà Nội, Đà Nẵng và thị trường toàn quốc được xem xét sau khi sản phẩm chứng minh Product-Market Fit (PMF).
 
-TP.HCM có 1.961 trung tâm ngoại ngữ và tin học được cấp phép tính đến tháng 8/2025, gồm 158 trung tâm FDI và 1.803 trung tâm vốn trong nước\footnote{Tuổi Trẻ, ``Gần 2.000 trung tâm ngoại ngữ, tin học được cấp phép'', truy cập 16/07/2026. \href{https://tuoitre.vn/plo/gan-2000-trung-tam-ngoai-ngu-tin-hoc-duoc-cap-phep-mot-so-noi-quang-cao-sai-su-that-post872241.html}{Xem nguồn}.}. Năm học 2024--2025, các đơn vị này tổ chức hơn 49.000 lớp cho gần 270.000 học viên\footnote{Gần 2.000 trung tâm ngoại ngữ, tin học được cấp phép (nguồn đã dẫn).}. Quy mô này đủ để kiểm chứng giả định và tạo doanh thu pilot; chuyển đổi khoảng 1\% thị trường tương đương gần 20 trung tâm.
+TP.HCM có 1.961 trung tâm ngoại ngữ và tin học được cấp phép tính đến tháng 8/2025, gồm 158 trung tâm FDI và 1.803 trung tâm vốn trong nước\cite{web-016}. Năm học 2024--2025, các đơn vị này tổ chức hơn 49.000 lớp cho gần 270.000 học viên\footnote{Gần 2.000 trung tâm ngoại ngữ, tin học được cấp phép (nguồn đã dẫn).}. Quy mô này đủ để kiểm chứng giả định và tạo doanh thu pilot; chuyển đổi khoảng 1\% thị trường tương đương gần 20 trung tâm.
 
 Giai đoạn đầu cần mô hình bán hàng tương tác cao: gặp trực tiếp, onboarding, chuẩn hóa lịch học, học phí, giáo trình và FAQ, sau đó kiểm thử phản hồi tại chỗ. Giới hạn tại TP.HCM giúp giảm chi phí hỗ trợ, rút ngắn vòng phản hồi và sớm xây dựng case study trước khi mở rộng.
 
-\paragraph{Nhóm trung tâm nào có nhu cầu livestream và tuyển sinh thường xuyên nhất?}
+\subsubsection{Nhóm trung tâm nào có nhu cầu livestream và tuyển sinh thường xuyên nhất?}
 
 Thị trường giáo dục ngoại ngữ không phải là một khối đồng nhất. Việc đánh đồng mọi trung tâm đều có nhu cầu livestream cường độ cao sẽ dẫn đến sai lầm trong việc phân bổ chi phí marketing. Dựa trên phân tích hành vi tiêu dùng giáo dục và các báo cáo hoạt động truyền thông, nhóm có nhu cầu tuyển sinh và livestream thường xuyên nhất là \textbf{các trung tâm tiếng Anh tập trung vào phân khúc ``Tiếng Anh giao tiếp'', ``Tiếng Anh cho người đi làm'' và ``Luyện thi chứng chỉ quốc tế (IELTS/TOEIC) dành cho học sinh, sinh viên''.}
 
-Để hiểu rõ sự khác biệt này, cần nhìn vào chu kỳ tuyển sinh của các phân khúc. Các cơ sở đào tạo chính quy như trường đại học, học viện (ví dụ: Trường Đại học Sư phạm Hà Nội 2, Học viện Phụ nữ Việt Nam, Trường Đại học KHXH\&NV) thường chỉ tập trung tổ chức các buổi livestream tư vấn tuyển sinh mang tính mùa vụ, rơi vào giai đoạn cao điểm từ tháng 5 đến tháng 8 hàng năm sau kỳ thi Tốt nghiệp THPT\footnote{ĐH Sư phạm Hà Nội 2, ``Livestream tư vấn tuyển sinh đại học năm 2026'', truy cập 16/07/2026. \href{https://english.hpu2.edu.vn/livestream-tu-van-tuyen-sinh-dai-hoc-nam-2026.html}{Xem nguồn}.}. Khi mùa tuyển sinh kết thúc, hoạt động livestream của họ gần như đóng băng. Mật độ thưa thớt này hoàn toàn không phù hợp với mô hình kinh doanh đăng ký thuê bao hàng tháng (monthly subscription) của 1Stream.
+Để hiểu rõ sự khác biệt này, cần nhìn vào chu kỳ tuyển sinh của các phân khúc. Các cơ sở đào tạo chính quy như trường đại học, học viện (ví dụ: Trường Đại học Sư phạm Hà Nội 2, Học viện Phụ nữ Việt Nam, Trường Đại học KHXH\&NV) thường chỉ tập trung tổ chức các buổi livestream tư vấn tuyển sinh mang tính mùa vụ, rơi vào giai đoạn cao điểm từ tháng 5 đến tháng 8 hàng năm sau kỳ thi Tốt nghiệp THPT\cite{web-017}. Khi mùa tuyển sinh kết thúc, hoạt động livestream của họ gần như đóng băng. Mật độ thưa thớt này hoàn toàn không phù hợp với mô hình kinh doanh đăng ký thuê bao hàng tháng (monthly subscription) của 1Stream.
 
-Ngược lại, các trung tâm đào tạo IELTS, TOEIC và tiếng Anh giao tiếp (như DOL English, ILA, Aroma, Kumon, Liam English) vận hành theo mô hình kinh doanh ``Roll-in'' -- tuyển sinh và khai giảng xoay vòng liên tục hàng tuần hoặc hàng tháng\footnote{YBOX, ``IGEMS tuyển Thực tập sinh dạy tiếng Anh -- Livestream'', truy cập 16/07/2026. \href{https://ybox.vn/tuyen-dung/online-trung-tam-tieng-anh-igems-tuyen-dung-thuc-tap-sinh-day-tieng-anh-full-time-2025-67dd13aff49350455812bb8e}{Xem nguồn}.}. Để bù đắp cho tỷ lệ học viên thôi học (churn rate) và đạt chỉ tiêu tăng trưởng, họ phải đối mặt với áp lực duy trì dòng chảy khách hàng tiềm năng (lead generation) mỗi ngày.
+Ngược lại, các trung tâm đào tạo IELTS, TOEIC và tiếng Anh giao tiếp (như DOL English, ILA, Aroma, Kumon, Liam English) vận hành theo mô hình kinh doanh ``Roll-in'' -- tuyển sinh và khai giảng xoay vòng liên tục hàng tuần hoặc hàng tháng\cite{web-018}. Để bù đắp cho tỷ lệ học viên thôi học (churn rate) và đạt chỉ tiêu tăng trưởng, họ phải đối mặt với áp lực duy trì dòng chảy khách hàng tiềm năng (lead generation) mỗi ngày.
 
-Để giải quyết áp lực này, các trung tâm buộc phải triển khai các buổi học thử (demo class), chữa đề thi trực tuyến, và chia sẻ mẹo học thuật thông qua livestream\footnote{SPEAK NOW, ``Chiến dịch quảng cáo khóa học tiếng Anh trên Facebook'', truy cập 16/07/2026. \href{https://speaknow.vn/phu-kim-quy-chia-se-chien-dich-quang-cao-khoa-hoc-tieng-anh-tren-facebook/}{Xem nguồn}.}. Việc sử dụng giáo viên có ngoại hình sáng, khả năng phát âm chuẩn làm host trên các phiên live để giữ chân người xem, tạo phễu thu hút, và ngay lập tức đưa ra các ưu đãi (call-to-action) giảm học phí là chiến lược chuyển đổi cốt lõi đang được áp dụng rộng rãi\footnote{Indeed, ``Việc làm Host Livestream tại TP.HCM'', truy cập 16/07/2026. \href{https://vn.indeed.com/q-host-livestream-l-thanh-pho-ho-chi-minh-viec-lam.html}{Xem nguồn}.}.
+Để giải quyết áp lực này, các trung tâm buộc phải triển khai các buổi học thử (demo class), chữa đề thi trực tuyến, và chia sẻ mẹo học thuật thông qua livestream\cite{web-019}. Việc sử dụng giáo viên có ngoại hình sáng, khả năng phát âm chuẩn làm host trên các phiên live để giữ chân người xem, tạo phễu thu hút, và ngay lập tức đưa ra các ưu đãi (call-to-action) giảm học phí là chiến lược chuyển đổi cốt lõi đang được áp dụng rộng rãi\cite{web-020}.
 
 \begin{figure}[H]
     \centering
@@ -112,7 +112,7 @@ Ngược lại, các trung tâm đào tạo IELTS, TOEIC và tiếng Anh giao ti
 Dựa trên các quan sát định tính từ thị trường quảng cáo giáo dục tại Việt Nam, nhóm các trung tâm tiếng Anh giao tiếp và luyện thi IELTS/TOEIC chiếm tỷ trọng khoảng 30\% đến 40\% trong tổng số gần 2.000 trung tâm tại TP.HCM. Tuy nhiên, chính phân khúc ngách này lại đang là nhóm đóng góp tới 80\% tổng thời lượng phát sóng livestream thương mại của toàn ngành giáo dục tư nhân trên các nền tảng mạng xã hội. Sự phụ thuộc mang tính sinh tồn vào nguồn lead từ mạng xã hội biến họ thành tập khách hàng có khao khát ứng dụng tự động hóa cao nhất.
 \end{WarningBox}
 
-\paragraph{Họ livestream với tần suất bao nhiêu và áp lực vận hành đằng sau những con số?}
+\subsubsection{Họ livestream với tần suất bao nhiêu và áp lực vận hành đằng sau những con số?}
 
 Hoạt động livestream của nhóm trung tâm ngoại ngữ mục tiêu không diễn ra một cách bốc đồng hay ngẫu hứng, mà được tổ chức với tần suất \textbf{rất cao, mang tính định kỳ và tạo ra áp lực vận hành khủng khiếp.}
 
@@ -133,14 +133,14 @@ Sự cực đoan về tần suất và thời gian này chính là điểm yếu
 
 1Stream can thiệp trực tiếp vào nỗi đau này bằng việc cung cấp một ``hệ thống vận hành lai'' (Hybrid Operations). Con người (giáo viên thật) chỉ cần tập trung vào các phiên live vào ``khung giờ vàng'' tối quan trọng. Đối với tất cả các khung giờ còn lại trong ngày (như sáng sớm, giữa trưa, đêm khuya), 1Stream cho phép tự động tạo ra các đoạn video AI có kịch bản bán hàng (script generation), phát âm tiếng Anh chuẩn (voiceover) và cử động môi khớp (lip-sync) để phát lặp lại (loop) 24/7. Sự hiện diện tự động này đóng vai trò như một màng lọc traffic khổng lồ, đi kèm với đó là AI Sales Agent túc trực 100\% thời gian để phản hồi bình luận, gom nhóm (batching) và phân loại ý định khách hàng (intent classification) mà không cần bất kỳ sự can thiệp thủ công nào.
 
-\paragraph{Khách hàng đang sử dụng những kênh phát sóng nào?}
+\subsubsection{Khách hàng đang sử dụng những kênh phát sóng nào?}
 
 Hệ sinh thái kênh tuyển sinh bằng công cụ livestream của các trung tâm tiếng Anh đang có sự chuyển dịch mang tính cấu trúc, tuy nhiên, nhìn chung dòng chảy ngân sách và sự tập trung nguồn lực vẫn đang xoay quanh hai trụ cột chính không thể thay thế: \textbf{TikTok và Facebook}.
 
 \begin{enumerate}
-    \item \textbf{TikTok (Kênh khai phá, phễu trên \& Tạo độ phủ):} Sự bùng nổ của tính năng TikTok Live và định dạng video dạng ngắn (short-form videos) đã biến nền tảng này thành kênh marketing mang tính bắt buộc đối với ngành giáo dục, đặc biệt là khi mục tiêu hướng tới tệp khách hàng Gen Z\footnote{Teachera, ``Quảng cáo TikTok cho trung tâm ngoại ngữ'', truy cập 16/07/2026. \href{https://teachera.edu.vn/dich-vu-quang-cao-tiktok-trung-tam-ngoai-ngu/}{Xem nguồn}.}. Các báo cáo hướng dẫn chiến lược marketing cho trung tâm ngoại ngữ đều đặt TikTok vào vị trí ưu tiên hàng đầu để thu hút học viên mới và nâng cao độ nhận diện thương hiệu một cách nhanh chóng với chi phí hiển thị tự nhiên (organic reach) thấp. Đặc thù của nền tảng TikTok Live là nhịp độ tương tác cực kỳ nhanh, người xem có xu hướng lướt qua nếu không bị thu hút trong vài giây đầu, do đó yêu cầu kịch bản livestream phải có các đoạn ``hook'' (mồi nhử) liên tục. Đây là một môi trường đầy thách thức cho con người nhưng lại là hệ sinh thái lý tưởng cho công nghệ tự động hóa của 1Stream. AI có thể thay thế con người trong việc đọc kịch bản mồi một cách không mệt mỏi và phản hồi các bình luận hỏi thông tin trôi qua rất nhanh trên màn hình.
+    \item \textbf{TikTok (Kênh khai phá, phễu trên \& Tạo độ phủ):} Sự bùng nổ của tính năng TikTok Live và định dạng video dạng ngắn (short-form videos) đã biến nền tảng này thành kênh marketing mang tính bắt buộc đối với ngành giáo dục, đặc biệt là khi mục tiêu hướng tới tệp khách hàng Gen Z\cite{web-021}. Các báo cáo hướng dẫn chiến lược marketing cho trung tâm ngoại ngữ đều đặt TikTok vào vị trí ưu tiên hàng đầu để thu hút học viên mới và nâng cao độ nhận diện thương hiệu một cách nhanh chóng với chi phí hiển thị tự nhiên (organic reach) thấp. Đặc thù của nền tảng TikTok Live là nhịp độ tương tác cực kỳ nhanh, người xem có xu hướng lướt qua nếu không bị thu hút trong vài giây đầu, do đó yêu cầu kịch bản livestream phải có các đoạn ``hook'' (mồi nhử) liên tục. Đây là một môi trường đầy thách thức cho con người nhưng lại là hệ sinh thái lý tưởng cho công nghệ tự động hóa của 1Stream. AI có thể thay thế con người trong việc đọc kịch bản mồi một cách không mệt mỏi và phản hồi các bình luận hỏi thông tin trôi qua rất nhanh trên màn hình.
 
-    \item \textbf{Facebook (Kênh chuyển đổi, phễu giữa/dưới \& Nuôi dưỡng):} Bất chấp sự trỗi dậy mạnh mẽ của TikTok, Facebook vẫn duy trì vị thế là nền tảng cốt lõi nhất của các trung tâm tiếng Anh tại Việt Nam để thực hiện mục tiêu chuyển đổi (conversion) và chốt sale\footnote{CHIẾN DỊCH QUẢNG CÁO KHÓA HỌC TIẾNG ANH TRÊN FACEBOOK -- SPEAK NOW (nguồn đã dẫn).}. Các fanpage với hàng chục ngàn lượt theo dõi được xem như ``mặt tiền kỹ thuật số'' của trung tâm, là nơi họ tổ chức các buổi livestream mang tính chiều sâu chuyên môn cao hơn (như chữa đề thi trực tiếp, giải đáp các điểm ngữ pháp phức tạp, v.v.). Theo các báo cáo về chi phí quảng cáo, giá thầu trên Facebook (CPC -- Cost Per Click) cho ngành giáo dục tại Việt Nam hiện đang neo ở mức khá cao, dao động khoảng 1.06 USD (tương đương hơn 24.500 VNĐ) cho mỗi lượt click\footnote{SEODO, ``Chi phí quảng cáo Facebook năm 2026'', truy cập 16/07/2026. \href{https://seodo.vn/chi-phi-quang-cao-facebook/}{Xem nguồn}.}. Với chi phí đắt đỏ như vậy để mang về một lượng truy cập, các trung tâm buộc phải tìm mọi cách giữ chân leads bằng cách tương tác liên tục và thu thập thông tin (SĐT, Email) ngay trên luồng bình luận. Việc phản hồi chậm trễ một bình luận trên Facebook đồng nghĩa với việc trực tiếp đốt cháy ngân sách quảng cáo. 1Stream giải quyết triệt để rủi ro này bằng việc tích hợp API phản hồi tức thì.
+    \item \textbf{Facebook (Kênh chuyển đổi, phễu giữa/dưới \& Nuôi dưỡng):} Bất chấp sự trỗi dậy mạnh mẽ của TikTok, Facebook vẫn duy trì vị thế là nền tảng cốt lõi nhất của các trung tâm tiếng Anh tại Việt Nam để thực hiện mục tiêu chuyển đổi (conversion) và chốt sale\footnote{CHIẾN DỊCH QUẢNG CÁO KHÓA HỌC TIẾNG ANH TRÊN FACEBOOK -- SPEAK NOW (nguồn đã dẫn).}. Các fanpage với hàng chục ngàn lượt theo dõi được xem như ``mặt tiền kỹ thuật số'' của trung tâm, là nơi họ tổ chức các buổi livestream mang tính chiều sâu chuyên môn cao hơn (như chữa đề thi trực tiếp, giải đáp các điểm ngữ pháp phức tạp, v.v.). Theo các báo cáo về chi phí quảng cáo, giá thầu trên Facebook (CPC -- Cost Per Click) cho ngành giáo dục tại Việt Nam hiện đang neo ở mức khá cao, dao động khoảng 1.06 USD (tương đương hơn 24.500 VNĐ) cho mỗi lượt click\cite{web-022}. Với chi phí đắt đỏ như vậy để mang về một lượng truy cập, các trung tâm buộc phải tìm mọi cách giữ chân leads bằng cách tương tác liên tục và thu thập thông tin (SĐT, Email) ngay trên luồng bình luận. Việc phản hồi chậm trễ một bình luận trên Facebook đồng nghĩa với việc trực tiếp đốt cháy ngân sách quảng cáo. 1Stream giải quyết triệt để rủi ro này bằng việc tích hợp API phản hồi tức thì.
 
     \item \textbf{YouTube (Kênh lưu trữ \& SEO dài hạn):} Dù cũng được các trung tâm sử dụng trong chiến lược đa phương tiện\footnote{[Online] Trung Tâm Tiếng Anh IGEMS Tuyển Dụng Thực Tập Sinh Dạy Tiếng Anh (nguồn đã dẫn).}, YouTube tại Việt Nam mang tính chất của một thư viện lưu trữ các bài giảng dài (VOD -- Video On Demand) hoặc tối ưu hóa công cụ tìm kiếm (SEO) nhiều hơn là một nền tảng bùng nổ cho các phiên livestream chốt đơn trực tiếp (live-commerce) có tính tương tác cao.
 \end{enumerate}
@@ -151,7 +151,7 @@ Từ những phân tích trên, chiến lược của 1Stream trong việc thi�
 % 3. HỆ THỐNG HÓA BẢNG CẤU TRÚC THỊ TRƯỜNG MỤC TIÊU
 % ============================================================
 
-\subsubsection{Hệ thống hóa bảng cấu trúc thị trường mục tiêu}
+\subsection{Hệ thống hóa bảng cấu trúc thị trường mục tiêu}
 
 Bảng dưới đây phân cấp mức độ phù hợp để đội ngũ Marketing ưu tiên nguồn lực.
 
@@ -215,7 +215,7 @@ Các tiêu chí đều hướng đến tối ưu quy trình bán hàng, không c
 % 4. HÀM Ý QUẢN TRỊ CHIẾN LƯỢC MARKETING
 % ============================================================
 
-\subsubsection{Hàm ý quản trị chiến lược marketing và định hướng đóng gói sản phẩm (MVP)}
+\subsection{Hàm ý quản trị chiến lược marketing và định hướng đóng gói sản phẩm (MVP)}
 
 Từ chân dung thị trường trên, 1Stream cần ưu tiên ba định hướng trong 6--12 tháng tới.
 
@@ -233,7 +233,7 @@ Một giám đốc trung tâm ngoại ngữ SME hoàn toàn sẵn sàng trích r
 % 5. KẾT LUẬN KHÁI QUÁT
 % ============================================================
 
-\subsubsection{Kết luận khái quát}
+\subsection{Kết luận khái quát}
 
 Trong năm đầu, 1Stream nên tập trung vào \textbf{gần 2.000 trung tâm ngoại ngữ, tin học tại TP.HCM}\footnote{Gần 2.000 trung tâm ngoại ngữ, tin học được cấp phép (nguồn đã dẫn).}, ưu tiên SME có 3--5 nhân sự marketing và livestream 3--5 lần/tuần trên TikTok, Facebook.
 

@@ -1,0 +1,60 @@
+\chapter{Nguồn dữ liệu và vị trí kiểm chứng}
+
+Phụ lục này liên kết các bảng chính trong Chương 4 với vị trí dữ liệu tương ứng. Các liên kết được rút gọn bằng tên nguồn để bảo đảm tài liệu dễ đọc; người đọc có thể mở trực tiếp nguồn qua phần chữ màu xanh.
+
+\section{Bản đồ đối chiếu với bảng tính tài chính}
+
+\begin{longtable}{L{3.8cm}L{4.2cm}L{7.1cm}}
+\toprule
+\TableHeader Nội dung báo cáo & \color{white}\sffamily\bfseries Sheet/range kiểm chứng & \color{white}\sffamily\bfseries Ghi chú \\
+\midrule
+\endfirsthead
+\toprule
+\TableHeader Nội dung báo cáo & \color{white}\sffamily\bfseries Sheet/range kiểm chứng & \color{white}\sffamily\bfseries Ghi chú \\
+\midrule
+\endhead
+Giả định chung, gói và đơn giá & \FinancialSheet -- \textbf{Giả định}, A1:I215 & Nguồn dữ liệu trung tâm của mô hình. \\
+Giá và tính năng gói & \FinancialSheet -- \textbf{So sánh gói dịch vụ}, A4:E25 & Giá, quota, chi phí biến đổi và phân khúc phù hợp. \\
+Doanh thu theo nguồn & \FinancialSheet -- \textbf{Doanh thu \& Chi phí}, A5:G13 & Thuê bao từng gói, overage, phí khởi tạo và tổng doanh thu. \\
+COGS và OPEX & \FinancialSheet -- \textbf{Doanh thu \& Chi phí}, A15:G51 & Chi phí biến đổi, chi phí cố định và tỷ trọng từng nhóm. \\
+Khách hàng và marketing & \FinancialSheet -- \textbf{Kế hoạch Marketing}, A10:H71 & Khách mới, CAC, ngân sách, lộ trình Năm 0--1 và kênh. \\
+KQKD, dòng tiền và vốn & \FinancialSheet -- \textbf{KQKD \& Dòng tiền}, A4:G43 & Doanh thu, EBIT, tiền mặt, vốn và điểm hòa vốn. \\
+Hiệu quả cho khách hàng & \FinancialSheet -- \textbf{Hiệu quả tài chính cho KH}, A13:D39 & So sánh chi phí vận hành trước và sau gói Starter. \\
+\bottomrule
+\end{longtable}
+
+\section{Ảnh kiểm chứng từ Google Sheet}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sheet_pnl_cashflow.png}
+\caption{KQKD, dòng tiền, nhu cầu vốn và điểm hòa vốn -- sheet KQKD \& Dòng tiền, A1:G43}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sheet_marketing_plan.png}
+\caption{Kế hoạch khách hàng và ngân sách marketing -- sheet Kế hoạch Marketing, A10:H29}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sheet_customer_roi.png}
+\caption{Hiệu quả tài chính cho khách hàng gói Livestream Starter -- sheet Hiệu quả tài chính cho KH, A13:D39}
+\end{figure}
+
+\section{Nguồn kế hoạch kinh doanh và nguồn công khai}
+
+\begin{itemize}
+    \item \BusinessPlanDrive: phạm vi MVP, ICP, kế hoạch 90 ngày, chương trình pilot, phễu chuyển đổi và ma trận rủi ro.
+    \item \FinancialSheet: toàn bộ giả định, công thức doanh thu, chi phí, dòng tiền, nhu cầu vốn và điểm hòa vốn.
+    \item \href{https://en.baochinhphu.vn/viet-nams-e-commerce-market-up-20-in-2024-111250107151510926.htm}{Viet Nam Government News -- E-commerce 2024}: bối cảnh thị trường thương mại điện tử Việt Nam.
+    \item \href{https://ilive.vn/pricing}{iLive -- Bảng giá AI Livestream}: đối chiếu giá gói livestream AI theo giờ-kênh.
+    \item \href{https://www.sapo.vn/blog/gia-thue-nguoi-livestream}{Sapo -- Giá thuê người livestream}: đối chiếu phương án thuê host theo giờ, buổi và tháng.
+    \item \href{https://ai.google.dev/gemini-api/docs/pricing}{Google AI -- Gemini API Pricing}: đơn giá mô hình dùng trong routing và tính chi phí AI reply.
+    \item \href{https://developers.openai.com/api/docs/pricing}{OpenAI -- API Pricing}: mức giá mô hình fallback trong kiến trúc AI.
+\end{itemize}
+
+\begin{infobox}[Nguyên tắc sử dụng nguồn]
+Số liệu thị trường và bảng giá công khai được dùng để mô tả bối cảnh hoặc đối chiếu vị trí giá. Dự phóng tài chính của 1Stream được tính từ \FinancialSheet và được cập nhật bằng dữ liệu hợp đồng, log sử dụng, chi phí nhà cung cấp và retention thực tế trong quá trình vận hành.
+\end{infobox}

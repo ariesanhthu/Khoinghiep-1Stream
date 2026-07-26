@@ -1,0 +1,33 @@
+\section{Rủi ro chính và phương án giảm thiểu}
+
+\begin{longtable}{L{3.0cm}L{1.6cm}L{1.6cm}L{3.5cm}L{5.0cm}}
+\caption{Ma trận rủi ro tài chính, thị trường và vận hành}\label{tab:risk-matrix}\\
+\toprule
+\TableHeader Rủi ro & \color{white}\sffamily\bfseries Xác suất & \color{white}\sffamily\bfseries Tác động & \color{white}\sffamily\bfseries Dấu hiệu cảnh báo & \color{white}\sffamily\bfseries Phương án giảm thiểu \\
+\midrule
+\endfirsthead
+\toprule
+\TableHeader Rủi ro & \color{white}\sffamily\bfseries Xác suất & \color{white}\sffamily\bfseries Tác động & \color{white}\sffamily\bfseries Dấu hiệu cảnh báo & \color{white}\sffamily\bfseries Phương án giảm thiểu \\
+\midrule
+\endhead
+Chu kỳ bán B2B dài hơn kế hoạch & Trung bình & Cao & Demo tăng nhưng không gửi dữ liệu, không chốt phạm vi hoặc người duyệt ngân sách vắng mặt & Ưu tiên khách được giới thiệu; audit trước; thu phí/đặt cọc pilot; theo dõi từng bước lead--demo--data--pilot--paid. \\
+Tỷ lệ chuyển đổi thấp & Trung bình & Cao & Sau 20 tài khoản đúng ICP hoặc 3--4 tuần không có demo/pilot & Điều chỉnh một biến mỗi chu kỳ: ICP, thông điệp hoặc đề nghị; dừng kênh sau hai chu kỳ không cải thiện. \\
+Churn và mùa vụ tuyển sinh & Trung bình & Cao & Mức sử dụng giảm, không có chiến dịch tháng tiếp theo, renewal chậm & Gói linh hoạt, annual prepay giảm giá, mở rộng use case FAQ/lead ngoài phiên live, theo dõi cohort và lịch khai giảng. \\
+Dữ liệu học phí, lịch học hoặc ưu đãi sai & Trung bình & Cao & Nhiều chỉnh sửa sát giờ, dữ liệu không có người duyệt, phiên bản tài liệu mâu thuẫn & Checklist dữ liệu, người duyệt bắt buộc, versioning, ngày hết hiệu lực và dừng phản hồi khi dữ liệu chưa xác nhận. \\
+AI trả lời ngoài phạm vi & Trung bình & Cao & Tỷ lệ chuyển người giảm bất thường, phản hồi không truy về nguồn dữ liệu & Whitelist intent, ngưỡng tin cậy, RAG trên dữ liệu đã duyệt, log toàn bộ phản hồi và chuyển người khi thiếu thông tin. \\
+Chi phí video/GPU cao hơn kế hoạch & Trung bình & Trung bình--Cao & Cost/video hoặc cost/giờ-kênh vượt ngân sách, retry tăng & Quota theo gói, cache asset, chỉ render lại scene lỗi, thuê GPU theo job, rà soát giá nhà cung cấp hàng quý. \\
+API hoặc chính sách nền tảng thay đổi & Trung bình & Cao & Lỗi kết nối, quyền API bị thu hồi, cảnh báo tài khoản & Tách lớp tích hợp, kiểm tra quyền trước phiên, phương án hỗ trợ thủ công, không cam kết chức năng chưa được nền tảng cho phép. \\
+Quyền hình ảnh, giọng nói và dữ liệu cá nhân & Thấp & Cao & Thiếu văn bản cho phép, tài sản không rõ nguồn, yêu cầu dùng dữ liệu thật trong demo & Xác nhận quyền bằng văn bản, thu thập tối thiểu, phân quyền, mã hóa, ẩn danh báo cáo và xóa/trả dữ liệu sau pilot. \\
+Năng lực hỗ trợ không theo kịp số pilot & Trung bình & Cao & Tồn đọng ticket, onboarding kéo dài, lỗi S1/S2 chưa xử lý & Giới hạn tối đa ba pilot đồng thời; chuẩn hóa template; chỉ tuyển thêm CSKH/kỹ thuật khi đạt ngưỡng doanh thu và tải hỗ trợ. \\
+Thiếu thanh khoản & Trung bình & Cao & Tiền mặt dự báo dưới 40 triệu VNĐ hoặc doanh thu chậm hơn kế hoạch hai quý & Duy trì dự trữ 73,45 triệu VNĐ trong vòng 1, rà forecast hàng tháng, hoãn tuyển dụng/marketing và chuẩn bị vòng 2 theo cột mốc. \\
+Sai lệch dự phóng do churn, mix gói hoặc nhân sự & Trung bình & Cao & Doanh thu/khách, churn hoặc quỹ lương lệch đáng kể so với model & Cập nhật sheet Giả định hàng tháng, chạy kịch bản cơ sở--thận trọng--tăng trưởng và phê duyệt lại ngân sách. \\
+\bottomrule
+\end{longtable}
+\SheetRef{Giả định}{mục C, D, E và H; KQKD \& Dòng tiền, A18:G29}
+\BPRef{trang 119--127, Bảng 53--57}
+
+\begin{riskbox}[Cơ chế phản ứng sự cố]
+Sự cố nghiêm trọng liên quan đến dữ liệu, uy tín, quyền nội dung hoặc tài khoản nền tảng phải được dừng ngay, ghi nhận, thông báo đầu mối, khắc phục, kiểm thử lại và chỉ khôi phục sau khi khách hàng phê duyệt. Sự cố trung bình sử dụng phương án thủ công hoặc nội dung dự phòng; lỗi nhẹ được đưa vào backlog theo ưu tiên.
+\end{riskbox}
+
+Rủi ro được theo dõi bằng chỉ báo sớm và người chịu trách nhiệm, không chỉ bằng mô tả định tính. Mỗi kỳ báo cáo phải cập nhật xác suất, tác động, tình trạng xử lý và ảnh hưởng đến dòng tiền hoặc cột mốc gọi vốn.

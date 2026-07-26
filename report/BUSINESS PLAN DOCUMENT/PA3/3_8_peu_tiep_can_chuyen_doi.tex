@@ -43,7 +43,7 @@
 %   - Phải xác định nguồn dữ liệu dùng để tính KPI
 % ============================================================
 
-\subsection{Phễu tiếp cận và chuyển đổi khách hàng}
+\section{Phễu tiếp cận và chuyển đổi khách hàng}
 
 Trong phạm vi mục này, sẽ có 2 phần là chiến lược phễu và thông điệp theo từng tầng và \textbf{hạ tầng
 tracking}: landing page, form thu lead, danh sách sự kiện đo lường, nơi lưu dữ
@@ -51,7 +51,7 @@ liệu và cách chuyển lead cho người xử lý. Mục tiêu là bảo đ�
 trọng của khách hàng đều được ghi nhận thành dữ liệu để đánh giá hiệu quả chuyển đổi,
 thay vì chỉ đánh giá chiến dịch bằng cảm tính.
 
-\subsubsection{Khung phễu chuyển đổi cần được hệ thống ghi nhận}
+\subsection{Khung phễu chuyển đổi cần được hệ thống ghi nhận}
 
 Phễu chuyển đổi của 1Stream trong giai đoạn MVP được thiết kế theo mô hình B2B
 có hỗ trợ trực tiếp. Khách hàng không tự mua phần mềm ngay sau khi xem quảng cáo;
@@ -134,7 +134,7 @@ onboarding và có ít nhất một phiên thử nghiệm được chạy bằng
 dữ liệu mẫu đã được duyệt. Đây là thời điểm khách hàng bắt đầu nhìn thấy giá trị
 cốt lõi của sản phẩm: video AI, vận hành giờ-kênh và hỗ trợ thu lead.
 
-\subsubsection{Landing page và form chuyển đổi}
+\subsection{Landing page và form chuyển đổi}
 
 Landing page của 1Stream phải đóng vai trò là điểm chuyển đổi trung tâm cho các
 kênh ở mục 3.6. Trang này không chỉ giới thiệu sản phẩm, mà phải dẫn khách hàng
@@ -166,28 +166,28 @@ nguồn và trạng thái của từng lead.
         Tiêu đề và mô tả ngắn &
         Giải thích 1Stream giúp trung tâm tạo/vận hành livestream tuyển sinh từ
         dữ liệu khóa học đã duyệt. &
-        \texttt{page\_view} \\
+        \path{page_view} \\
 
         Video demo ngắn &
         Cho khách thấy ví dụ video AI, cách trả lời câu hỏi và cách thu lead. &
-        \texttt{demo\_play}, \texttt{demo\_complete} \\
+        \path{demo_play}, \path{demo_complete} \\
 
         Nút đặt lịch demo &
         Chuyển khách có nhu cầu rõ sang bước hẹn tư vấn. &
-        \texttt{demo\_cta\_click}, \texttt{booking\_created} \\
+        \path{demo_cta_click}, \path{booking_created} \\
 
         Form đăng ký pilot &
         Thu thông tin để đánh giá mức phù hợp ICP và khả năng chạy thử. &
-        \texttt{form\_start}, \texttt{form\_submit} \\
+        \path{form_start}, \path{form_submit} \\
 
         Checklist dữ liệu cần chuẩn bị &
         Giúp khách biết cần gửi học phí, lịch học, FAQ, ưu đãi và nội dung mẫu
         trước khi pilot. &
-        \texttt{checklist\_download} \\
+        \path{checklist_download} \\
 
         Thông tin liên hệ Zalo/email &
         Tạo đường dự phòng cho khách chưa muốn điền form hoặc cần hỏi nhanh. &
-        \texttt{contact\_click} \\ \bottomrule
+        \path{contact_click} \\ \bottomrule
     \end{tabularx}
     \rowcolors{2}{}{}
 \end{table}
@@ -276,7 +276,7 @@ hợp ICP. Trong giai đoạn đầu, nhóm có thể dùng Google Form, Tally h
     \rowcolors{2}{}{}
 \end{table}
 
-\subsubsection{Danh sách sự kiện tracking}
+\subsection{Danh sách sự kiện tracking}
 
 
 \begin{table}[H]
@@ -295,58 +295,58 @@ hợp ICP. Trong giai đoạn đầu, nhóm có thể dùng Google Form, Tally h
         \textbf{Thông tin đi kèm} &
         \textbf{Nguồn dữ liệu} \\ \midrule
 
-        \texttt{lead\_created} &
+        \path{lead_created} &
         Khi một khách hàng được thêm vào danh sách từ outreach, cộng đồng, đối
         tác hoặc form. &
         Nguồn kênh, tên đơn vị, ngành, khu vực, người phụ trách. &
         CRM/Sheet \\
 
-        \texttt{page\_view} &
+        \path{page_view} &
         Khi khách truy cập landing page. &
         UTM source, UTM campaign, thiết bị, thời điểm truy cập. &
         Web analytics \\
 
-        \texttt{demo\_play} &
+        \path{demo_play} &
         Khi khách nhấn xem video demo. &
         Vị trí video, nguồn truy cập, thời lượng xem nếu đo được. &
         Web analytics \\
 
-        \texttt{form\_submit} &
+        \path{form_submit} &
         Khi khách gửi form đăng ký demo hoặc pilot. &
         Toàn bộ trường form, nguồn kênh, thời điểm gửi. &
         Form/CRM \\
 
-        \texttt{booking\_created} &
+        \path{booking_created} &
         Khi khách đặt lịch demo thành công. &
         Ngày giờ demo, người phụ trách, trạng thái xác nhận. &
         Calendar/CRM \\
 
-        \texttt{demo\_completed} &
+        \path{demo_completed} &
         Khi buổi demo đã diễn ra. &
         Người tham dự, nhu cầu, phản đối chính, mức phù hợp ICP. &
         CRM \\
 
-        \texttt{pilot\_agreed} &
+        \path{pilot_agreed} &
         Khi khách đồng ý chạy thử hoặc gửi dữ liệu mẫu. &
         Gói pilot, phạm vi thử nghiệm, người duyệt nội dung, deadline dữ liệu. &
         CRM \\
 
-        \texttt{onboarding\_completed} &
+        \path{onboarding_completed} &
         Khi khách gửi đủ dữ liệu và nhóm cấu hình xong phiên thử nghiệm. &
         Trạng thái dữ liệu, kênh live, tài khoản, lỗi còn tồn tại. &
         Dashboard/CRM \\
 
-        \texttt{trial\_session\_completed} &
+        \path{trial_session_completed} &
         Khi phiên thử nghiệm đầu tiên hoàn tất. &
         Số giờ-kênh, số bình luận, số lead ghi nhận, trạng thái phát. &
         Dashboard/log phiên \\
 
-        \texttt{feedback\_submitted} &
+        \path{feedback_submitted} &
         Khi khách gửi đánh giá sau demo hoặc sau pilot. &
         Điểm hài lòng, vấn đề, ý định tiếp tục, yêu cầu chỉnh sửa. &
         Survey/CRM \\
 
-        \texttt{paid\_conversion} &
+        \path{paid_conversion} &
         Khi khách ký hợp đồng hoặc thanh toán gói đầu tiên. &
         Gói mua, giá trị, ngày bắt đầu, nguồn lead, người phụ trách. &
         CRM/bảng doanh thu \\ \bottomrule
@@ -361,7 +361,7 @@ các sự kiện như demo, pilot, onboarding hoặc trả phí. Khi số lượ
 cấu trúc này có thể được chuyển sang CRM hoặc dashboard nội bộ mà không phải đổi
 lại định nghĩa KPI.
 
-\subsubsection{Luồng dữ liệu lead và phân công xử lý}
+\subsection{Luồng dữ liệu lead và phân công xử lý}
 
 Luồng dữ liệu lead cần đủ rõ để trả lời câu hỏi: lead đến từ đâu, được lưu ở đâu,
 ai chịu trách nhiệm và trạng thái hiện tại là gì. Đối với MVP, luồng dữ liệu đề
@@ -441,7 +441,7 @@ onboarding và hoàn tất phiên thử nghiệm phải có \textbf{ngày giờ 
 đây là dữ liệu dùng để tính tốc độ chuyển đổi và thời gian từ đăng ký đến phiên
 đầu tiên.
 
-\subsubsection{Bảng dữ liệu đo lường cho phễu chuyển đổi}
+\subsection{Bảng dữ liệu đo lường cho phễu chuyển đổi}
 
 Các sự kiện tracking cần được định nghĩa thống nhất để nhóm có thể đọc kết quả
 phễu theo cùng một cách. Nếu không xác định trước sự kiện và nguồn dữ liệu, các
@@ -462,12 +462,12 @@ nhất quán. Bảng dưới đây tóm tắt dữ liệu cần thu và ý nghĩ
         \textbf{Nhóm chỉ số cần đo} & \textbf{Sự kiện/nguồn dữ liệu sử dụng} & \textbf{Ý nghĩa đối với quyết định kênh} \\ \midrule
 
         Số người tiếp cận &
-        \texttt{page\_view}, analytics từ Facebook/TikTok/LinkedIn, danh sách
+        \path{page_view}, analytics từ Facebook/TikTok/LinkedIn, danh sách
         outreach. &
         Biết kênh nào tạo được độ phủ ban đầu. \\
 
         Lượt đăng ký dùng thử/demo &
-        \texttt{form\_submit}, \texttt{booking\_created}. &
+        \path{form_submit}, \path{booking_created}. &
         Biết kênh nào tạo nhu cầu thật, không chỉ lượt xem. \\
 
         Tỷ lệ phản hồi từ tiếp cận trực tiếp &
@@ -475,15 +475,15 @@ nhất quán. Bảng dưới đây tóm tắt dữ liệu cần thu và ý nghĩ
         Đánh giá chất lượng danh sách ABM và thông điệp outreach. \\
 
         Tỷ lệ demo sang pilot &
-        \texttt{demo\_completed}, \texttt{pilot\_agreed}. &
+        \path{demo_completed}, \path{pilot_agreed}. &
         Biết demo có đủ thuyết phục và khách có đủ điều kiện thử nghiệm không. \\
 
         Tỷ lệ hoàn thành onboarding &
-        \texttt{pilot\_agreed}, \texttt{onboarding\_completed}. &
+        \path{pilot_agreed}, \path{onboarding_completed}. &
         Kiểm tra khách có dữ liệu đủ chuẩn và quy trình setup có quá khó không. \\
 
         Thời gian từ đăng ký đến phiên đầu tiên &
-        Thời điểm \texttt{form\_submit} đến \texttt{trial\_session\_completed}. &
+        Thời điểm \path{form_submit} đến \path{trial_session_completed}. &
         Đánh giá tốc độ triển khai của quy trình kỹ thuật. \\
 
         Số lead ghi nhận trong pilot &
@@ -491,11 +491,11 @@ nhất quán. Bảng dưới đây tóm tắt dữ liệu cần thu và ý nghĩ
         Chứng minh giá trị vận hành của 1Stream trong tình huống thật. \\
 
         Phản hồi và mức hài lòng &
-        \texttt{feedback\_submitted}, form khảo sát sau pilot. &
+        \path{feedback_submitted}, form khảo sát sau pilot. &
         Xác định điểm cần cải thiện và khả năng chuyển sang trả phí. \\
 
         Khách hàng trả phí mới &
-        \texttt{paid\_conversion}, CRM/bảng doanh thu. &
+        \path{paid_conversion}, CRM/bảng doanh thu. &
         Là dữ liệu đầu ra để tính CAC và hiệu quả thương mại. \\ \bottomrule
     \end{tabularx}
     \rowcolors{2}{}{}

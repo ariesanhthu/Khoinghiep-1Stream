@@ -33,7 +33,7 @@
 % TODO (Nguyễn Anh Thư): Tổng hợp toàn bộ giả định từ 3.1–3.12 vào danh sách
 % Cả nhóm review chéo để xác nhận giả định vs. thông tin đã kiểm chứng
 
-\subsection{Rủi ro, giả định và kế hoạch kiểm chứng}
+\section{Rủi ro, giả định và kế hoạch kiểm chứng}
 
 Trong giai đoạn PA3, các hoạt động quảng bá và tiếp cận thị trường của 1Stream được triển khai khi sản phẩm vẫn ở trạng thái MVP có hỗ trợ vận hành. Vì vậy, nhóm không xem các nhận định về nhu cầu khách hàng, hiệu quả kênh quảng bá, khả năng giảm công việc hoặc mức sẵn sàng trả phí là kết luận đã được chứng minh.
 
@@ -45,7 +45,7 @@ Mục này có ba mục tiêu:
     \item xác định cách kiểm chứng, đầu ra cần thu thập và tiêu chí ra quyết định đối với từng giả định.
 \end{enumerate}
 
-\subsubsection{Phân biệt thông tin đã xác nhận và giả định cần kiểm chứng}
+\subsection{Phân biệt thông tin đã xác nhận và giả định cần kiểm chứng}
 
 Thông tin trong Chương 3 được chia thành ba nhóm nhằm tránh việc sử dụng giả định như một kết luận đã được thị trường xác nhận.
 
@@ -93,7 +93,7 @@ Thông tin trong Chương 3 được chia thành ba nhóm nhằm tránh việc s
 
 Các con số như số tài khoản cần tiếp cận, số cuộc demo, số pilot, tỷ lệ phản hồi hoặc tỷ lệ chuyển sang trả phí trong Chương 3 là \textbf{mục tiêu thử nghiệm}. Đây không phải số liệu thực tế cho đến khi nhóm hoàn tất hoạt động tiếp cận và ghi nhận kết quả.
 
-\subsubsection{Nguyên tắc quản lý rủi ro trong giai đoạn pilot}
+\subsection{Nguyên tắc quản lý rủi ro trong giai đoạn pilot}
 
 Việc quản lý rủi ro của 1Stream tuân theo các nguyên tắc sau:
 
@@ -107,7 +107,7 @@ Việc quản lý rủi ro của 1Stream tuân theo các nguyên tắc sau:
     \item không mở rộng số lượng pilot khi nhóm chưa đủ khả năng hỗ trợ các khách hàng hiện tại.
 \end{itemize}
 
-\subsubsection{Phân cấp mức độ sự cố}
+\subsection{Phân cấp mức độ sự cố}
 
 Các sự cố được chia thành ba mức để xác định cách phản ứng.
 
@@ -161,7 +161,7 @@ Các sự cố được chia thành ba mức để xác định cách phản ứ
     \end{tabularx}
 \end{table}
 
-\subsubsection{Quy trình xử lý sự cố}
+\subsection{Quy trình xử lý sự cố}
 
 Khi phát hiện lỗi video, dữ liệu hoặc câu trả lời AI, nhóm thực hiện quy trình sau:
 
@@ -176,21 +176,14 @@ Khi phát hiện lỗi video, dữ liệu hoặc câu trả lời AI, nhóm th�
     \item \textbf{Phân tích nguyên nhân:} cập nhật nguyên nhân gốc, biện pháp phòng ngừa và checklist cho các pilot sau.
 \end{enumerate}
 
-\subsubsection{Bảng rủi ro vận hành}
+\subsection{Bảng rủi ro vận hành}
 
-\begin{table}[H]
-    \centering
-    \caption{Rủi ro vận hành trong giai đoạn quảng bá và pilot}
-    \label{tab:operational-risk-matrix}
+\begingroup
     \small
     \renewcommand{\arraystretch}{1.25}
-    \begin{tabularx}{\textwidth}{
-        p{0.18\textwidth}
-        p{0.09\textwidth}
-        p{0.09\textwidth}
-        X
-        p{0.16\textwidth}
-    }
+\begin{longtable}{L{2.9cm}L{1.45cm}L{1.45cm}L{5.4cm}L{2.55cm}}
+        \caption{Rủi ro vận hành trong giai đoạn quảng bá và pilot}
+        \label{tab:operational-risk-matrix}\\
         \hline
         \textbf{Rủi ro}
         & \textbf{Xác suất}
@@ -198,6 +191,15 @@ Khi phát hiện lỗi video, dữ liệu hoặc câu trả lời AI, nhóm th�
         & \textbf{Biện pháp phòng ngừa và xử lý}
         & \textbf{Người xử lý} \\
         \hline
+        \endfirsthead
+        \hline
+        \textbf{Rủi ro}
+        & \textbf{Xác suất}
+        & \textbf{Tác động}
+        & \textbf{Biện pháp phòng ngừa và xử lý}
+        & \textbf{Người xử lý} \\
+        \hline
+        \endhead
 
         Dữ liệu học phí, lịch học hoặc ưu đãi không chính xác
         &
@@ -390,10 +392,10 @@ Khi phát hiện lỗi video, dữ liệu hoặc câu trả lời AI, nhóm th�
         Project Lead và Product Lead \\
 
         \hline
-    \end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
-\subsubsection{Điều kiện dừng hoặc điều chỉnh chiến dịch}
+\subsection{Điều kiện dừng hoặc điều chỉnh chiến dịch}
 
 Một chiến dịch quảng bá không được tiếp tục chỉ vì đã được đưa vào kế hoạch. Nhóm đánh giá chiến dịch sau mỗi chu kỳ từ hai đến bốn tuần hoặc sau khi đạt số lượng mẫu tối thiểu.
 
@@ -465,7 +467,7 @@ Một chiến dịch quảng bá không được tiếp tục chỉ vì đã đ�
 
 Đối với thông điệp truyền thông, nhóm chỉ thay đổi một hoặc hai yếu tố trong mỗi lần thử nghiệm, chẳng hạn như vấn đề được nhấn mạnh, đối tượng nhận thông điệp hoặc CTA. Việc thay đổi đồng thời quá nhiều yếu tố sẽ làm nhóm không xác định được nguyên nhân dẫn đến kết quả.
 
-\subsubsection{Danh sách giả định cần kiểm chứng}
+\subsection{Danh sách giả định cần kiểm chứng}
 
 Các giả định được tổng hợp từ nội dung Chương 3 và được đánh mã để theo dõi trong quá trình thực hiện.
 
@@ -667,7 +669,7 @@ Các giả định được tổng hợp từ nội dung Chương 3 và được
     \hline
 \end{longtable}
 
-\subsubsection{Kế hoạch kiểm chứng giả định}
+\subsection{Kế hoạch kiểm chứng giả định}
 
 Mỗi giả định phải được kiểm chứng bằng một hoạt động tạo ra đầu ra có thể xem xét. Nhóm không xem các cuộc trao đổi không có biên bản, lời khen chung chung hoặc lượt tương tác trên mạng xã hội là bằng chứng đầy đủ.
 
@@ -916,7 +918,7 @@ Mỗi giả định phải được kiểm chứng bằng một hoạt động t
     \hline
 \end{longtable}
 
-\subsubsection{Cơ chế ghi nhận kết quả kiểm chứng}
+\subsection{Cơ chế ghi nhận kết quả kiểm chứng}
 
 Mỗi giả định được quản lý trong một bảng theo dõi chung với các trường:
 
@@ -936,7 +938,7 @@ Mỗi giả định được quản lý trong một bảng theo dõi chung với
 
 Một giả định chỉ được chuyển sang trạng thái \textbf{được xác nhận ban đầu} khi có đầu ra kiểm tra được như biên bản phỏng vấn, dữ liệu hành vi, log hệ thống, báo cáo pilot, biểu mẫu thanh toán hoặc quyết định mua. Nhận xét chủ quan của thành viên trong nhóm không được xem là bằng chứng độc lập.
 
-\subsubsection{Kiểm tra tính nhất quán với Chương Sản phẩm}
+\subsection{Kiểm tra tính nhất quán với Chương Sản phẩm}
 
 Trước khi phát hành tài liệu quảng bá hoặc đề xuất pilot, Project Lead và Product Lead cần kiểm tra các điều kiện sau:
 
@@ -950,7 +952,7 @@ Trước khi phát hành tài liệu quảng bá hoặc đề xuất pilot, Proj
     \item mọi thay đổi về phạm vi MVP phải được cập nhật đồng thời trong Chương Sản phẩm, nội dung quảng bá và đề xuất pilot.
 \end{enumerate}
 
-\subsubsection{Điều kiện mở rộng sau pilot}
+\subsection{Điều kiện mở rộng sau pilot}
 
 Nhóm chỉ mở rộng số lượng khách hàng, ngân sách hoặc kênh quảng bá khi đạt đồng thời các điều kiện sau:
 
@@ -967,7 +969,7 @@ Nhóm chỉ mở rộng số lượng khách hàng, ngân sách hoặc kênh qu�
 
 Nếu các điều kiện trên chưa đạt, nhóm ưu tiên sửa sản phẩm, điều chỉnh ICP, thay đổi thông điệp hoặc thu hẹp phạm vi thử nghiệm thay vì tăng ngân sách quảng bá.
 
-\subsubsection{Kết luận}
+\subsection{Kết luận}
 
 Rủi ro lớn nhất của 1Stream trong giai đoạn PA3 không chỉ là lỗi kỹ thuật, mà còn là việc truyền thông vượt quá năng lực MVP, lựa chọn sai khách hàng hoặc xem sự quan tâm ban đầu như bằng chứng về nhu cầu trả phí.
 

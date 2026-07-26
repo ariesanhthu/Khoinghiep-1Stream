@@ -65,11 +65,11 @@
 %     sơ bộ, Nhật xác nhận lại theo hạ tầng đo lường thực tế.
 % ============================================================
 
-\subsection{Chỉ số đo lường hiệu quả}
+\section{Chỉ số đo lường hiệu quả}
 
 Hệ thống chỉ số trong mục này được thiết kế cho giai đoạn Pilot (thử nghiệm) của 1Stream --- thời điểm sản phẩm mới ở mức MVP và nhóm chưa phát sinh doanh thu ổn định. Vì vậy, toàn bộ các con số mục tiêu nêu dưới đây được xác lập với vai trò \textbf{giả định ban đầu} (baseline assumption) phục vụ mục đích học hỏi và ra quyết định, chứ không phải cam kết kết quả. Trong giai đoạn này, quy mô mẫu còn nhỏ (số trung tâm tiếp cận, số phiên livestream và số pilot đều ở mức vài chục trở xuống), nên các tỷ lệ phần trăm chỉ mang tính tham khảo định hướng và cần được kiểm chứng lại khi có đủ dữ liệu thực tế. Nguyên tắc xuyên suốt là đo để \emph{biết đang ở đâu và nên tiếp tục hay dừng}, không phải đo để chứng minh sản phẩm thành công.
 
-\subsubsection{Phân biệt các trạng thái khách hàng trong phễu}
+\subsection{Phân biệt các trạng thái khách hàng trong phễu}
 
 Để các KPI không bị hiểu nhầm hoặc cộng gộp sai, nhóm thống nhất phân biệt rõ năm trạng thái khách hàng theo mức độ cam kết tăng dần. Cách phân biệt này áp dụng nhất quán cho mọi công thức KPI và cho việc theo dõi phễu chuyển đổi trong giai đoạn Pilot.
 
@@ -93,7 +93,7 @@ Hệ thống chỉ số trong mục này được thiết kế cho giai đoạn 
     \end{tabularx}
 \end{table}
 
-\subsubsection{Bảng chỉ số KPI theo nhóm mục tiêu}
+\subsection{Bảng chỉ số KPI theo nhóm mục tiêu}
 
 Các KPI được nhóm theo sáu tầng của hành trình khách hàng: nhận biết, quan tâm, chuyển đổi, kích hoạt và sử dụng, hài lòng và giữ chân, cùng hiệu quả chi phí. Với mỗi KPI, bảng nêu rõ ý nghĩa, công thức tính, nguồn dữ liệu, tần suất cập nhật, người phụ trách cập nhật số liệu và mục tiêu giả định. Những ô ghi ``theo dõi'' là các chỉ số nhóm chủ động chưa đặt mốc cứng vì chưa có cơ sở dữ liệu để suy ra một con số hợp lý --- việc gán một mục tiêu tùy tiện sẽ không phản ánh đúng thực tế.
 
@@ -176,7 +176,7 @@ Chi phí có một khách hàng mới (CAC) & Chi phí để có một khách tr
 
 {\footnotesize\itshape \textsuperscript{*}Cột ``Nguồn dữ liệu'' được chốt theo quy ước tracking MVP: Sheet/CRM là nơi tổng hợp cuối cùng, còn các log nền tảng là nguồn gốc để kiểm tra và đối chiếu.}
 
-\subsubsection{Công thức phễu cơ bản}
+\subsection{Công thức phễu cơ bản}
 
 Các tỷ lệ chuyển đổi giữa những tầng liền kề của phễu được tính theo cùng một dạng ``số đầu ra chia số đầu vào'', giúp so sánh nhất quán giữa các chu kỳ và giữa các kênh. Các công thức dưới đây thống nhất với cột ``Công thức'' của Bảng~\ref{tab:pa3-kpi-full}.
 
@@ -194,7 +194,7 @@ Các tỷ lệ chuyển đổi giữa những tầng liền kề của phễu đ
 
 Trong giai đoạn Pilot, do số khách hàng trả phí đầu tiên rất nhỏ (giả định 0--2 đơn vị), giá trị CAC tính ra sẽ dao động mạnh và \textbf{không nên} được xem như CAC ổn định của mô hình. Nhóm ghi nhận CAC ở đây như một ``CAC thử nghiệm'' để làm mốc so sánh về sau, thay vì dùng nó để kết luận về khả năng sinh lời.
 
-\subsubsection{Điều kiện tiếp tục hoặc dừng một kênh}
+\subsection{Điều kiện tiếp tục hoặc dừng một kênh}
 
 Mỗi kênh quảng bá được đánh giá định kỳ theo một trong bốn trạng thái dưới đây. Các ngưỡng nêu ra là ngưỡng giả định ban đầu; khi có dữ liệu thực tế của vài chu kỳ, nhóm sẽ hiệu chỉnh lại cho phù hợp. Nguyên tắc chung: một kênh chỉ được giữ nếu vừa tạo ra lead \emph{đúng ICP}, vừa có chi phí mỗi lead nằm trong ngưỡng chấp nhận được.
 
