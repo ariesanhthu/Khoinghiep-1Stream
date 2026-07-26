@@ -11,53 +11,69 @@
 \newcommand{\ClassName}{23CLC}
 \newcommand{\InstructorName}{TS. Đinh Bá Tiến}
 \newcommand{\SubmissionDate}{26/07/2026}
-\newcommand{\DocumentVersion}{Phiên bản 4.0.0}
+\newcommand{\DocumentVersion}{Phiên bản 4.0.4}
 \newcommand{\Confidentiality}{Business Plan Document}
+\newcommand{\BusinessIllustration}{%
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] at (0,0)
+      {\includegraphics[width=10.25cm]{imgs/logo2.jpg}};
+\end{tikzpicture}%
+}
 
 \begin{document}
 
 \begin{titlepage}
-\pagecolor{StreamCream}
-\centering
-\vspace*{1.0cm}
-{\sffamily\bfseries\color{StreamOrange}\fontsize{18}{22}\selectfont
-ĐỒ ÁN MÔN HỌC KHỞI NGHIỆP\par}
-\vspace{1.4cm}
-{\sffamily\bfseries\color{StreamNavy}\fontsize{34}{42}\selectfont
-BUSINESS PLAN DOCUMENT\par}
-\vspace{0.6cm}
-{\color{StreamOrange}\rule{0.74\textwidth}{2pt}\par}
-\vspace{0.9cm}
-{\sffamily\bfseries\color{StreamNavy}\fontsize{29}{35}\selectfont
-\ProjectName\par}
-\vspace{0.4cm}
-{\sffamily\color{StreamGray}\Large \ProjectTagline\par}
-\vfill
-\begin{tcolorbox}[
-  width=0.86\textwidth,
-  colback=white,
-  colframe=StreamBlue!35,
-  arc=4mm
-]
-\centering
-{\sffamily\bfseries\color{StreamOrange}\LARGE KẾ HOẠCH KINH DOANH TỔNG HỢP\par}
-\vspace{0.4cm}
-{\sffamily\color{StreamNavy}\large Nhóm \TeamName{} -- Lớp \ClassName\par}
-\vspace{0.3cm}
-{\sffamily\color{StreamGray}Giảng viên: \InstructorName\par}
-{\sffamily\color{StreamGray}Ngày cập nhật: \SubmissionDate{} -- \DocumentVersion\par}
-\vspace{0.5cm}
-{\sffamily\small\color{StreamNavy}
-Nguyễn Công Toàn -- 23127500 \quad
-Lê Nguyên Nhật -- 23127239\\
-Nguyễn Ngọc Cảnh -- 23127161 \quad
-Trần Minh Quang -- 23127464\\
-Nguyễn Anh Thư -- 23127266\par}
-\end{tcolorbox}
-\vfill
-{\sffamily\color{StreamGray}
-Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM\\
-Khoa Công nghệ Thông tin\par}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[paperBg] (current page.south west) rectangle (current page.north east);
+  \fill[brandNavy] (current page.north west) rectangle ($(current page.north west)+(6.1cm,-\paperheight)$);
+  \fill[brandBlue] ($(current page.north west)+(6.1cm,0)$) -- ($(current page.north west)+(7.65cm,0)$) -- ($(current page.south west)+(6.1cm,0)$) -- cycle;
+  \fill[brandCyan,opacity=.85] ($(current page.north east)+(-6.9cm,0)$) -- (current page.north east) -- ($(current page.north east)+(0,-4.1cm)$) -- cycle;
+  \draw[brandGold,line width=1.4pt,opacity=.9] ($(current page.north east)+(-6.15cm,-.85cm)$) -- ($(current page.north east)+(-.9cm,-4.05cm)$);
+  \foreach \i in {0,...,15} {
+    \fill[white,opacity=.06] ($(current page.south west)+(1.25cm,1.1cm+\i*.72cm)$) circle (1.8pt);
+  }
+
+  \node[anchor=north west,text=white,text width=4.55cm,align=left,font=\sffamily\bfseries\Large]
+    at ($(current page.north west)+(0.75cm,-1.35cm)$) {\CourseName};
+
+  \node[anchor=south west,text=white,text width=4.9cm,align=left,font=\sffamily\small]
+    at ($(current page.south west)+(.8cm,1.15cm)$) {\Confidentiality\\[3pt]\DocumentVersion};
+
+  \node[anchor=north west,text=brandNavy,text width=11.5cm,align=left,font=\sffamily\bfseries\fontsize{34}{40}\selectfont]
+    at ($(current page.north west)+(8.45cm,-3.05cm)$) {BUSINESS PLAN};
+  \node[anchor=north west,text=brandBlue,text width=11.5cm,align=left,font=\sffamily\bfseries\fontsize{23}{28}\selectfont]
+    at ($(current page.north west)+(8.48cm,-4.35cm)$) {DOCUMENT};
+  \draw[brandCyan,line width=1.4pt] ($(current page.north west)+(8.48cm,-5.35cm)$) -- ($(current page.north west)+(17.5cm,-5.35cm)$);
+
+  \node[anchor=north west,text=brandNavy,text width=10.8cm,align=left,font=\sffamily\bfseries\fontsize{24}{30}\selectfont]
+    at ($(current page.north west)+(8.48cm,-6.15cm)$) {\ProjectName};
+  \node[anchor=north west,text=textMuted,text width=10.6cm,align=left,font=\sffamily\Large]
+    at ($(current page.north west)+(8.48cm,-7.35cm)$) {\ProjectTagline};
+
+  \node[anchor=north west] at ($(current page.north west)+(8.48cm,-9.20cm)$) {\BusinessIllustration};
+
+  \fill[white,rounded corners=8pt] ($(current page.north west)+(8.48cm,-14.95cm)$) rectangle ($(current page.north west)+(19.25cm,-21.35cm)$);
+  \draw[lineGray,rounded corners=8pt,line width=.7pt] ($(current page.north west)+(8.48cm,-14.95cm)$) rectangle ($(current page.north west)+(19.25cm,-21.35cm)$);
+  \node[anchor=north west,text=brandNavy,font=\sffamily\small\bfseries] at ($(current page.north west)+(8.95cm,-15.35cm)$) {Nhóm};
+  \node[anchor=north west,text=brandNavy,text width=7.1cm,align=left,font=\sffamily\small] at ($(current page.north west)+(12.3cm,-15.35cm)$) {\TeamName};
+  \node[anchor=north west,text=brandNavy,font=\sffamily\small\bfseries] at ($(current page.north west)+(8.95cm,-16.05cm)$) {Lớp};
+  \node[anchor=north west,text=brandNavy,text width=7.1cm,align=left,font=\sffamily\small] at ($(current page.north west)+(12.3cm,-16.05cm)$) {\ClassName};
+  \node[anchor=north west,text=brandNavy,font=\sffamily\small\bfseries] at ($(current page.north west)+(8.95cm,-16.75cm)$) {Giảng viên};
+  \node[anchor=north west,text=brandNavy,text width=7.1cm,align=left,font=\sffamily\small] at ($(current page.north west)+(12.3cm,-16.75cm)$) {\InstructorName};
+  \node[anchor=north west,text=brandNavy,font=\sffamily\small\bfseries] at ($(current page.north west)+(8.95cm,-17.45cm)$) {Ngày cập nhật};
+  \node[anchor=north west,text=brandNavy,text width=7.1cm,align=left,font=\sffamily\small] at ($(current page.north west)+(12.3cm,-17.45cm)$) {\SubmissionDate};
+  \node[anchor=north west,text=brandNavy,font=\sffamily\small\bfseries] at ($(current page.north west)+(8.95cm,-18.15cm)$) {Thành viên};
+  \node[anchor=north west,text=brandNavy,text width=7.1cm,align=left,font=\sffamily\small] at ($(current page.north west)+(12.3cm,-18.15cm)$) {Nguyễn Công Toàn -- 23127500 \\
+                                                      Lê Nguyên Nhật -- 23127239 \\
+                                                      Nguyễn Ngọc Cảnh -- 23127161 \\
+                                                      Trần Minh Quang -- 23127464 \\
+                                                      Nguyễn Anh Thư -- 23127266};
+
+  \node[anchor=south east,text=textMuted,align=right,font=\sffamily\small]
+    at ($(current page.south east)+(-1.2cm,1.25cm)$) {Trường Đại học Khoa học tự nhiên, ĐHQG-HCM\\[3pt]{\bfseries\color{brandNavy}Khoa Công nghệ Thông tin}};
+\end{tikzpicture}
+\mbox{}
 \end{titlepage}
 \nopagecolor
 
@@ -244,9 +260,29 @@ Nguyễn Anh Thư &
 Rà soát và hoàn thiện nội dung PA3; kiểm tra tính thống nhất giữa khách hàng mục tiêu, thông điệp, kênh quảng bá, kế hoạch ra mắt, ngân sách và KPI; điều chỉnh các nội dung chưa phù hợp với phạm vi MVP. \\
 
 4.0.0 &
-Nhóm 05 &
+Nguyễn Công Toàn &
 26/07/2026 &
-Tích hợp đầy đủ PA4 về tài chính và gọi vốn; thống nhất toàn bộ tài liệu theo nhận diện 1Stream; tập trung nguồn dẫn có liên kết vào danh mục tài liệu tham khảo và chuyển nguồn kiểm chứng tài chính vào phụ lục cuối tài liệu. \\
+Soạn các nội dung về chi phí, nhu cầu vốn, biểu đồ tài chính, mô hình doanh thu, gói dịch vụ, kế hoạch doanh thu -- chi phí theo tháng/quý, dòng tiền và phân tích thời điểm thu hồi vốn/hòa vốn. \\
+
+4.0.1 &
+Trần Minh Quang &
+26/07/2026 &
+Soạn phần chi phí marketing, ngân sách quảng bá, CAC và các giả định liên quan đến chi phí thu hút khách hàng trong kế hoạch tài chính. \\
+
+4.0.2 &
+Nguyễn Ngọc Cảnh &
+26/07/2026 &
+Soạn phần rủi ro chính, phương án giảm thiểu rủi ro và giá trị đề xuất cho nhà đầu tư. \\
+
+4.0.3 &
+Nguyễn Anh Thư &
+26/07/2026 &
+Tổng hợp nội dung từ bảng tính tài chính; viết báo cáo; rà soát logic và tính nhất quán; sửa lỗi; chuẩn hóa format Business Plan Document; di chuyển phần nguồn tham khảo và bổ sung phụ lục tài chính. \\
+
+4.0.4 &
+Nhật &
+26/07/2026 &
+Chỉnh sửa và hoàn thiện nội dung tài liệu, sửa trang bìa, cập nhật contribution. \\
 
 \end{longtable}
 
