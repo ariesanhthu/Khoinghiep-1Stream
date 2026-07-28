@@ -19,6 +19,7 @@ interface LivePhoneFrameProps {
   isGenerating: boolean
   micGain: number
   product: Product
+  tickerText: string
   topComment?: ChatItem
   viewers: number
   videoRef: React.RefObject<HTMLVideoElement | null>
@@ -46,6 +47,7 @@ export function LivePhoneFrame({
   isGenerating,
   micGain,
   product,
+  tickerText,
   topComment,
   viewers,
   videoRef,
@@ -154,8 +156,8 @@ export function LivePhoneFrame({
           {showTicker && isLive && (
             <div className="pointer-events-none absolute bottom-24 left-0 z-20 w-full overflow-hidden border-y border-blue-400/20 bg-blue-700/80 py-1.5 backdrop-blur-sm">
               <div className="flex whitespace-nowrap text-[8px] font-black uppercase tracking-wide text-white animate-[marquee_20s_linear_infinite] gap-4">
-                <span>IELTS FOUNDATION 5.5 · KHAI GIẢNG 28/07 · KIỂM TRA ĐẦU VÀO MIỄN PHÍ · ĐĂNG KÝ HỌC THỬ</span>
-                <span>IELTS FOUNDATION 5.5 · KHAI GIẢNG 28/07 · KIỂM TRA ĐẦU VÀO MIỄN PHÍ · ĐĂNG KÝ HỌC THỬ</span>
+                <span>{tickerText}</span>
+                <span>{tickerText}</span>
               </div>
             </div>
           )}

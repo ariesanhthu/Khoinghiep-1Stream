@@ -1,33 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import {
-  BarChart3,
-  Clapperboard,
   Flame,
   ImageIcon,
   Plus,
   Radio,
   Settings2,
-  ShoppingBag,
   SlidersHorizontal,
   Sparkles,
-  Tag,
   Upload,
   Video,
   Zap,
 } from 'lucide-react'
 
 import { usePlatformStore } from '@/store/platformStore'
-import { useProductStore } from '@/store/productStore'
 import { useSubscriptionStore } from '@/store/subscriptionStore'
 import type { PlatformId } from '@/types'
 import {
   type CameraFilter,
   type ChatItem,
   type ContentAsset,
-  FALLBACK_PRODUCT,
-  SAMPLE_COMMENTS,
   toChatItem,
 } from './live-preview.lib'
+import { DEFAULT_CAMPAIGN_ID, LIVE_CAMPAIGNS } from './live-campaigns.data'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import type { LivePreviewOutletContext } from '@/components/layout/LivePreviewLayout'
 import { AssetCard } from './components/AssetCard'
 import { LeadCard } from './components/LeadCard'
 import { LiveControlsPanel } from './components/LiveControlsPanel'
@@ -37,10 +34,11 @@ import { ProUpsellModal } from './components/ProUpsellModal'
 import type { ProFeatureId } from './components/ProTooltip'
 
 export function LivePreviewPage() {
-  const products = useProductStore((s) => s.products)
   const platforms = usePlatformStore((s) => s.platforms)
-
-  const product = products[0] ?? FALLBACK_PRODUCT
+  const { setCampaignSubtitle } = useOutletContext<LivePreviewOutletContext>()
+  const [activeCampaignId, setActiveCampaignId] = useState(DEFAULT_CAMPAIGN_ID)
+  const campaign = LIVE_CAMPAIGNS.find((item) => item.id === activeCampaignId) ?? LIVE_CAMPAIGNS[0]
+  const product = campaign.product
 
   const [isLive, setIsLive] = useState(true)
   const [isWebcamActive, setIsWebcamActive] = useState(false)
@@ -69,40 +67,9 @@ export function LivePreviewPage() {
     setProModalOpen(true)
   }
 
-  const [assets, setAssets] = useState<ContentAsset[]>([
-    {
-      id: 1, title: 'Host AI — IELTS', duration: '1 ảnh', icon: ImageIcon, active: true,
-      type: 'image', productLabel: 'Ảnh live', tier: 'goc',
-      thumbnail: '/images/education/ai-advisor-live-v1.webp',
-    },
-    {
-      id: 2, title: 'IELTS Foundation 5.5', duration: '3 ảnh', icon: ImageIcon,
-      type: 'image', productLabel: 'Khóa học',
-      thumbnail: '/images/education/teacher-laptop.webp',
-    },
-    {
-      id: 3, title: 'Lịch khai giảng 28/07', duration: '2 ảnh', icon: Tag,
-      type: 'image', productLabel: 'Khai giảng',
-      thumbnail: '/images/education/language-classroom.webp',
-    },
-    {
-      id: 4, title: 'Q&A đầu vào', duration: '45s', icon: BarChart3, bars: false,
-      type: 'video', productLabel: 'FAQ',
-      thumbnail: '/images/education/teacher-laptop.webp',
-    },
-    {
-      id: 5, title: 'Trailer trung tâm', duration: '01:20', icon: Clapperboard, muted: true,
-      type: 'video', productLabel: 'Giới thiệu',
-      thumbnail: '/images/education/language-classroom.webp',
-    },
-    {
-      id: 6, title: 'Học phí & ưu đãi', duration: '5 ảnh', icon: ShoppingBag,
-      type: 'image', productLabel: 'Tuyển sinh',
-      thumbnail: '/images/education/teacher-laptop.webp',
-    },
-  ])
+  const [assets, setAssets] = useState<ContentAsset[]>(() => [...campaign.assets])
   const [comments, setComments] = useState<ChatItem[]>(() =>
-    SAMPLE_COMMENTS.slice(0, 4).map((text, index) => toChatItem(text, index, product))
+    campaign.comments.slice(0, 4).map((text, index) => toChatItem(text, index, campaign))
   )
   const [question, setQuestion] = useState('')
   const commentIndexRef = useRef(4)
@@ -160,12 +127,16 @@ export function LivePreviewPage() {
     if (!isLive) return
     const timer = window.setInterval(() => {
       const current = commentIndexRef.current
-      const text = SAMPLE_COMMENTS[current % SAMPLE_COMMENTS.length]
-      setComments((items) => [...items.slice(-10), toChatItem(text, current, product)])
+      const text = campaign.comments[current % campaign.comments.length]
+      setComments((items) => [...items.slice(-10), toChatItem(text, current, campaign)])
       commentIndexRef.current = current + 1
     }, 2600)
     return () => window.clearInterval(timer)
-  }, [isLive, product])
+  }, [campaign, isLive])
+
+  useEffect(() => {
+    setCampaignSubtitle(campaign.subtitle)
+  }, [campaign.subtitle, setCampaignSubtitle])
 
   useEffect(() => {
     const chatList = chatListRef.current
@@ -177,7 +148,7 @@ export function LivePreviewPage() {
   function submitQuestion(text = question) {
     const trimmed = text.trim()
     if (!trimmed) return
-    setComments((items) => [...items.slice(-10), toChatItem(trimmed, Date.now(), product)])
+    setComments((items) => [...items.slice(-10), toChatItem(trimmed, Date.now(), campaign)])
     setQuestion('')
   }
 
@@ -245,6 +216,17 @@ export function LivePreviewPage() {
     setLiveChannelIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])
   }
 
+  function switchCampaign(id: string) {
+    const nextCampaign = LIVE_CAMPAIGNS.find((item) => item.id === id)
+    if (!nextCampaign) return
+    setActiveCampaignId(id)
+    setAssets([...nextCampaign.assets])
+    setComments(nextCampaign.comments.slice(0, 4).map((text, index) => toChatItem(text, index, nextCampaign)))
+    setAssetTab('all')
+    setQuestion('')
+    commentIndexRef.current = 4
+  }
+
   // --- Render ---
 
   return (
@@ -261,10 +243,24 @@ export function LivePreviewPage() {
                 <Zap className="h-4 w-4 text-blue-700" fill="currentColor" />
               </div>
               <div className="min-w-0 flex-1">
-                <h1 className="truncate text-sm font-black">Tuyển sinh IELTS tháng 7</h1>
+                <Select value={activeCampaignId} onValueChange={switchCampaign}>
+                  <SelectTrigger
+                    className="h-7 border-0 bg-transparent px-0 text-left text-sm font-black shadow-none focus:ring-0 [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:text-blue-700"
+                    aria-label="Chọn chiến dịch tuyển sinh"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl border-slate-200">
+                    {LIVE_CAMPAIGNS.map((item) => (
+                      <SelectItem key={item.id} value={item.id} className="rounded-lg py-2.5 font-semibold">
+                        {item.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold text-slate-500">{assets.length} tài sản</span>
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">Đã duyệt dữ liệu</span>
+                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">{campaign.approvedDataStatus}</span>
                 </div>
               </div>
               <button
@@ -411,8 +407,8 @@ export function LivePreviewPage() {
           isLive={isLive}
           isWebcamActive={isWebcamActive}
           activeFilter={activeFilter}
-          previewThumbnail="/images/education/ai-advisor-live-v1.webp"
-          previewModelName="Tư vấn viên AI tuyển sinh"
+          previewThumbnail={campaign.previewThumbnail}
+          previewModelName={campaign.previewModelName}
           showWatermark={showWatermark}
           showTicker={showTicker && isLive}
           showSentimentCard={showSentimentCard}
@@ -420,6 +416,7 @@ export function LivePreviewPage() {
           isGenerating={isGenerating}
           micGain={micGain}
           product={product}
+          tickerText={campaign.tickerText}
           topComment={hotLeads[0]}
           viewers={comments.length * 37 + 412}
           videoRef={videoRef}
@@ -440,6 +437,7 @@ export function LivePreviewPage() {
           liveChannelIds={liveChannelIds}
           onToggleChannel={toggleChannel}
           comments={comments}
+          manualQuestions={campaign.manualQuestions}
           chatListRef={chatListRef}
           question={question}
           onQuestionChange={setQuestion}

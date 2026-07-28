@@ -2,7 +2,6 @@ import { Radio, MessageSquareCode, Send } from 'lucide-react'
 import { PLATFORM_META } from '@/types'
 import type { PlatformId } from '@/types'
 import type { ChatItem } from '../live-preview.lib'
-import { MANUAL_QUESTIONS } from '../live-preview.lib'
 import { CommentBubble } from './CommentBubble'
 import { AddPlatformButton } from './AddPlatformButton'
 import type { Platform } from '@/types'
@@ -15,6 +14,7 @@ interface LiveChatPanelProps {
   liveChannelIds: PlatformId[]
   onToggleChannel: (id: PlatformId) => void
   comments: ChatItem[]
+  manualQuestions: string[]
   chatListRef: React.RefObject<HTMLDivElement | null>
   question: string
   onQuestionChange: (v: string) => void
@@ -28,6 +28,7 @@ export function LiveChatPanel({
   liveChannelIds,
   onToggleChannel,
   comments,
+  manualQuestions,
   chatListRef,
   question,
   onQuestionChange,
@@ -97,7 +98,7 @@ export function LiveChatPanel({
 
         <div className="mt-auto shrink-0 border-t border-slate-200 pt-3">
           <div className="flex gap-1.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {MANUAL_QUESTIONS.map((item) => (
+            {manualQuestions.map((item) => (
               <button
                 type="button"
                 key={item}
