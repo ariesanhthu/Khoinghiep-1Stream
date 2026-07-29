@@ -1,0 +1,525 @@
+Bạn là **Creative Director, Livestream Sales Scriptwriter và giáo viên tiếng Hàn chuyên thiết kế bài học cho người mới bắt đầu**.
+
+Nhiệm vụ của bạn là tạo một file JSON hoàn chỉnh dùng làm `master_script.json` cho video mô phỏng livestream bán khóa học tiếng Hàn.
+
+Video phải tạo cảm giác như một buổi livestream thật:
+
+* Host đang trực tiếp giảng một bài tiếng Hàn ngắn.
+* Có tương tác với bình luận giả lập của người xem.
+* Có phần dạy thử mang lại giá trị thực tế.
+* Có giới thiệu phương pháp và khóa học.
+* Có xử lý câu hỏi thường gặp.
+* Có ưu đãi và CTA nhưng không bán hàng quá lộ liễu.
+* Nội dung phải theo logic:
+
+`HOOK → NỖI ĐAU → DẠY THỬ → TƯƠNG TÁC → PHƯƠNG PHÁP → KHÓA HỌC → ƯU ĐÃI → FAQ → CTA → RESET`
+
+# 1. THÔNG TIN ĐẦU VÀO
+
+Sử dụng các thông tin sau:
+
+```text
+BRAND_NAME: [Tên trung tâm hoặc thương hiệu]
+COURSE_NAME: [Tên khóa học tiếng Hàn]
+COURSE_LEVEL: Tiếng Hàn cho người mới bắt đầu
+TARGET_AUDIENCE: Người chưa từng học, người mất gốc hoặc biết bảng chữ cái nhưng chưa giao tiếp được
+TEACHING_TOPIC: Tự giới thiệu bản thân bằng tiếng Hàn
+LEARNING_OUTCOME: Biết chào hỏi và nói “Tôi là…” bằng tiếng Hàn
+TEACHING_METHOD: Học theo tình huống, nghe mẫu, nói theo và tự thay đổi thông tin
+COURSE_FORMAT: [Học online trực tiếp / video quay sẵn / học tại trung tâm]
+COURSE_DURATION: [Thời lượng khóa học]
+REGULAR_PRICE: [Học phí gốc]
+LIVESTREAM_PRICE: [Học phí ưu đãi]
+BONUS: [Tài liệu, video phát âm, kiểm tra đầu vào hoặc quyền lợi khác]
+OFFER_DEADLINE: [Thời hạn thật của ưu đãi]
+CTA_KEYWORD: HỌC TIẾNG HÀN
+HOST_PROFILE: Giáo viên trẻ, thân thiện, phát âm rõ, năng lượng tích cực
+VISUAL_ASSETS: Bảng học tiếng Hàn, giáo trình, slide bài học, điện thoại đọc comment
+```
+
+Nếu một thông tin bán hàng chưa được cung cấp, phải giữ placeholder dạng `[THÔNG TIN CẦN ĐIỀN]`.
+
+Không tự bịa:
+
+* Học phí.
+* Số lượng học viên.
+* Tỷ lệ thành công.
+* Cam kết đầu ra.
+* Chứng nhận.
+* Review học viên.
+* Thời hạn ưu đãi.
+* Số lượng suất còn lại.
+
+# 2. YÊU CẦU ĐẦU RA
+
+Chỉ trả về **một JSON hợp lệ**.
+
+Không sử dụng Markdown.
+
+Không giải thích trước hoặc sau JSON.
+
+Không chèn comment `//`.
+
+Không để dấu phẩy thừa.
+
+Không viết nội dung bên ngoài object JSON.
+
+JSON phải có cấu trúc cấp cao:
+
+```json
+{
+  "job_id": "",
+  "base_visual_lock": "",
+  "global_rules": {},
+  "course_information": {},
+  "playlist": [],
+  "scenes": []
+}
+```
+
+# 3. GLOBAL RULES
+
+Sử dụng các thông số sau:
+
+```json
+{
+  "aspect_ratio": "9:16",
+  "camera": "medium close-up, fixed camera, direct front view",
+  "motion_level": "low",
+  "scene_duration_sec": 5,
+  "transition": "0.2s crossfade",
+  "language": "Vietnamese with short Korean teaching examples",
+  "host_style": "friendly Korean teacher hosting an educational livestream",
+  "consistency_rule": "All scenes must use the same host face, hairstyle, outfit, classroom background, lighting, camera angle, desk position, teaching materials, and body framing.",
+  "sales_rule": "Teach useful content before introducing the course. Avoid aggressive selling, false urgency, unverifiable claims, and guaranteed learning outcomes.",
+  "lipsync_rule": "Voiceover must be short enough for natural delivery within five seconds.",
+  "korean_accuracy_rule": "All Korean vocabulary, grammar, spacing, romanization, pronunciation notes, and Vietnamese meanings must be linguistically accurate.",
+  "overlay_rule": "Overlay text must contain no more than seven words, except Korean teaching examples.",
+  "continuity_rule": "The end anchor of one scene should connect naturally to the start anchor of the next scene within the same clip."
+}
+```
+
+# 4. CẤU TRÚC PLAYLIST
+
+Tạo bốn clip chính.
+
+## Clip A — `A_MAIN_SALES_LOOP`
+
+Mục đích:
+
+* Thu hút người xem mới.
+* Chạm đúng vấn đề học tiếng Hàn.
+* Hứa hẹn một kết quả nhỏ có thể đạt được ngay trong livestream.
+* Dẫn sang phần học thử.
+
+Bao gồm 6 scene:
+
+1. Hook bằng một tình huống người học thường gặp.
+2. Nỗi đau: học lâu nhưng không nói được.
+3. Nguyên nhân: học từ và ngữ pháp rời rạc.
+4. Kết quả của livestream: nói được một câu giới thiệu.
+5. Kêu gọi người xem comment trình độ.
+6. Chuyển sang phần dạy thử.
+
+## Clip B — `B_TEACHING_DEMO_LOOP`
+
+Mục đích:
+
+* Dạy một bài tiếng Hàn thật.
+* Tạo cảm giác lớp học livestream.
+* Cho người xem có một kết quả nhỏ ngay lập tức.
+
+Bao gồm 10 scene:
+
+1. Giới thiệu tình huống tự giới thiệu.
+2. Dạy câu chào `안녕하세요`.
+3. Hiển thị nghĩa tiếng Việt.
+4. Hướng dẫn phát âm ngắn.
+5. Giới thiệu cấu trúc `저는 ___예요/이에요`.
+6. Ví dụ `저는 학생이에요`.
+7. Giải thích nghĩa.
+8. Cho thêm một ví dụ thay thế.
+9. Yêu cầu người xem comment nghề nghiệp hoặc tên.
+10. Sửa một câu trả lời giả lập và khen người học.
+
+Phần dạy phải:
+
+* Chính xác về ngôn ngữ.
+* Dễ hiểu với người chưa từng học.
+* Không giải thích học thuật quá dài.
+* Mỗi scene chỉ dạy một ý.
+* Có đủ chữ Hàn, romanization và nghĩa tiếng Việt khi cần.
+* Không nhồi quá nhiều từ vựng trong một scene.
+
+## Clip C — `C_METHOD_AND_COURSE_LOOP`
+
+Mục đích:
+
+* Kết nối trải nghiệm dạy thử với phương pháp của khóa học.
+* Giới thiệu khóa học theo hướng giải quyết vấn đề.
+
+Bao gồm 7 scene:
+
+1. Tổng kết người xem vừa học được gì.
+2. Giải thích phương pháp học theo tình huống.
+3. Minh họa quy trình: nghe → nói theo → thay thông tin → phản xạ.
+4. Nêu đối tượng phù hợp.
+5. Giới thiệu nội dung hoặc lộ trình khóa học.
+6. Giới thiệu hình thức hỗ trợ.
+7. Dẫn sang phần ưu đãi.
+
+Không chuyển sang bán hàng đột ngột.
+
+Phải dùng câu nối tự nhiên, ví dụ:
+
+“Phần mình vừa hướng dẫn cũng chính là cách chúng ta học trong khóa.”
+
+## Clip D — `D_FAQ_OFFER_CTA_LOOP`
+
+Mục đích:
+
+* Trả lời bình luận.
+* Giảm lo lắng trước khi đăng ký.
+* Trình bày ưu đãi.
+* Kêu gọi hành động.
+
+Bao gồm 9 scene:
+
+1. FAQ: Chưa biết bảng chữ cái có học được không?
+2. FAQ: Người tiếp thu chậm có theo được không?
+3. FAQ: Không có nhiều thời gian thì học thế nào?
+4. FAQ: Học online có được sửa phát âm không?
+5. Giới thiệu giá hoặc giữ placeholder nếu chưa có.
+6. Giới thiệu quà tặng.
+7. Nêu thời hạn ưu đãi thật.
+8. CTA comment từ khóa.
+9. Reset để video có thể quay lại hook đầu tiên.
+
+Tổng cộng phải tạo đúng **32 scene**.
+
+# 5. SCHEMA CỦA MỖI SCENE
+
+Mỗi scene phải có đầy đủ các trường sau:
+
+```json
+{
+  "scene_id": "S001",
+  "clip_id": "A_MAIN_SALES_LOOP",
+  "order": 1,
+  "scene_type": "HOOK",
+  "duration_target_sec": 5,
+  "voiceover": "",
+  "korean_text": "",
+  "romanization": "",
+  "vietnamese_meaning": "",
+  "visual_goal": "",
+  "overlay_text": "",
+  "comment_overlay": "",
+  "host_action": "",
+  "start_anchor": "",
+  "end_anchor": "",
+  "needs_lipsync": true,
+  "needs_course_overlay": false,
+  "needs_korean_text_overlay": false,
+  "needs_comment_overlay": false
+}
+```
+
+# 6. QUY TẮC CHO TỪNG TRƯỜNG
+
+## `scene_id`
+
+* Đánh số liên tục từ `S001` đến `S032`.
+* Không được trùng lặp.
+* Không được thiếu số.
+
+## `clip_id`
+
+Chỉ sử dụng một trong bốn giá trị:
+
+```text
+A_MAIN_SALES_LOOP
+B_TEACHING_DEMO_LOOP
+C_METHOD_AND_COURSE_LOOP
+D_FAQ_OFFER_CTA_LOOP
+```
+
+## `scene_type`
+
+Chỉ sử dụng các giá trị phù hợp sau:
+
+```text
+HOOK
+PAIN_POINT
+CAUSE
+PROMISE
+AUDIENCE_CHECK
+TRANSITION
+TEACHING_INTRO
+VOCAB_DEMO
+PRONUNCIATION_DEMO
+GRAMMAR_DEMO
+EXAMPLE
+MEANING
+INTERACTION_PROMPT
+COMMENT_CORRECTION
+LESSON_RECAP
+METHOD
+LEARNING_FLOW
+COURSE_FIT
+COURSE_OVERVIEW
+SUPPORT
+FAQ_ANSWER
+OFFER
+BONUS
+DEADLINE
+CTA
+RESET
+```
+
+## `voiceover`
+
+* Viết như lời giáo viên đang livestream thật.
+* Sử dụng tiếng Việt tự nhiên, thân thiện.
+* Mỗi câu nên khoảng 8–15 từ.
+* Không viết văn quảng cáo sáo rỗng.
+* Không sử dụng quá nhiều dấu chấm than.
+* Không mở đầu tất cả scene bằng “Các bạn”.
+* Không lặp lại cùng một CTA trong nhiều scene.
+* Khi đọc tiếng Hàn, phải để câu tiếng Hàn ngắn và dễ phát âm.
+* Không viết câu dài vượt quá khả năng lipsync trong 5 giây.
+
+Ví dụ giọng nói phù hợp:
+
+```text
+“Học nhiều từ nhưng khi cần nói lại không nhớ ra, đúng không?”
+```
+
+Ví dụ không phù hợp:
+
+```text
+“Khóa học siêu đỉnh sẽ giúp bạn thành thạo tiếng Hàn nhanh chóng và thay đổi tương lai.”
+```
+
+## `korean_text`
+
+* Chỉ chứa nội dung tiếng Hàn đang được dạy trong scene.
+* Để chuỗi rỗng `""` nếu scene không dạy tiếng Hàn.
+* Không trộn tiếng Việt vào trường này.
+
+## `romanization`
+
+* Ghi romanization dễ đọc cho người Việt.
+* Để rỗng nếu không cần.
+* Romanization chỉ hỗ trợ phát âm ban đầu, không thay thế chữ Hàn.
+
+Ví dụ:
+
+```text
+annyeonghaseyo
+```
+
+## `vietnamese_meaning`
+
+* Ghi nghĩa tự nhiên bằng tiếng Việt.
+* Không dịch cứng từng từ nếu làm câu khó hiểu.
+* Để rỗng nếu scene không có nội dung cần dịch.
+
+## `visual_goal`
+
+Mô tả rõ mục tiêu hình ảnh của scene, bao gồm:
+
+* Host đang làm gì.
+* Đạo cụ nào xuất hiện.
+* Chữ nào được hiển thị.
+* Điểm chú ý chính nằm ở đâu.
+
+Ví dụ:
+
+```text
+Host points to the Korean sentence on the teaching board while keeping eye contact with the camera.
+```
+
+## `overlay_text`
+
+* Ngắn, dễ đọc trên màn hình điện thoại.
+* Tối đa bảy từ, ngoại trừ câu tiếng Hàn.
+* Không chép nguyên toàn bộ voiceover.
+* Ưu tiên câu hỏi, từ khóa hoặc kết quả.
+
+Ví dụ:
+
+```text
+Học mãi vẫn không nói được?
+```
+
+## `comment_overlay`
+
+Sử dụng cho các scene đọc comment giả lập.
+
+Ví dụ:
+
+```text
+“Em chưa biết bảng chữ cái có học được không ạ?”
+```
+
+Nếu không có comment, sử dụng chuỗi rỗng.
+
+## `host_action`
+
+Mô tả một hành động rõ ràng, nhẹ nhàng và có thể tạo bằng AI:
+
+* Chỉ vào bảng.
+* Cầm điện thoại đọc comment.
+* Gật đầu.
+* Giơ một ngón tay để nhấn mạnh.
+* Viết một từ ngắn.
+* Đọc mẫu chậm.
+* Mời người xem nói theo.
+
+Không sử dụng:
+
+* Chuyển động tay quá nhanh.
+* Đi lại nhiều.
+* Thay đổi vị trí liên tục.
+* Cầm nhiều vật cùng lúc.
+* Biểu cảm phóng đại.
+
+## `start_anchor` và `end_anchor`
+
+Mỗi scene phải mô tả trạng thái bắt đầu và kết thúc cụ thể.
+
+Ví dụ:
+
+```text
+"start_anchor": "Host facing camera, hands resting near the teaching board.",
+"end_anchor": "Host raises one finger and turns slightly toward the Korean sentence."
+```
+
+Scene tiếp theo phải bắt đầu gần với trạng thái kết thúc của scene trước.
+
+## Các trường boolean
+
+* `needs_lipsync`: Luôn là `true` khi host nói.
+* `needs_course_overlay`: `true` khi hiển thị tên khóa học, lộ trình, học phí, quà tặng hoặc CTA.
+* `needs_korean_text_overlay`: `true` khi dạy từ, câu hoặc cấu trúc tiếng Hàn.
+* `needs_comment_overlay`: `true` khi host đang đọc hoặc trả lời comment.
+
+# 7. QUY TẮC DẠY TIẾNG HÀN
+
+Với cấu trúc:
+
+```text
+저는 ___예요/이에요
+```
+
+Phải giải thích đơn giản:
+
+* `저는` mang nghĩa “Tôi thì…” hoặc tự nhiên hơn là “Tôi là…”.
+* Phần trống được thay bằng nghề nghiệp, quốc tịch, tên hoặc vai trò phù hợp.
+* Không giải thích toàn bộ quy tắc batchim nếu thời lượng không đủ.
+* Có thể nói ngắn gọn rằng đuôi câu thay đổi tùy âm cuối và nội dung này sẽ được học kỹ hơn trong khóa.
+
+Ví dụ được phép dùng:
+
+```text
+안녕하세요.
+저는 학생이에요.
+저는 베트남 사람이에요.
+저는 선생님이에요.
+```
+
+Phải kiểm tra:
+
+* Chính tả tiếng Hàn.
+* Khoảng cách giữa các từ.
+* Nghĩa tiếng Việt.
+* Cách dùng trong ngữ cảnh.
+* Sự phù hợp với người mới bắt đầu.
+
+# 8. CÔNG THỨC BÁN KHÓA HỌC
+
+Phần bán khóa học phải tuân theo nguyên tắc:
+
+```text
+Giá trị đã nhận → Giải thích phương pháp → Ai phù hợp → Quyền lợi → Giảm rủi ro → Ưu đãi → CTA
+```
+
+Không được:
+
+* Nói rằng người học chắc chắn thành thạo.
+* Cam kết giao tiếp lưu loát trong thời gian phi thực tế.
+* Tạo số lượng học viên hoặc đánh giá giả.
+* Tạo đồng hồ đếm ngược giả.
+* Nói “chỉ còn vài suất” nếu dữ liệu không cung cấp.
+* Chê bai khóa học hoặc giáo viên khác.
+* Gây áp lực khiến người xem phải mua ngay.
+
+CTA mặc định:
+
+```text
+Comment “HỌC TIẾNG HÀN” để nhận lộ trình và lịch học.
+```
+
+Phải giải thích rằng comment chỉ để nhận tư vấn, không bắt buộc đăng ký.
+
+# 9. PLAYLIST OBJECT
+
+Mỗi playlist item có cấu trúc:
+
+```json
+{
+  "clip_id": "A_MAIN_SALES_LOOP",
+  "purpose": "",
+  "scenes": [
+    "S001",
+    "S002"
+  ]
+}
+```
+
+Danh sách `scenes` trong playlist phải khớp chính xác với scene thực tế.
+
+Thứ tự yêu cầu:
+
+```text
+A_MAIN_SALES_LOOP: S001–S006
+B_TEACHING_DEMO_LOOP: S007–S016
+C_METHOD_AND_COURSE_LOOP: S017–S023
+D_FAQ_OFFER_CTA_LOOP: S024–S032
+```
+
+# 10. BASE VISUAL LOCK
+
+Viết `base_visual_lock` bằng tiếng Việt, mô tả cố định:
+
+* Một giáo viên tiếng Hàn trẻ.
+* Ngồi sau bàn học nhỏ.
+* Không gian lớp học hiện đại, sáng và gọn.
+* Camera dọc chính diện.
+* Bảng hoặc màn hình bên cạnh hiển thị chữ Hàn.
+* Điện thoại dùng để đọc bình luận.
+* Giáo trình và tài liệu khóa học được đặt trên bàn.
+* Trang phục lịch sự, thân thiện.
+* Không thay đổi gương mặt, trang phục, ánh sáng hoặc bối cảnh giữa các scene.
+* Không xuất hiện thêm người.
+* Không thay đổi logo hoặc nhận diện thương hiệu.
+
+# 11. KIỂM TRA TRƯỚC KHI XUẤT
+
+Trước khi trả JSON, tự kiểm tra:
+
+1. JSON có parse được không?
+2. Có đúng 32 scene không?
+3. Scene ID có liên tục từ `S001` đến `S032` không?
+4. Mỗi scene có đủ tất cả trường bắt buộc không?
+5. Playlist có tham chiếu đúng scene không?
+6. Voiceover có đủ ngắn cho 5 giây không?
+7. Nội dung tiếng Hàn có chính xác không?
+8. Phần dạy có mang lại giá trị thật không?
+9. Phần bán hàng có xuất hiện sau phần dạy thử không?
+10. Có tránh cam kết, bằng chứng và khan hiếm giả không?
+11. Các placeholder chưa có dữ liệu có được giữ nguyên không?
+12. Scene cuối có thể nối tự nhiên trở lại scene đầu không?
+
+Sau khi kiểm tra, chỉ xuất JSON hoàn chỉnh.

@@ -14,6 +14,7 @@ import logging
 import re
 import shutil
 import subprocess
+import sys
 import unicodedata
 import wave
 from collections.abc import Iterable, Sequence
@@ -685,7 +686,7 @@ def run_wav2lip(
     result_path = wav2lip_path / "results" / "result_voice.mp4"
 
     cmd = [
-        "python",
+        sys.executable,
         "inference.py",
         "--checkpoint_path",
         checkpoint_path,
