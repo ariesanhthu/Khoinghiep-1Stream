@@ -174,7 +174,7 @@ export function LiveSetupPage() {
         })}
       </div>
 
-      <Card>
+      <Card className="border-border/80 bg-card/80">
         <CardContent className="p-6">
           {/* STEP 1: Platforms */}
           {step === 0 &&

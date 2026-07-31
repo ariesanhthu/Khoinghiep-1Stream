@@ -54,7 +54,7 @@ export function PlatformCallbackPage() {
 
         <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl shadow-slate-950/15">
           <div className="grid lg:grid-cols-[.82fr_1.18fr]">
-            <div className="relative overflow-hidden bg-[#0b1f3a] p-8 text-white sm:p-10">
+            <div className="relative overflow-hidden bg-ink p-8 text-white sm:p-10">
               <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-blue-600/25 blur-3xl" />
               <div className="relative">
                 <div className="flex items-center gap-3">

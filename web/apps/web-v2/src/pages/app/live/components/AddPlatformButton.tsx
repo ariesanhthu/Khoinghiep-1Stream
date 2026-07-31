@@ -30,14 +30,20 @@ export function AddPlatformButton() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm" onClick={close}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm" onClick={close}>
           <div
-            className="w-full max-w-sm rounded-xl bg-card border border-border shadow-xl p-5"
+            className="w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-[0_24px_80px_hsl(var(--ink)/.24)]"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-platform-title"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') close()
+            }}
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-bold text-foreground">Thêm nền tảng</h3>
-              <button type="button" onClick={close} className="grid h-7 w-7 place-items-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition">
+              <h3 id="add-platform-title" className="text-base font-bold text-foreground">Thêm nền tảng</h3>
+              <button type="button" onClick={close} className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition hover:bg-secondary hover:text-foreground" aria-label="Đóng">
                 <X className="h-4 w-4" />
               </button>
             </div>

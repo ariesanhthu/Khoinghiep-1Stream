@@ -43,6 +43,13 @@ export default {
           from: 'hsl(var(--brand-from))',
           to: 'hsl(var(--brand-to))',
         },
+        ink: 'hsl(var(--ink))',
+        paper: 'hsl(var(--paper))',
+      },
+      fontFamily: {
+        sans: ['"Segoe UI Variable"', '"Aptos"', '"Segoe UI"', 'sans-serif'],
+        display: ['"Segoe UI Variable Display"', '"Aptos Display"', '"Segoe UI"', 'sans-serif'],
+        mono: ['"Cascadia Code"', '"SFMono-Regular"', 'Consolas', 'monospace'],
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -50,7 +57,7 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(135deg, hsl(var(--brand-from)), hsl(var(--brand-to)))',
+        'brand-gradient': 'linear-gradient(120deg, hsl(var(--brand-from)), hsl(var(--brand-to)))',
       },
       keyframes: {
         'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },

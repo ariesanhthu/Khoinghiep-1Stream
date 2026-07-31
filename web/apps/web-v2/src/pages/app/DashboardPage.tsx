@@ -51,17 +51,15 @@ function StatCard({
   value: string | number
 }) {
   return (
-    <Card>
-      <CardContent className="flex items-center gap-3 p-5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-violet-400">
+    <div className="group flex min-w-0 items-center gap-3 border-b border-border/70 px-1 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
           <Icon className="h-5 w-5" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="text-xl font-bold">{value}</p>
+          <p className="tabular-nums truncate text-xl font-bold tracking-tight">{value}</p>
         </div>
-      </CardContent>
-    </Card>
+    </div>
   )
 }
 
@@ -82,8 +80,7 @@ export function DashboardPage() {
     <div>
       <PageHeader title="Tổng quan" description="Tình trạng tài khoản và hoạt động gần đây." />
 
-      {/* Stat cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="grid rounded-2xl border border-border/80 bg-card px-5 shadow-[0_1px_2px_hsl(var(--ink)/.04)] sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           icon={Crown}
           label="Gói hiện tại"
@@ -98,11 +95,11 @@ export function DashboardPage() {
         <StatCard icon={BookOpen} label="Khóa học" value={products.length} />
         <StatCard icon={Mic} label="Giọng nói" value={voices.length} />
         <StatCard icon={Users} label="Người mẫu" value={models.length} />
-      </div>
+      </section>
 
       {/* Quota */}
       {subscription && currentPlan && (
-        <Card className="mt-6">
+        <Card className="mt-6 bg-card/70">
           <CardHeader>
             <CardTitle className="text-base">Hạn mức video tháng này</CardTitle>
           </CardHeader>
@@ -117,23 +114,24 @@ export function DashboardPage() {
       )}
 
       {/* Quick start live */}
-      <Card className="mt-6 overflow-hidden border-brand-from/40">
-        <div className="flex flex-col items-start justify-between gap-4 bg-brand-gradient p-6 text-white sm:flex-row sm:items-center">
+      <Card className="relative mt-6 overflow-hidden border-0 bg-ink text-white">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_80%_50%,hsl(var(--primary)/.38),transparent_65%)]" />
+        <div className="relative flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center lg:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10">
               <Radio className="h-6 w-6" />
             </div>
             <div>
               <h2 className="text-lg font-bold">Bắt đầu live nhanh</h2>
-              <p className="text-sm text-white/80">
+              <p className="mt-1 max-w-xl text-sm leading-6 text-slate-300">
                 Chọn khóa học, giọng và người dẫn để tạo bản live tuyển sinh mẫu.
               </p>
             </div>
           </div>
           <Button
-            variant="secondary"
+            variant="default"
             size="lg"
-            className="shrink-0"
+            className="shrink-0 bg-amber-300 text-ink hover:bg-amber-200"
             onClick={() => navigate('/live/setup')}
           >
             <Play className="h-4 w-4" /> Bắt đầu Live
@@ -143,15 +141,18 @@ export function DashboardPage() {
 
       {/* Recent videos */}
       <div className="mt-8">
-        <h2 className="mb-4 text-lg font-semibold">Video gần đây</h2>
+        <div className="mb-4 flex items-end justify-between">
+          <div><p className="eyebrow text-primary">Thư viện</p><h2 className="mt-1 text-xl font-bold tracking-tight">Video gần đây</h2></div>
+          <span className="text-sm text-muted-foreground">{RECENT_VIDEOS.length} nội dung</span>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {RECENT_VIDEOS.map((video) => (
-            <Card key={video.id} className="overflow-hidden">
+            <Card key={video.id} className="group overflow-hidden border-0 bg-card transition-transform duration-200 hover:-translate-y-0.5">
               <div className="relative aspect-video">
                 <img
                   src={video.image}
                   alt={video.title}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
                 />
                 <Badge variant="success" className="absolute right-2 top-2">
                   {video.status}

@@ -4,38 +4,40 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 224 71% 4%;
+    --background: 214 33% 97%;
+    --foreground: 218 49% 13%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71% 4%;
+    --card: 210 40% 99%;
+    --card-foreground: 218 49% 13%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 224 71% 4%;
 
-    --primary: 221 83% 53%;
+    --primary: 217 76% 45%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 25% 10%;
+    --secondary: 215 32% 92%;
+    --secondary-foreground: 218 40% 18%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 215 28% 94%;
+    --muted-foreground: 216 16% 42%;
 
-    --accent: 220 14% 96%;
-    --accent-foreground: 220 25% 10%;
+    --accent: 42 92% 56%;
+    --accent-foreground: 220 52% 12%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 53%;
+    --border: 215 24% 86%;
+    --input: 215 24% 82%;
+    --ring: 217 76% 45%;
 
-    --brand-from: 221 83% 53%;
-    --brand-to: 199 89% 48%;
+    --brand-from: 218 76% 43%;
+    --brand-to: 205 72% 42%;
+    --ink: 218 54% 12%;
+    --paper: 42 38% 96%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
     --pro-from: 265 85% 55%;
     --pro-to: 275 90% 42%;
@@ -45,25 +47,66 @@
     border-color: hsl(var(--border));
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: "Segoe UI Variable", "Aptos", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: "Segoe UI Variable Display", "Aptos Display", "Segoe UI", sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring) / 0.35);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.55);
+    color: hsl(var(--ink));
   }
 }
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--brand-from)), hsl(var(--brand-to)));
+    background: linear-gradient(120deg, hsl(var(--brand-from)), hsl(var(--brand-to)));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .glass {
-    background: hsla(0, 0%, 100%, 0.7);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsla(220, 13%, 91%, 0.6);
+    background: hsl(var(--card) / 0.82);
+    backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--border) / 0.72);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.65);
+  }
+
+  .page-shell {
+    width: min(100%, 1480px);
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
   .live-scanline {
@@ -146,4 +189,17 @@
 
 .animation-delay-500 {
   animation-delay: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

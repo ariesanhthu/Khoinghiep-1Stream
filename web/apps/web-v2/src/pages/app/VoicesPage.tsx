@@ -131,7 +131,7 @@ export function VoicesPage() {
           onAction={openCreate}
         />
       ) : (
-        <Card>
+        <Card className="overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>

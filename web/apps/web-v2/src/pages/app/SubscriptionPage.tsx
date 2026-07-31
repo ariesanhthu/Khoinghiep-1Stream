@@ -58,14 +58,14 @@ export function SubscriptionPage() {
 
       {/* Trial status banner */}
       {subscription ? (
-        <Card className="mb-6 border-amber-500/40 bg-amber-500/10">
+        <Card className="mb-6 border-amber-300/60 bg-amber-50">
           <CardContent className="flex items-center gap-3 p-4">
-            <Clock className="h-5 w-5 text-amber-400" />
+            <Clock className="h-5 w-5 text-amber-700" />
             <div>
-              <p className="font-medium text-amber-200">
+              <p className="font-semibold text-amber-950">
                 Môi trường demo · còn {daysLeft} ngày
               </p>
-              <p className="text-sm text-amber-200/70">
+              <p className="text-sm text-amber-800">
                 Gói hiện tại: {currentPlan?.name ?? '—'}
               </p>
             </div>
@@ -74,14 +74,13 @@ export function SubscriptionPage() {
       ) : (
         <Card className="mb-6 border-brand-from/40 bg-brand-from/10">
           <CardContent className="flex items-center gap-3 p-4">
-            <Sparkles className="h-5 w-5 text-violet-400" />
+            <Sparkles className="h-5 w-5 text-primary" />
             <p className="font-medium">Chọn gói Agent để mô phỏng hạn mức trong demo</p>
           </CardContent>
         </Card>
       )}
 
-      {/* Comparison cards */}
-      <div className="grid gap-6 lg:grid-cols-3 md:grid-cols-2">
+      <div className="grid items-stretch gap-4 lg:grid-cols-[.92fr_1.16fr_.92fr]">
         {plans.map((plan) => {
           const isPro = plan.id === 'pro'
           const isEnterprise = plan.id === 'enterprise'
@@ -92,21 +91,21 @@ export function SubscriptionPage() {
               key={plan.id}
               className={cn(
                 'relative flex flex-col',
-                isPro && 'border-brand-from/60 shadow-lg shadow-brand-from/20',
-                isEnterprise && 'border-violet-500/40 shadow-md shadow-violet-500/10'
+                isPro && 'border-primary bg-ink text-white shadow-[0_18px_50px_hsl(var(--ink)/.14)] lg:-translate-y-2',
+                isEnterprise && 'border-border bg-paper'
               )}
             >
               {(isPro || isEnterprise) && (
-                <div className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-brand-gradient" />
+                <div className={cn('absolute inset-x-6 top-0 h-1', isPro ? 'bg-amber-300' : 'bg-primary')} />
               )}
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2 text-xl">
-                    {isPro && <Crown className="h-5 w-5 text-amber-400" />}
-                    {isEnterprise && <Sparkles className="h-5 w-5 text-violet-400" />}
+                    {isPro && <Crown className="h-5 w-5 text-amber-300" />}
+                    {isEnterprise && <Sparkles className="h-5 w-5 text-primary" />}
                     {plan.name}
                   </CardTitle>
-                  {isActive && <Badge variant="brand">Đang dùng</Badge>}
+                  {isActive && <Badge className={isPro ? 'bg-amber-300 text-ink' : ''} variant="brand">Đang dùng</Badge>}
                 </div>
                 <CardDescription>
                   {isEnterprise ? (
@@ -115,10 +114,10 @@ export function SubscriptionPage() {
                     </span>
                   ) : (
                     <>
-                      <span className="text-2xl font-bold text-foreground">
+                      <span className={cn('tabular-nums text-2xl font-bold', isPro ? 'text-white' : 'text-foreground')}>
                         {formatVND(plan.priceMonthly)}
                       </span>
-                      <span className="text-muted-foreground">/tháng</span>
+                      <span className={isPro ? 'text-slate-400' : 'text-muted-foreground'}>/tháng</span>
                     </>
                   )}
                 </CardDescription>
@@ -135,7 +134,7 @@ export function SubscriptionPage() {
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2 text-sm">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                      <span>{feature}</span>
+                      <span className={isPro ? 'text-slate-300' : ''}>{feature}</span>
                     </li>
                   ))}
                 </ul>
