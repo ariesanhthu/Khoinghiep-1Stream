@@ -92,7 +92,7 @@ async def get_video_config(
     response_model=LivestreamJobResponse,
     summary="Create a micro-scene livestream video job",
     description=(
-        "Upload host/product images and a seller script. The service splits the "
+        "Upload a host image and a seller script. The service splits the "
         "script into short scenes, generates scene audio/video, then concatenates "
         "the final livestream video in the background."
     ),
@@ -109,7 +109,6 @@ async def create_livestream_video_job(
     voice: str | None = Form(None),
     voice_reference_text: str | None = Form(None),
     model_image: UploadFile = File(...),
-    product_image: UploadFile = File(...),
     master_script: UploadFile | None = File(None),
     voice_reference: UploadFile | None = File(None),
 ) -> LivestreamJobResponse:
@@ -150,10 +149,8 @@ async def create_livestream_video_job(
     input_dir.mkdir(parents=True, exist_ok=True)
 
     model_path = input_dir / f"model{_safe_image_suffix(model_image.filename)}"
-    product_path = input_dir / f"product{_safe_image_suffix(product_image.filename)}"
 
     await _save_upload(model_image, model_path)
-    await _save_upload(product_image, product_path)
     script_suffix = ".json" if script_content.lstrip().startswith("{") else ".txt"
     (input_dir / f"master_script{script_suffix}").write_text(script_content, encoding="utf-8")
 
@@ -169,7 +166,6 @@ async def create_livestream_video_job(
         script=script_content,
         brand_style=brand_style,
         model_image_path=str(model_path),
-        product_image_path=str(product_path),
         job_dir=str(job_dir),
         voice=selected_voice,
         voice_reference_audio_path=str(voice_reference_path) if voice_reference_path else None,

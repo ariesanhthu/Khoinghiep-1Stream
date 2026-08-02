@@ -17,6 +17,7 @@ class OmniVoiceEngine:
         language: str = "vi",
         speed: float = 1.0,
         num_steps: int = 32,
+        guidance_scale: float = 2.2,
         sample_rate: int = 24000,
         device: str = "auto",
     ) -> None:
@@ -24,6 +25,7 @@ class OmniVoiceEngine:
         self.language = language
         self.speed = speed
         self.num_steps = num_steps
+        self.guidance_scale = guidance_scale
         self.sample_rate = sample_rate
         self.device = device
         self._model: Any | None = None
@@ -60,6 +62,7 @@ class OmniVoiceEngine:
             "ref_text": reference_text,
             "speed": self.speed,
             "num_step": self.num_steps,
+            "guidance_scale": self.guidance_scale,
         }
         try:
             result = model.generate(language=self.language, **kwargs)

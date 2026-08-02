@@ -94,7 +94,6 @@ class TestVideoEndpoints:
             files={
                 "master_script": ("master.json", master, "application/json"),
                 "model_image": ("teacher.png", b"png", "image/png"),
-                "product_image": ("course.png", b"png", "image/png"),
                 "voice_reference": ("voice.wav", b"wav", "audio/wav"),
             },
         )

@@ -177,6 +177,7 @@ def get_livestream_video_use_case(
             language=settings.omnivoice_language,
             speed=settings.omnivoice_speed,
             num_steps=settings.omnivoice_num_steps,
+            guidance_scale=settings.omnivoice_guidance_scale,
             device=settings.omnivoice_device,
         )
 
@@ -199,6 +200,8 @@ def get_livestream_video_use_case(
         comfyui_client=_comfyui_client,
         comfyui_image_provider=settings.comfyui_image_provider,
         comfyui_seed=settings.comfyui_seed,
+        comfyui_video_frames=settings.comfyui_video_frames,
+        comfyui_video_fps=settings.comfyui_video_fps,
         omnivoice_engine=_omnivoice_engine,
         voice_reference_audio_path=settings.livestream_voice_reference_audio,
         voice_reference_text=settings.livestream_voice_reference_text,

@@ -40,7 +40,6 @@ curl -X POST http://localhost:8000/v1/video/livestream/jobs \
   -F "brand_style=clean educational livestream" \
   -F "master_script=@input/master_script_test.json;type=application/json" \
   -F "model_image=@input/teacher.png" \
-  -F "product_image=@input/course.png" \
   -F "voice_reference=@path/to/consented-host.wav" \
   -F "voice_reference_text=Optional exact sample transcript"
 ```

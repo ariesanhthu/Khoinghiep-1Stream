@@ -29,9 +29,6 @@ def build_parser() -> argparse.ArgumentParser:
         default=SERVICE_ROOT / "input" / "master_script_test.json",
     )
     parser.add_argument("--model-image", type=Path, default=SERVICE_ROOT / "input" / "teacher.png")
-    parser.add_argument(
-        "--product-image", type=Path, default=SERVICE_ROOT / "input" / "course.png"
-    )
     parser.add_argument("--output-dir", type=Path, default=SERVICE_ROOT / "data" / "demo-output")
     parser.add_argument("--job-id", default="master-script-test")
     parser.add_argument("--width", type=int, default=720)
@@ -43,8 +40,34 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--comfyui-api-key", default="")
     parser.add_argument("--comfyui-bearer-token", default="")
     parser.add_argument("--image-provider", choices=("qwen", "flux"), default="qwen")
+    parser.add_argument(
+        "--wan-frames",
+        type=int,
+        default=21,
+        help="Wan frame count; rounded up to the supported 4n+1 form (minimum 17).",
+    )
+    parser.add_argument("--wan-fps", type=int, default=4)
+    parser.add_argument("--motion-reference", type=Path)
+    parser.add_argument(
+        "--vace-model",
+        default="wan2.1_vace_1.3B_fp16.safetensors",
+        help="Checkpoint filename under ComfyUI/models/diffusion_models.",
+    )
+    parser.add_argument("--vace-width", type=int, default=480)
+    parser.add_argument("--vace-height", type=int, default=832)
+    parser.add_argument("--vace-strength", type=float, default=1.0)
+    parser.add_argument("--enable-wav2lip", action="store_true")
+    parser.add_argument("--wav2lip-dir", type=Path, default=SERVICE_ROOT / "Wav2Lip")
+    parser.add_argument("--wav2lip-checkpoint", type=Path)
+    parser.add_argument("--wav2lip-python", type=Path)
     parser.add_argument("--voice-reference", type=Path)
     parser.add_argument("--voice-reference-text")
+    parser.add_argument(
+        "--omnivoice-device",
+        choices=("cpu", "cuda:0", "auto"),
+        default="cpu",
+        help="Keep this on CPU when ComfyUI uses the same 16 GB GPU.",
+    )
     parser.add_argument("--voice", default="vi-VN-HoaiMyNeural")
     parser.add_argument(
         "--fallback-tts",
@@ -57,9 +80,39 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = build_parser().parse_args()
-    for path in (args.script, args.model_image, args.product_image):
+    for path in (args.script, args.model_image):
         if not path.is_file():
             raise FileNotFoundError(path)
+    if args.motion_reference and not args.motion_reference.is_file():
+        raise FileNotFoundError(args.motion_reference)
+    if args.motion_reference and not args.use_comfyui:
+        raise ValueError("--motion-reference requires --use-comfyui")
+    if args.motion_reference:
+        comfyui_models = SERVICE_ROOT / "ComfyUI" / "models"
+        required_models = (
+            comfyui_models / "diffusion_models" / args.vace_model,
+            comfyui_models / "text_encoders" / "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            comfyui_models / "vae" / "wan_2.1_vae.safetensors",
+        )
+        for model_path in required_models:
+            if not model_path.is_file():
+                raise FileNotFoundError(model_path)
+    if args.enable_wav2lip:
+        checkpoint = args.wav2lip_checkpoint or (
+            args.wav2lip_dir / "checkpoints" / "Wav2Lip-SD-GAN.pt"
+        )
+        if not (args.wav2lip_dir / "inference.py").is_file():
+            raise FileNotFoundError(args.wav2lip_dir / "inference.py")
+        if not checkpoint.is_file():
+            raise FileNotFoundError(checkpoint)
+        face_detector = (
+            args.wav2lip_dir / "face_detection" / "detection" / "sfd" / "s3fd.pth"
+        )
+        if not face_detector.is_file():
+            raise FileNotFoundError(face_detector)
+        if args.wav2lip_python and not args.wav2lip_python.is_file():
+            raise FileNotFoundError(args.wav2lip_python)
+        args.wav2lip_checkpoint = checkpoint
 
     payload = json.loads(args.script.read_text(encoding="utf-8-sig"))
     script = json.dumps(payload, ensure_ascii=False)
@@ -77,11 +130,16 @@ def main() -> int:
             image_workflow_path=str(workflows / "qwen_image_edit_api.json"),
             flux_workflow_path=str(workflows / "flux_schnell_api.json"),
             video_workflow_path=str(workflows / "wan22_5b_i2v_api.json"),
+            control_video_workflow_path=str(
+                workflows / "wan_vace_1_3b_control_api.json"
+            ),
         )
         if not comfyui.is_available():
             raise RuntimeError(f"ComfyUI is not reachable at {args.comfyui_url}")
 
-    omnivoice = OmniVoiceEngine() if args.voice_reference else None
+    omnivoice = (
+        OmniVoiceEngine(device=args.omnivoice_device) if args.voice_reference else None
+    )
     config = MicroScenePipelineConfig(
         output_width=args.width,
         output_height=args.height,
@@ -90,6 +148,22 @@ def main() -> int:
         tts_voice=args.voice,
         comfyui_client=comfyui,
         comfyui_image_provider=args.image_provider,
+        comfyui_video_frames=args.wan_frames,
+        comfyui_video_fps=args.wan_fps,
+        motion_reference_video_path=(
+            str(args.motion_reference) if args.motion_reference else ""
+        ),
+        vace_model_name=args.vace_model,
+        vace_width=args.vace_width,
+        vace_height=args.vace_height,
+        vace_strength=args.vace_strength,
+        enable_wav2lip=args.enable_wav2lip,
+        wav2lip_dir=str(args.wav2lip_dir),
+        wav2lip_checkpoint=(
+            str(args.wav2lip_checkpoint) if args.wav2lip_checkpoint else ""
+        ),
+        wav2lip_python=(str(args.wav2lip_python) if args.wav2lip_python else sys.executable),
+        genai_skip_wav2lip=not args.enable_wav2lip,
         omnivoice_engine=omnivoice,
     )
     pipeline = MicroSceneVideoPipeline(config=config, public_url_prefix="/outputs")
@@ -106,7 +180,6 @@ def main() -> int:
         brand_style=str(payload.get("base_visual_lock") or "educational livestream"),
         script=script,
         model_image_path=str(args.model_image),
-        product_image_path=str(args.product_image),
         job_dir=str(args.output_dir),
         voice=args.voice,
         voice_reference_audio_path=str(args.voice_reference) if args.voice_reference else None,

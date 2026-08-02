@@ -56,8 +56,11 @@ ComfyUI/models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
 ComfyUI/models/vae/qwen_image_vae.safetensors
 ```
 
-The default uses Qwen-Image-Edit so the composed teacher/course reference image
-is actual model conditioning rather than prompt text only. The bundled plain
+The default uses Qwen-Image-Edit so the uploaded reference image is actual
+model conditioning rather than prompt text only. For host scenes the
+pipeline passes the original full-frame teacher portrait directly; passing a
+teacher/product contact sheet can make Qwen reproduce it as a split-screen or
+multi-panel image. Product-only scenes use the product reference. The bundled plain
 Qwen text-to-image workflow is also available as `qwen_image_api.json`.
 
 The bundled Flux alternative expects
@@ -92,7 +95,10 @@ Copy `.env.example` to `.env`, then enable the adapters:
 AI_API_COMFYUI_ENABLED=true
 AI_API_COMFYUI_BASE_URL=http://127.0.0.1:8188
 AI_API_COMFYUI_IMAGE_PROVIDER=qwen
+AI_API_COMFYUI_VIDEO_FRAMES=21
+AI_API_COMFYUI_VIDEO_FPS=4
 AI_API_OMNIVOICE_ENABLED=true
+AI_API_OMNIVOICE_DEVICE=cpu
 AI_API_LIVESTREAM_TTS_PROVIDER=omnivoice
 ```
 
@@ -135,17 +141,24 @@ Enable the single-speaker clone with an audio file for which you have consent:
 ```bash
 python scripts/demo_livestream_pipeline.py \
   --use-comfyui \
+  --wan-frames 21 \
+  --wan-fps 4 \
   --voice-reference path/to/consented-host.wav \
+  --omnivoice-device cpu \
   --voice-reference-text "Optional exact transcript of the sample"
 ```
 
-Defaults already select `input/master_script_test.json`, `input/teacher.png`,
-and `input/course.png`. Outputs are written under `data/demo-output/`.
+Defaults already select `input/master_script_test.json` and `input/teacher.png`.
+Outputs are written under `data/demo-output/`.
 
 ## Operational notes
 
 - Keep the voice reference to one clear Vietnamese speaker; the same file is
   reused for every scene to prevent speaker drift.
+- The service carries the presentation preset from the reference notebook:
+  Vietnamese, 24 kHz output, 32 diffusion steps, and guidance scale 2.2. Tune
+  `AI_API_OMNIVOICE_SPEED` and `AI_API_OMNIVOICE_GUIDANCE_SCALE` only when the
+  cloned speaker has been validated with representative scene text.
 - OmniVoice is loaded lazily and cached in-process. Never run multiple API
   workers against one GPU unless memory capacity is known.
 - Comfy workflow timeout defaults to 900 seconds. Provider errors are logged and

@@ -1,0 +1,89 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {"unet_name": "{{VACE_MODEL}}", "weight_dtype": "default"}
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {"vae_name": "wan_2.1_vae.safetensors"}
+  },
+  "4": {
+    "class_type": "LoadVideo",
+    "inputs": {"file": "{{CONTROL_VIDEO}}"}
+  },
+  "5": {
+    "class_type": "GetVideoComponents",
+    "inputs": {"video": ["4", 0]}
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {"image": "{{REFERENCE_IMAGE}}"}
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {"text": "{{PROMPT}}", "clip": ["2", 0]}
+  },
+  "8": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {"text": "{{NEGATIVE_PROMPT}}", "clip": ["2", 0]}
+  },
+  "9": {
+    "class_type": "WanVaceToVideo",
+    "inputs": {
+      "positive": ["7", 0],
+      "negative": ["8", 0],
+      "vae": ["3", 0],
+      "width": "{{WIDTH}}",
+      "height": "{{HEIGHT}}",
+      "length": "{{LENGTH}}",
+      "batch_size": 1,
+      "strength": "{{VACE_STRENGTH}}",
+      "control_video": ["5", 0],
+      "reference_image": ["6", 0]
+    }
+  },
+  "10": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["1", 0],
+      "positive": ["9", 0],
+      "negative": ["9", 1],
+      "latent_image": ["9", 2],
+      "seed": "{{SEED}}",
+      "steps": 20,
+      "cfg": 5.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "TrimVideoLatent",
+    "inputs": {"samples": ["10", 0], "trim_amount": ["9", 3]}
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {"samples": ["11", 0], "vae": ["3", 0]}
+  },
+  "13": {
+    "class_type": "CreateVideo",
+    "inputs": {"images": ["12", 0], "fps": "{{FPS}}"}
+  },
+  "14": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": ["13", 0],
+      "filename_prefix": "{{FILENAME_PREFIX}}",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

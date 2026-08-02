@@ -35,7 +35,10 @@ DEFAULT_NEGATIVE_PROMPT = """
 distorted face, different person, changed hairstyle, changed outfit,
 extra fingers, broken hands, warped product, wrong logo, fake text,
 unreadable label, duplicated product, heavy motion blur, low quality,
-overly cinematic, fantasy style, deformed mouth, bad teeth
+overly cinematic, fantasy style, deformed mouth, bad teeth,
+collage, storyboard, contact sheet, split screen, multi-panel layout,
+multiple camera views, duplicated person, second person, extra person,
+picture in picture, stacked frames, tiled image, black bars
 """.strip()
 
 
@@ -183,6 +186,7 @@ class MicroScenePipelineConfig:
     enable_wav2lip: bool = False
     wav2lip_dir: str = "/content/Wav2Lip"
     wav2lip_checkpoint: str = "/content/Wav2Lip/checkpoints/Wav2Lip-SD-GAN.pt"
+    wav2lip_python: str = sys.executable
     wav2lip_resize_factor: int = 2
     wav2lip_pads: tuple[int, int, int, int] = (0, 20, 0, 0)
 
@@ -197,6 +201,13 @@ class MicroScenePipelineConfig:
     comfyui_client: object | None = None
     comfyui_image_provider: str = "qwen"
     comfyui_seed: int = 42
+    comfyui_video_frames: int | None = None
+    comfyui_video_fps: int = 4
+    motion_reference_video_path: str = ""
+    vace_model_name: str = "wan2.1_vace_1.3B_fp16.safetensors"
+    vace_width: int = 480
+    vace_height: int = 832
+    vace_strength: float = 1.0
 
     # Optional lazy OmniVoice adapter. A reference file is required per job or config.
     omnivoice_engine: object | None = None
@@ -366,13 +377,17 @@ def _build_master_frame_prompt(
     camera: str,
 ) -> str:
     return (
-        "Photorealistic vertical 9:16 educational livestream frame. "
-        "Use the uploaded reference only for the host identity and course asset; "
-        "compose one unified scene, never a split-screen reference sheet. "
+        "Photorealistic vertical 9:16 educational livestream frame filling the entire canvas. "
+        "Use the uploaded portrait as the exact host identity and scene reference. "
+        "Create exactly ONE continuous full-frame camera shot containing exactly ONE woman. "
+        "Do not create a collage, storyboard, contact sheet, split screen, stacked panels, "
+        "multiple camera angles, duplicated host, inset image, border, or black bar. "
         f"VISUAL LOCK: {base_visual_lock} {consistency_rule} "
         f"SCENE: {visual_goal} HOST ACTION: {host_action} "
         f"FRAME ANCHOR: {anchor or visual_goal} CAMERA: {camera}. "
-        "Stable composition, natural studio light, accurate hands and face, no extra people."
+        "The host stays seated behind the same desk, centered in a medium close-up, "
+        "looking toward the camera. Stable composition, natural studio light, "
+        "accurate hands and face, no extra people."
     ).strip()
 
 
@@ -469,66 +484,6 @@ def _dimensions_for_aspect_ratio(aspect_ratio: str) -> tuple[int, int]:
     if normalized == "1:1":
         return 1024, 1024
     return 1280, 720
-
-
-def _make_veo_reference_image(
-    model_image_path: str,
-    product_image_path: str,
-    output_path: str,
-    *,
-    aspect_ratio: str = "16:9",
-) -> str:
-    """Create one economical reference sheet from model + product uploads."""
-
-    width, height = _dimensions_for_aspect_ratio(aspect_ratio)
-    output = Path(output_path)
-    output.parent.mkdir(parents=True, exist_ok=True)
-
-    if width >= height:
-        model_width = int(width * 0.55)
-        product_width = width - model_width
-        filter_complex = (
-            f"[0:v]scale={model_width}:{height}:force_original_aspect_ratio=increase,"
-            f"crop={model_width}:{height},setsar=1[m];"
-            f"[1:v]scale={product_width}:{height}:force_original_aspect_ratio=decrease,"
-            f"pad={product_width}:{height}:(ow-iw)/2:(oh-ih)/2:color=white,setsar=1[p];"
-            f"color=c=white:s={width}x{height}[bg];"
-            f"[bg][m]overlay=0:0[tmp];[tmp][p]overlay={model_width}:0,format=rgb24"
-        )
-    else:
-        model_height = int(height * 0.62)
-        product_height = height - model_height
-        filter_complex = (
-            f"[0:v]scale={width}:{model_height}:force_original_aspect_ratio=increase,"
-            f"crop={width}:{model_height},setsar=1[m];"
-            f"[1:v]scale={width}:{product_height}:force_original_aspect_ratio=decrease,"
-            f"pad={width}:{product_height}:(ow-iw)/2:(oh-ih)/2:color=white,setsar=1[p];"
-            f"color=c=white:s={width}x{height}[bg];"
-            f"[bg][m]overlay=0:0[tmp];[tmp][p]overlay=0:{model_height},format=rgb24"
-        )
-
-    try:
-        _ensure_ffmpeg()
-        _run(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                model_image_path,
-                "-i",
-                product_image_path,
-                "-filter_complex",
-                filter_complex,
-                "-frames:v",
-                "1",
-                str(output),
-            ]
-        )
-    except Exception:
-        logger.exception("Could not create combined Veo reference; using model image")
-        shutil.copy2(model_image_path, output)
-
-    return str(output)
 
 
 def get_media_duration(path: str, fallback: float | None = None) -> float:
@@ -672,64 +627,6 @@ def make_base_video_from_image(
     return output_path
 
 
-def make_product_zoom_video(
-    image_path: str,
-    audio_path: str,
-    output_path: str,
-    width: int = 720,
-    height: int = 1280,
-    fps: int = 25,
-    fallback_duration_sec: float = 3.0,
-) -> str:
-    """Create a subtle product zoom video while preserving the uploaded product image."""
-
-    _ensure_ffmpeg()
-    duration = get_media_duration(audio_path, fallback=fallback_duration_sec) + 0.15
-    frames = max(1, int(duration * fps))
-    vf = (
-        f"scale={width}:{height}:force_original_aspect_ratio=increase,"
-        f"crop={width}:{height},"
-        "zoompan=z='min(zoom+0.0008,1.06)':"
-        f"d={frames}:"
-        "x='iw/2-(iw/zoom/2)':"
-        "y='ih/2-(ih/zoom/2)':"
-        f"s={width}x{height}:fps={fps},format=yuv420p"
-    )
-
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-loop",
-        "1",
-        "-i",
-        image_path,
-        "-i",
-        audio_path,
-        "-t",
-        str(duration),
-        "-vf",
-        vf,
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "23",
-        "-c:a",
-        "aac",
-        "-ar",
-        "44100",
-        "-ac",
-        "2",
-        "-shortest",
-        "-movflags",
-        "+faststart",
-        output_path,
-    ]
-    _run(cmd)
-    return output_path
-
-
 def mux_audio_to_video(
     video_path: str,
     audio_path: str,
@@ -785,6 +682,48 @@ def mux_audio_to_video(
     return output_path
 
 
+def prepare_motion_control_video(
+    input_path: str,
+    output_path: str,
+    *,
+    width: int,
+    height: int,
+    fps: int,
+    frames: int,
+) -> str:
+    """Normalize and loop a motion reference to the exact VACE input shape."""
+
+    _ensure_ffmpeg()
+    duration = frames / fps
+    vf = (
+        f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height},fps={fps},format=yuv420p"
+    )
+    _run(
+        [
+            "ffmpeg",
+            "-y",
+            "-stream_loop",
+            "-1",
+            "-i",
+            input_path,
+            "-t",
+            str(duration),
+            "-vf",
+            vf,
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "18",
+            output_path,
+        ]
+    )
+    return output_path
+
+
 def run_wav2lip(
     wav2lip_dir: str,
     checkpoint_path: str,
@@ -793,14 +732,25 @@ def run_wav2lip(
     output_path: str,
     pads: tuple[int, int, int, int] = (0, 20, 0, 0),
     resize_factor: int = 2,
+    python_executable: str = sys.executable,
 ) -> str:
     """Run Wav2Lip inference and copy its result to the scene output path."""
 
-    wav2lip_path = Path(wav2lip_dir)
+    # Wav2Lip must run from its own directory because inference.py imports
+    # repository-local modules.  Resolve every external path before changing
+    # cwd so project-relative scene paths still point at the intended files.
+    wav2lip_path = Path(wav2lip_dir).resolve()
+    checkpoint_path = str(Path(checkpoint_path).resolve())
+    face_video_or_image = str(Path(face_video_or_image).resolve())
+    audio_path = str(Path(audio_path).resolve())
+    output_path = str(Path(output_path).resolve())
+    # Do not resolve this symlink: virtualenv launchers rely on argv[0] being
+    # the path inside .venv in order to select the environment correctly.
+    python_executable = str(Path(python_executable).absolute())
     result_path = wav2lip_path / "results" / "result_voice.mp4"
 
     cmd = [
-        sys.executable,
+        python_executable,
         "inference.py",
         "--checkpoint_path",
         checkpoint_path,
@@ -817,7 +767,7 @@ def run_wav2lip(
         str(resize_factor),
     ]
 
-    _run(cmd, cwd=wav2lip_dir)
+    _run(cmd, cwd=str(wav2lip_path))
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(result_path, output_path)
     return output_path
@@ -830,6 +780,7 @@ def add_text_overlay(input_video: str, output_video: str, text: str) -> str:
     from PIL import Image, ImageDraw, ImageFont
 
     width, height = _get_video_dimensions(input_video)
+    duration = get_media_duration(input_video)
     overlay_width = max(200, width - 80)
     overlay_height = max(120, int(height * 0.14))
     font_size = max(24, int(width * 0.058))
@@ -869,6 +820,8 @@ def add_text_overlay(input_video: str, output_video: str, text: str) -> str:
         "[v]",
         "-map",
         "0:a?",
+        "-t",
+        str(duration),
         "-c:v",
         "libx264",
         "-preset",
@@ -1085,7 +1038,6 @@ class MicroSceneVideoPipeline:
         brand_style: str,
         script: str,
         model_image_path: str,
-        product_image_path: str,
         job_dir: str,
         voice: str | None = None,
         voice_reference_audio_path: str | None = None,
@@ -1129,7 +1081,6 @@ class MicroSceneVideoPipeline:
                 product_description=product_description,
                 brand_style=brand_style,
                 model_image_path=model_image_path,
-                product_image_path=product_image_path,
                 voice=voice or self._config.tts_voice,
                 voice_reference_audio_path=voice_reference_audio_path,
                 voice_reference_text=voice_reference_text,
@@ -1166,7 +1117,6 @@ class MicroSceneVideoPipeline:
         scene: SceneChunk,
         job_dir: str,
         model_image_path: str,
-        product_image_path: str,
         voice: str,
         product_name: str = "",
         product_description: str = "",
@@ -1230,11 +1180,7 @@ class MicroSceneVideoPipeline:
                 fallback_duration_sec=scene.duration_target_sec,
             )
 
-        source_image = (
-            product_image_path
-            if scene.scene_type in {"PRODUCT_CLOSEUP", "PRODUCT_BEAUTY", "CTA"}
-            else model_image_path
-        )
+        source_image = model_image_path
 
         genai = self._config.genai_client
         genai_available = (
@@ -1263,13 +1209,9 @@ class MicroSceneVideoPipeline:
         used_genai_video = False
         if comfyui_available:
             try:
-                reference_path = scene_dir / "visual_reference.png"
-                _make_veo_reference_image(
-                    model_image_path,
-                    product_image_path,
-                    str(reference_path),
-                    aspect_ratio="9:16",
-                )
+                # A composed teacher/product sheet makes image-edit models copy the
+                # layout as multiple panels. Give Qwen one full-frame visual truth.
+                reference_path = Path(source_image)
                 start_prompt = scene.image_prompt or _build_master_frame_prompt(
                     base_visual_lock=brand_style,
                     consistency_rule="Keep the same host and background.",
@@ -1282,7 +1224,10 @@ class MicroSceneVideoPipeline:
                     base_visual_lock=brand_style,
                     consistency_rule="Keep the exact same host, outfit, background and framing.",
                     visual_goal=scene.visual_goal,
-                    host_action=scene.host_action,
+                    host_action=(
+                        f"Show only this final pose: {scene.end_anchor or scene.visual_goal}. "
+                        "Make the final hand position clearly visible while keeping the gesture small and natural."
+                    ),
                     anchor=scene.end_anchor or scene.visual_goal,
                     camera=scene.camera,
                 )
@@ -1315,21 +1260,52 @@ class MicroSceneVideoPipeline:
                 )
                 shutil.copy2(start_frame_path, keyframe_path)
                 raw_video_path = scene_dir / "wan22_5b_raw.mp4"
-                target_frames = max(17, int(scene.duration_target_sec * self._config.fps))
-                target_frames = ((target_frames - 1) // 4) * 4 + 1
-                comfyui.generate_video(
-                    prompt=scene.motion_prompt,
-                    negative_prompt=scene.negative_prompt,
-                    start_image_path=str(start_frame_path),
-                    end_image_path=str(end_frame_path),
-                    output_path=str(raw_video_path),
-                    width=self._config.output_width,
-                    height=self._config.output_height,
-                    length=target_frames,
-                    fps=self._config.fps,
-                    seed=seed,
-                    filename_prefix=f"ai-service/{scene.scene_id}/wan22_5b",
-                )
+                requested_frames = self._config.comfyui_video_frames
+                if requested_frames is None:
+                    requested_frames = int(
+                        scene.duration_target_sec * self._config.comfyui_video_fps
+                    )
+                target_frames = normalize_wan_frame_count(requested_frames)
+                if self._config.motion_reference_video_path:
+                    control_video_path = scene_dir / "motion_control.mp4"
+                    raw_video_path = scene_dir / "wan_vace_raw.mp4"
+                    prepare_motion_control_video(
+                        self._config.motion_reference_video_path,
+                        str(control_video_path),
+                        width=self._config.vace_width,
+                        height=self._config.vace_height,
+                        fps=self._config.comfyui_video_fps,
+                        frames=target_frames,
+                    )
+                    comfyui.generate_controlled_video(
+                        prompt=scene.motion_prompt,
+                        negative_prompt=scene.negative_prompt,
+                        control_video_path=str(control_video_path),
+                        reference_image_path=str(start_frame_path),
+                        output_path=str(raw_video_path),
+                        width=self._config.vace_width,
+                        height=self._config.vace_height,
+                        length=target_frames,
+                        fps=self._config.comfyui_video_fps,
+                        seed=seed,
+                        model_name=self._config.vace_model_name,
+                        strength=self._config.vace_strength,
+                        filename_prefix=f"ai-service/{scene.scene_id}/wan_vace",
+                    )
+                else:
+                    comfyui.generate_video(
+                        prompt=scene.motion_prompt,
+                        negative_prompt=scene.negative_prompt,
+                        start_image_path=str(start_frame_path),
+                        end_image_path=str(end_frame_path),
+                        output_path=str(raw_video_path),
+                        width=self._config.output_width,
+                        height=self._config.output_height,
+                        length=target_frames,
+                        fps=self._config.comfyui_video_fps,
+                        seed=seed,
+                        filename_prefix=f"ai-service/{scene.scene_id}/wan22_5b",
+                    )
                 mux_audio_to_video(
                     str(raw_video_path),
                     str(audio_path),
@@ -1339,6 +1315,8 @@ class MicroSceneVideoPipeline:
                 used_genai_video = True
                 logger.info("[%s] ComfyUI frames + Wan2.2 video generated", scene.scene_id)
             except Exception:
+                if self._config.motion_reference_video_path:
+                    raise
                 logger.exception(
                     "[%s] ComfyUI pipeline failed, trying the next provider", scene.scene_id
                 )
@@ -1370,19 +1348,9 @@ class MicroSceneVideoPipeline:
                         logger.info(
                             "[%s] Imagen returned nothing, using references", scene.scene_id
                         )
-                        _make_veo_reference_image(
-                            model_image_path,
-                            product_image_path,
-                            str(veo_reference_path),
-                            aspect_ratio=self._config.genai_aspect_ratio,
-                        )
+                        shutil.copy2(model_image_path, veo_reference_path)
                 else:
-                    _make_veo_reference_image(
-                        model_image_path,
-                        product_image_path,
-                        str(veo_reference_path),
-                        aspect_ratio=self._config.genai_aspect_ratio,
-                    )
+                    shutil.copy2(model_image_path, veo_reference_path)
 
                 # Step B: generate video with Veo (image-to-video).
                 logger.info("[%s] Trying Veo for scene video", scene.scene_id)
@@ -1391,7 +1359,7 @@ class MicroSceneVideoPipeline:
                     prompt=veo_prompt,
                     output_path=str(veo_video_path),
                     reference_image_path=str(veo_reference_path),
-                    reference_image_paths=[model_image_path, product_image_path],
+                    reference_image_paths=[model_image_path],
                     aspect_ratio=self._config.genai_aspect_ratio,
                     duration_seconds=max(5, int(scene.duration_target_sec)),
                     negative_prompt=VEO_SAFE_NEGATIVE_PROMPT,
@@ -1421,20 +1389,12 @@ class MicroSceneVideoPipeline:
             if not keyframe_path.exists():
                 shutil.copy2(source_image, keyframe_path)
 
-            if scene.scene_type in {"PRODUCT_CLOSEUP", "PRODUCT_BEAUTY"}:
-                make_product_zoom_video(
-                    str(keyframe_path),
-                    str(audio_path),
-                    str(base_video_path),
-                    **common_kwargs,
-                )
-            else:
-                make_base_video_from_image(
-                    str(keyframe_path),
-                    str(audio_path),
-                    str(base_video_path),
-                    **common_kwargs,
-                )
+            make_base_video_from_image(
+                str(keyframe_path),
+                str(audio_path),
+                str(base_video_path),
+                **common_kwargs,
+            )
 
         # ── Wav2Lip for local fallback / non-Veo clips ──
         current_video = str(base_video_path)
@@ -1449,6 +1409,7 @@ class MicroSceneVideoPipeline:
                 output_path=str(lipsync_video_path),
                 pads=self._config.wav2lip_pads,
                 resize_factor=self._config.wav2lip_resize_factor,
+                python_executable=self._config.wav2lip_python,
             )
             current_video = str(lipsync_video_path)
 
@@ -1489,6 +1450,13 @@ class MicroSceneVideoPipeline:
     ) -> None:
         if callback:
             callback(status, progress, current_step)
+
+
+def normalize_wan_frame_count(value: int) -> int:
+    """Return the nearest supported Wan frame count at or above the request."""
+
+    requested = max(17, value)
+    return ((requested - 1 + 3) // 4) * 4 + 1
 
 
 def _ensure_ffmpeg() -> None:

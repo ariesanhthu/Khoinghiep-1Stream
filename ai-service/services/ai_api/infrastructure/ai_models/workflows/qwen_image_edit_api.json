@@ -60,7 +60,7 @@
       "negative": ["7", 0],
       "latent_image": ["5", 0],
       "seed": "{{SEED}}",
-      "steps": 20,
+      "steps": 10,
       "cfg": 2.5,
       "sampler_name": "euler",
       "scheduler": "simple",

@@ -37,6 +37,7 @@ class ComfyUIClient:
         poll_interval_sec: float = 1.0,
         image_workflow_path: str,
         video_workflow_path: str,
+        control_video_workflow_path: str | None = None,
         flux_workflow_path: str | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
@@ -45,6 +46,9 @@ class ComfyUIClient:
         self.poll_interval_sec = poll_interval_sec
         self.image_workflow_path = Path(image_workflow_path)
         self.video_workflow_path = Path(video_workflow_path)
+        self.control_video_workflow_path = (
+            Path(control_video_workflow_path) if control_video_workflow_path else None
+        )
         self.flux_workflow_path = Path(flux_workflow_path) if flux_workflow_path else None
         self.client_id = str(uuid.uuid4())
         headers: dict[str, str] = {}
@@ -135,8 +139,53 @@ class ComfyUIClient:
         )
         return self._write_output(output, output_path)
 
+    def generate_controlled_video(
+        self,
+        *,
+        prompt: str,
+        negative_prompt: str,
+        control_video_path: str,
+        reference_image_path: str,
+        output_path: str,
+        width: int,
+        height: int,
+        length: int,
+        fps: int,
+        seed: int,
+        model_name: str,
+        strength: float = 1.0,
+        filename_prefix: str = "ai-service/vace",
+    ) -> str:
+        if self.control_video_workflow_path is None:
+            raise ComfyUIError("No control-video workflow is configured")
+
+        control_video = self.upload_file(control_video_path)
+        reference_image = self.upload_image(reference_image_path)
+        output = self.run_workflow(
+            self.control_video_workflow_path,
+            {
+                "PROMPT": prompt,
+                "NEGATIVE_PROMPT": negative_prompt,
+                "CONTROL_VIDEO": control_video,
+                "REFERENCE_IMAGE": reference_image,
+                "WIDTH": width,
+                "HEIGHT": height,
+                "LENGTH": length,
+                "FPS": fps,
+                "SEED": seed,
+                "VACE_MODEL": model_name,
+                "VACE_STRENGTH": strength,
+                "FILENAME_PREFIX": filename_prefix,
+            },
+            expected_kind="video",
+        )
+        return self._write_output(output, output_path)
+
     def upload_image(self, image_path: str) -> str:
-        path = Path(image_path)
+        return self.upload_file(image_path)
+
+    def upload_file(self, file_path: str) -> str:
+        path = Path(file_path)
         media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
         with path.open("rb") as image_file:
             response = self._client.post(
@@ -144,7 +193,7 @@ class ComfyUIClient:
                 data={"type": "input", "overwrite": "true"},
                 files={"image": (path.name, image_file, media_type)},
             )
-        self._raise_for_status(response, "upload image")
+            self._raise_for_status(response, "upload media")
         payload = response.json()
         name = str(payload.get("name") or path.name)
         subfolder = str(payload.get("subfolder") or "").strip("/")

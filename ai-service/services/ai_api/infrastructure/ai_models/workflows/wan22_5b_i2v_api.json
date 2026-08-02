@@ -22,6 +22,10 @@
     "class_type": "LoadImage",
     "inputs": {"image": "{{START_IMAGE}}"}
   },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {"image": "{{END_IMAGE}}"}
+  },
   "5": {
     "class_type": "CLIPTextEncode",
     "inputs": {"text": "{{PROMPT}}", "clip": ["2", 0]}
@@ -35,6 +39,7 @@
     "inputs": {
       "vae": ["3", 0],
       "start_image": ["4", 0],
+      "end_image": ["13", 0],
       "width": "{{WIDTH}}",
       "height": "{{HEIGHT}}",
       "length": "{{LENGTH}}",
@@ -53,7 +58,7 @@
       "negative": ["6", 0],
       "latent_image": ["7", 0],
       "seed": "{{SEED}}",
-      "steps": 20,
+      "steps": 10,
       "cfg": 5.0,
       "sampler_name": "uni_pc",
       "scheduler": "simple",

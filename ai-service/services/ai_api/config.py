@@ -68,12 +68,15 @@ class Settings(BaseSettings):
         "services/ai_api/infrastructure/ai_models/workflows/wan22_5b_i2v_api.json"
     )
     comfyui_seed: int = 42
+    comfyui_video_frames: int | None = None
+    comfyui_video_fps: int = 4
 
     omnivoice_enabled: bool = False
     omnivoice_model_id: str = "k2-fsa/OmniVoice"
     omnivoice_language: str = "vi"
     omnivoice_speed: float = 1.0
     omnivoice_num_steps: int = 32
+    omnivoice_guidance_scale: float = 2.2
     omnivoice_device: str = "auto"
 
     storage_local_path: str = "./data/outputs"
