@@ -29,6 +29,7 @@ SceneType = Literal[
     "LESSON_RECAP",
     "MEANING",
     "METHOD",
+    "METHOD_AND_COURSE",
     "OFFER",
     "PAIN_POINT",
     "PROMISE",

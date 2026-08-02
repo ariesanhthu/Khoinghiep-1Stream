@@ -6,12 +6,33 @@ import json
 
 from services.ai_api.domain.entities.scene import SceneChunk
 from services.ai_api.infrastructure.ai_models.micro_scene_pipeline import (
+    MicroScenePipelineConfig,
     _dimensions_for_aspect_ratio,
+    build_scene_overlay_text,
     build_veo_prompt,
     normalize_wan_frame_count,
     parse_master_script,
     prepare_motion_control_video,
 )
+
+
+def test_hd_lipsync_is_the_default() -> None:
+    assert MicroScenePipelineConfig().wav2lip_resize_factor == 1
+
+
+def test_verified_teaching_overlay_uses_authored_fields() -> None:
+    scene = SceneChunk(
+        scene_id="S002", order=2, scene_type="VOCAB_DEMO", text="Xin chào",
+        visual_goal="blank board", emotion="friendly", camera="fixed",
+        host_action="point", product_action="none", negative_prompt="text",
+        motion_prompt="subtle", overlay_text="AI text must not win",
+        korean_text="안녕하세요.", romanization="annyeonghaseyo",
+        vietnamese_meaning="Xin chào.",
+    )
+
+    assert build_scene_overlay_text(scene) == (
+        "안녕하세요.\nannyeonghaseyo\nXin chào."
+    )
 
 
 def test_build_veo_prompt_keeps_vietnamese_speech_and_16_9() -> None:

@@ -187,7 +187,7 @@ class MicroScenePipelineConfig:
     wav2lip_dir: str = "/content/Wav2Lip"
     wav2lip_checkpoint: str = "/content/Wav2Lip/checkpoints/Wav2Lip-SD-GAN.pt"
     wav2lip_python: str = sys.executable
-    wav2lip_resize_factor: int = 2
+    wav2lip_resize_factor: int = 1
     wav2lip_pads: tuple[int, int, int, int] = (0, 20, 0, 0)
 
     # Google GenAI client (Imagen 3 + Veo 2) — None means use local only
@@ -203,6 +203,7 @@ class MicroScenePipelineConfig:
     comfyui_seed: int = 42
     comfyui_video_frames: int | None = None
     comfyui_video_fps: int = 4
+    lock_scene_composition: bool = True
     motion_reference_video_path: str = ""
     vace_model_name: str = "wan2.1_vace_1.3B_fp16.safetensors"
     vace_width: int = 480
@@ -387,8 +388,24 @@ def _build_master_frame_prompt(
         f"FRAME ANCHOR: {anchor or visual_goal} CAMERA: {camera}. "
         "The host stays seated behind the same desk, centered in a medium close-up, "
         "looking toward the camera. Stable composition, natural studio light, "
-        "accurate hands and face, no extra people."
+        "accurate hands and face, no extra people. Keep every board, screen, book, "
+        "card and sign completely blank: no letters, words, numbers, captions, subtitles, "
+        "logos or pseudo-text. All readable text will be added later as a verified overlay."
     ).strip()
+
+
+def build_scene_overlay_text(scene: SceneChunk) -> str:
+    """Build verified display text without asking an image model to spell it."""
+
+    teaching_lines = [
+        scene.korean_text.strip(),
+        scene.romanization.strip(),
+        scene.vietnamese_meaning.strip(),
+    ]
+    teaching_lines = [line for line in teaching_lines if line]
+    if teaching_lines:
+        return "\n".join(teaching_lines)
+    return (scene.overlay_text or scene.comment_overlay or "").strip()
 
 
 def split_script_to_scenes(
@@ -782,7 +799,7 @@ def add_text_overlay(input_video: str, output_video: str, text: str) -> str:
     width, height = _get_video_dimensions(input_video)
     duration = get_media_duration(input_video)
     overlay_width = max(200, width - 80)
-    overlay_height = max(120, int(height * 0.14))
+    overlay_height = max(160, int(height * 0.22))
     font_size = max(24, int(width * 0.058))
     font = _load_overlay_font(ImageFont, font_size)
     overlay = Image.new("RGBA", (overlay_width, overlay_height), (0, 0, 0, 0))
@@ -878,19 +895,20 @@ def _load_overlay_font(image_font_module: object, size: int):
 
 
 def _wrap_overlay_text(draw: object, text: str, font: object, max_width: int) -> list[str]:
-    words = re.sub(r"\s+", " ", text.strip()).split(" ")
     lines: list[str] = []
-    current = ""
-    for word in words:
-        candidate = f"{current} {word}".strip()
-        box = draw.textbbox((0, 0), candidate, font=font)
-        if current and box[2] - box[0] > max_width:
+    for paragraph in text.strip().splitlines():
+        words = re.sub(r"\s+", " ", paragraph.strip()).split(" ")
+        current = ""
+        for word in words:
+            candidate = f"{current} {word}".strip()
+            box = draw.textbbox((0, 0), candidate, font=font)
+            if current and box[2] - box[0] > max_width:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
             lines.append(current)
-            current = word
-        else:
-            current = candidate
-    if current:
-        lines.append(current)
     return lines[:3] or [""]
 
 
@@ -1062,6 +1080,11 @@ class MicroSceneVideoPipeline:
             encoding="utf-8",
         )
 
+        # One immutable visual source for the whole job prevents image models
+        # from redesigning the teacher, classroom and lighting per scene.
+        canonical_frame_path = job_path / "canonical_frame.png"
+        shutil.copy2(model_image_path, canonical_frame_path)
+
         generated_scenes: list[GeneratedScene] = []
         scene_paths: list[str] = []
         total = len(scenes)
@@ -1080,7 +1103,11 @@ class MicroSceneVideoPipeline:
                 product_name=product_name,
                 product_description=product_description,
                 brand_style=brand_style,
-                model_image_path=model_image_path,
+                model_image_path=(
+                    str(canonical_frame_path)
+                    if self._config.lock_scene_composition
+                    else model_image_path
+                ),
                 voice=voice or self._config.tts_voice,
                 voice_reference_audio_path=voice_reference_audio_path,
                 voice_reference_text=voice_reference_text,
@@ -1235,29 +1262,34 @@ class MicroSceneVideoPipeline:
                     start_prompt, encoding="utf-8"
                 )
                 (scene_dir / "end_frame_prompt.txt").write_text(end_prompt, encoding="utf-8")
-                seed = self._config.comfyui_seed + scene.order * 2
-                comfyui.generate_image(
-                    prompt=start_prompt,
-                    negative_prompt=scene.negative_prompt,
-                    output_path=str(start_frame_path),
-                    width=self._config.output_width,
-                    height=self._config.output_height,
-                    seed=seed,
-                    provider=self._config.comfyui_image_provider,
-                    reference_image_path=str(reference_path),
-                    filename_prefix=f"ai-service/{scene.scene_id}/start",
-                )
-                comfyui.generate_image(
-                    prompt=end_prompt,
-                    negative_prompt=scene.negative_prompt,
-                    output_path=str(end_frame_path),
-                    width=self._config.output_width,
-                    height=self._config.output_height,
-                    seed=seed + 1,
-                    provider=self._config.comfyui_image_provider,
-                    reference_image_path=str(start_frame_path),
-                    filename_prefix=f"ai-service/{scene.scene_id}/end",
-                )
+                seed = self._config.comfyui_seed
+                if self._config.lock_scene_composition:
+                    shutil.copy2(reference_path, start_frame_path)
+                    shutil.copy2(reference_path, end_frame_path)
+                else:
+                    seed += scene.order * 2
+                    comfyui.generate_image(
+                        prompt=start_prompt,
+                        negative_prompt=scene.negative_prompt,
+                        output_path=str(start_frame_path),
+                        width=self._config.output_width,
+                        height=self._config.output_height,
+                        seed=seed,
+                        provider=self._config.comfyui_image_provider,
+                        reference_image_path=str(reference_path),
+                        filename_prefix=f"ai-service/{scene.scene_id}/start",
+                    )
+                    comfyui.generate_image(
+                        prompt=end_prompt,
+                        negative_prompt=scene.negative_prompt,
+                        output_path=str(end_frame_path),
+                        width=self._config.output_width,
+                        height=self._config.output_height,
+                        seed=seed + 1,
+                        provider=self._config.comfyui_image_provider,
+                        reference_image_path=str(start_frame_path),
+                        filename_prefix=f"ai-service/{scene.scene_id}/end",
+                    )
                 shutil.copy2(start_frame_path, keyframe_path)
                 raw_video_path = scene_dir / "wan22_5b_raw.mp4"
                 requested_frames = self._config.comfyui_video_frames
@@ -1414,9 +1446,10 @@ class MicroSceneVideoPipeline:
             current_video = str(lipsync_video_path)
 
         # ── Overlay text ──
-        if scene.overlay_text:
+        overlay_text = build_scene_overlay_text(scene)
+        if overlay_text:
             try:
-                add_text_overlay(current_video, str(final_scene_path), scene.overlay_text)
+                add_text_overlay(current_video, str(final_scene_path), overlay_text)
             except subprocess.CalledProcessError:
                 logger.exception(
                     "Failed to add overlay for %s; using clip without overlay", scene.scene_id
