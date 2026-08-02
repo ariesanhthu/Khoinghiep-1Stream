@@ -7,16 +7,18 @@ from enum import StrEnum
 
 
 class Intent(StrEnum):
-    """Supported live-commerce audience intents."""
+    """Supported Korean-course enrollment intents."""
 
     PRICE = "price"
-    PRODUCT = "product"
-    SHIPPING = "shipping"
+    COURSE = "course"
+    LEVEL = "level"
+    SCHEDULE = "schedule"
+    FORMAT = "format"
+    TEACHER = "teacher"
+    TOPIK = "topik"
     PROMOTION = "promotion"
-    HEALTH = "health"
-    SHELF_LIFE = "shelf_life"
     ORDER = "order"
-    RESTOCK = "restock"
+    POLICY = "policy"
     GENERAL = "general"
     NOISE = "noise"
 

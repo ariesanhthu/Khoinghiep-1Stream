@@ -47,8 +47,8 @@ export default {
         paper: 'hsl(var(--paper))',
       },
       fontFamily: {
-        sans: ['"Segoe UI Variable"', '"Aptos"', '"Segoe UI"', 'sans-serif'],
-        display: ['"Segoe UI Variable Display"', '"Aptos Display"', '"Segoe UI"', 'sans-serif'],
+        sans: ['"Manrope"', '"Aptos"', '"Segoe UI"', 'sans-serif'],
+        display: ['"Manrope"', '"Aptos Display"', '"Segoe UI"', 'sans-serif'],
         mono: ['"Cascadia Code"', '"SFMono-Regular"', 'Consolas', 'monospace'],
       },
       borderRadius: {

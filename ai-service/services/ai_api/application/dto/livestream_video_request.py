@@ -17,3 +17,5 @@ class LivestreamVideoRequest:
     product_image_path: str
     job_dir: str
     voice: str = "vi-VN-HoaiMyNeural"
+    voice_reference_audio_path: str | None = None
+    voice_reference_text: str | None = None

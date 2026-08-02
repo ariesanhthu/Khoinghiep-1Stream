@@ -42,11 +42,39 @@ class Settings(BaseSettings):
     livestream_fps: int = 25
     livestream_tts_provider: str = "auto"
     livestream_tts_voice: str = "vi-VN-HoaiMyNeural"
+    livestream_voice_reference_audio: str = ""
+    livestream_voice_reference_text: str = ""
     livestream_enable_wav2lip: bool = False
     wav2lip_dir: str = "/content/Wav2Lip"
     wav2lip_checkpoint: str = "/content/Wav2Lip/checkpoints/Wav2Lip-SD-GAN.pt"
     wav2lip_resize_factor: int = 2
     wav2lip_pads: tuple[int, int, int, int] = (0, 20, 0, 0)
+
+    comfyui_enabled: bool = False
+    comfyui_base_url: str = "http://127.0.0.1:8188"
+    comfyui_api_prefix: str = ""
+    comfyui_api_key: str = ""
+    comfyui_bearer_token: str = ""
+    comfyui_timeout_sec: float = 900.0
+    comfyui_poll_interval_sec: float = 1.0
+    comfyui_image_provider: str = "qwen"
+    comfyui_image_workflow_path: str = (
+        "services/ai_api/infrastructure/ai_models/workflows/qwen_image_edit_api.json"
+    )
+    comfyui_flux_workflow_path: str = (
+        "services/ai_api/infrastructure/ai_models/workflows/flux_schnell_api.json"
+    )
+    comfyui_video_workflow_path: str = (
+        "services/ai_api/infrastructure/ai_models/workflows/wan22_5b_i2v_api.json"
+    )
+    comfyui_seed: int = 42
+
+    omnivoice_enabled: bool = False
+    omnivoice_model_id: str = "k2-fsa/OmniVoice"
+    omnivoice_language: str = "vi"
+    omnivoice_speed: float = 1.0
+    omnivoice_num_steps: int = 32
+    omnivoice_device: str = "auto"
 
     storage_local_path: str = "./data/outputs"
     ws_max_connections: int = 100

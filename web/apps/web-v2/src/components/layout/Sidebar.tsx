@@ -37,7 +37,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
     <>
       {open && <button type="button" className="fixed inset-0 z-40 bg-ink/45 backdrop-blur-sm lg:hidden" onClick={onClose} aria-label="Đóng điều hướng" />}
       <aside className={cn(
-        'fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-[280px] flex-col border-r border-white/10 bg-ink text-white transition-transform duration-200 lg:static lg:z-auto lg:w-64 lg:translate-x-0',
+        'fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-[280px] flex-col border-r border-white/10 bg-[#0b1729] text-white shadow-2xl shadow-slate-950/20 transition-transform duration-200 lg:static lg:z-auto lg:w-[268px] lg:translate-x-0',
         open ? 'translate-x-0' : '-translate-x-full'
       )}>
       <div className="flex h-[72px] items-center gap-3 border-b border-white/10 px-5">
@@ -51,7 +51,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Điều hướng ứng dụng">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5" aria-label="Điều hướng ứng dụng">
         <p className="px-3 pb-2 pt-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Vận hành</p>
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink
@@ -59,8 +59,8 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
             to={to}
             className={({ isActive }) =>
               cn(
-                'group flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors',
-                isActive ? 'bg-white text-ink shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                'group relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                isActive ? 'bg-white text-ink shadow-[0_8px_22px_-12px_rgba(0,0,0,.8)] before:absolute before:-left-3 before:h-5 before:w-1 before:rounded-r-full before:bg-amber-300' : 'text-slate-300 hover:translate-x-0.5 hover:bg-white/[.07] hover:text-white'
               )
             }
             onClick={onClose}

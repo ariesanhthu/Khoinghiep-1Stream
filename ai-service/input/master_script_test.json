@@ -1,0 +1,67 @@
+{
+  "job_id": "KOREAN_BEGINNER_LIVESTREAM_MASTER_TEST",
+  "base_visual_lock": "Một giáo viên tiếng Hàn trẻ, thân thiện, phát âm rõ, mặc trang phục lịch sự và ngồi sau bàn học nhỏ. Không gian lớp học hiện đại, sáng, gọn; camera dọc chính diện, khung hình trung cận cố định. Bảng bên cạnh hiển thị chữ Hàn; điện thoại để đọc bình luận; giáo trình và tài liệu khóa học đặt trên bàn. Giữ nguyên gương mặt, tóc, trang phục, ánh sáng, bối cảnh, góc máy, bàn, đạo cụ, logo và nhận diện thương hiệu trong mọi scene; không xuất hiện thêm người.",
+  "global_rules": {
+    "aspect_ratio": "9:16",
+    "camera": "medium close-up, fixed camera, direct front view",
+    "motion_level": "low",
+    "scene_duration_sec": 5,
+    "transition": "0.2s crossfade",
+    "language": "Vietnamese with short Korean teaching examples",
+    "host_style": "friendly Korean teacher hosting an educational livestream",
+    "consistency_rule": "All scenes must use the same host face, hairstyle, outfit, classroom background, lighting, camera angle, desk position, teaching materials, and body framing.",
+    "sales_rule": "Teach useful content before introducing the course. Avoid aggressive selling, false urgency, unverifiable claims, and guaranteed learning outcomes.",
+    "lipsync_rule": "Voiceover must be short enough for natural delivery within five seconds.",
+    "korean_accuracy_rule": "All Korean vocabulary, grammar, spacing, romanization, pronunciation notes, and Vietnamese meanings must be linguistically accurate.",
+    "overlay_rule": "Overlay text must contain no more than seven words, except Korean teaching examples.",
+    "continuity_rule": "The end anchor of one scene should connect naturally to the start anchor of the next scene within the same clip."
+  },
+  "course_information": {
+    "brand_name": "[THÔNG TIN CẦN ĐIỀN]",
+    "course_name": "[THÔNG TIN CẦN ĐIỀN]",
+    "course_level": "Tiếng Hàn cho người mới bắt đầu",
+    "target_audience": "Người chưa từng học, người mất gốc hoặc biết bảng chữ cái nhưng chưa giao tiếp được",
+    "teaching_topic": "Tự giới thiệu bản thân bằng tiếng Hàn",
+    "learning_outcome": "Biết chào hỏi và nói “Tôi là…” bằng tiếng Hàn",
+    "teaching_method": "Học theo tình huống, nghe mẫu, nói theo và tự thay đổi thông tin",
+    "course_format": "[THÔNG TIN CẦN ĐIỀN]",
+    "course_duration": "[THÔNG TIN CẦN ĐIỀN]",
+    "regular_price": "[THÔNG TIN CẦN ĐIỀN]",
+    "livestream_price": "[THÔNG TIN CẦN ĐIỀN]",
+    "bonus": "[THÔNG TIN CẦN ĐIỀN]",
+    "offer_deadline": "[THÔNG TIN CẦN ĐIỀN]",
+    "cta_keyword": "HỌC TIẾNG HÀN",
+    "host_profile": "Giáo viên trẻ, thân thiện, phát âm rõ, năng lượng tích cực",
+    "visual_assets": "Bảng học tiếng Hàn, giáo trình, slide bài học, điện thoại đọc comment"
+  },
+  "playlist": [
+    {
+      "clip_id": "B_TEACHING_DEMO_TEST",
+      "purpose": "Bản test nhanh gồm 1 scene mở đầu bài học.",
+      "scenes": ["S007"]
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "S007",
+      "clip_id": "B_TEACHING_DEMO_TEST",
+      "order": 1,
+      "scene_type": "TEACHING_INTRO",
+      "duration_target_sec": 5,
+      "voiceover": "Tưởng tượng bạn vừa gặp một người bạn Hàn Quốc.",
+      "korean_text": "",
+      "romanization": "",
+      "vietnamese_meaning": "",
+      "visual_goal": "Host hướng tay về bảng có biểu tượng hai người gặp nhau; tình huống nằm giữa bảng.",
+      "overlay_text": "Tình huống: lần đầu gặp",
+      "comment_overlay": "",
+      "host_action": "Chỉ nhẹ vào hình tình huống trên bảng.",
+      "start_anchor": "Điện thoại nằm trên bàn, host hướng tay về bảng.",
+      "end_anchor": "Host giữ tay cạnh biểu tượng tình huống.",
+      "needs_lipsync": true,
+      "needs_course_overlay": false,
+      "needs_korean_text_overlay": false,
+      "needs_comment_overlay": false
+    }
+  ]
+}

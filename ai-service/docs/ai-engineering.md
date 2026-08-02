@@ -69,6 +69,15 @@ The local pipeline is useful as a fallback and demonstrator. Production GPU
 execution should isolate model memory from the API process and use durable job
 delivery. Job state must remain the source of truth even when a worker crashes.
 
+For local GPU execution, the same pipeline can call ComfyUI to generate authored
+start/end frame artifacts with Qwen-Image or Flux and render motion with
+Wan2.2 TI2V 5B. OmniVoice clones one explicitly supplied reference speaker and
+reuses it for every scene; no notebook upload or Google Drive connection is
+present in the service path. FFmpeg then normalizes streams, muxes narration,
+renders Unicode overlays, and concatenates the final video. See
+[Local GPU Media Pipeline](comfyui-local-pipeline.md) for models, configuration,
+workflow placeholders, limitations, and demo commands.
+
 ## Evaluation Strategy
 
 An AI engineering evaluation suite should contain:

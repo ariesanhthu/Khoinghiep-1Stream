@@ -13,9 +13,9 @@ from services.rag_service.infrastructure.openai_script_generator import (
 def create_app() -> FastAPI:
     settings = get_settings()
     application = FastAPI(
-        title="Live-Commerce RAG Service",
+        title="Korean Course Enrollment RAG Service",
         version=settings.service_version,
-        description="Grounded retrieval and script generation for livestream comments.",
+        description="Grounded Korean-course enrollment answers for livestream comments.",
     )
     application.include_router(router)
 

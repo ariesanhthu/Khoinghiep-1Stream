@@ -70,13 +70,15 @@ tests/
   integration/         FastAPI wiring and persistence behavior
 requirements/          Dependency set per deployable service
 notebooks/
-  ai_service_colab.ipynb
+  ai_service_colab.ipynb                 Operational Colab host
+  omnivoice_*.ipynb                      Voice-clone behavior references
 docs/                  Architecture, AI engineering, API, operations, and CI/CD
 .github/workflows/      Continuous integration and container publishing
 ```
 
-The Colab notebook is the only retained notebook because it is an operational
-GPU host for the AI API. Exploratory notebooks are intentionally excluded.
+The service pipeline contains the production conversion of the relevant
+OmniVoice notebook logic. Notebook-only Google/Colab upload and drive-connect
+code is intentionally not used by the API.
 
 ## Quick Start
 
@@ -167,6 +169,7 @@ Operations](docs/ci-cd.md) for triggers, permissions, rollback, and verification
 - [Development Guide](docs/development.md)
 - [CI/CD and Release Operations](docs/ci-cd.md)
 - [Colab GPU Deployment](docs/colab-deployment.md)
+- [Local GPU Pipeline: ComfyUI + OmniVoice](docs/comfyui-local-pipeline.md)
 
 ## Security
 

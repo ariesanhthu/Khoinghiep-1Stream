@@ -78,6 +78,7 @@ class GenerateLivestreamVideoUseCase:
                     "model_image_path": request.model_image_path,
                     "product_image_path": request.product_image_path,
                     "job_dir": request.job_dir,
+                    "voice_reference_audio_path": request.voice_reference_audio_path,
                 }
             )
             await unit_of_work.jobs.update(job)
@@ -109,6 +110,8 @@ class GenerateLivestreamVideoUseCase:
                 product_image_path=request.product_image_path,
                 job_dir=request.job_dir,
                 voice=request.voice,
+                voice_reference_audio_path=request.voice_reference_audio_path,
+                voice_reference_text=request.voice_reference_text,
                 progress_callback=progress_callback,
             )
             await self._complete_job(job_id, result)

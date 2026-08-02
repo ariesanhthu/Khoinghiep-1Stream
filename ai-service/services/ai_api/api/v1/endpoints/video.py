@@ -7,6 +7,7 @@ GET  /v1/video/config - inspect supported configuration.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import aiofiles
@@ -102,20 +103,44 @@ async def create_livestream_video_job(
     settings: SettingsDep,
     _api_key: ApiKeyDep,
     product_name: str = Form(...),
-    script: str = Form(...),
+    script: str | None = Form(None),
     product_description: str = Form(""),
     brand_style: str = Form("clean ecommerce livestream"),
     voice: str | None = Form(None),
+    voice_reference_text: str | None = Form(None),
     model_image: UploadFile = File(...),
     product_image: UploadFile = File(...),
+    master_script: UploadFile | None = File(None),
+    voice_reference: UploadFile | None = File(None),
 ) -> LivestreamJobResponse:
     """Submit an async livestream generation job."""
+
+    script_content = script.strip() if script else ""
+    if master_script is not None:
+        try:
+            script_content = (await master_script.read()).decode("utf-8-sig")
+        except UnicodeDecodeError as exc:
+            raise HTTPException(status_code=422, detail="master_script must be UTF-8 JSON") from exc
+        try:
+            master_payload = json.loads(script_content)
+        except json.JSONDecodeError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail="master_script contains invalid JSON",
+            ) from exc
+        if not isinstance(master_payload, dict) or not master_payload.get("scenes"):
+            raise HTTPException(
+                status_code=422,
+                detail="master_script must contain a non-empty scenes array",
+            )
+    if not script_content:
+        raise HTTPException(status_code=422, detail="Provide script or master_script JSON")
 
     selected_voice = voice or settings.livestream_tts_voice
     job = await use_case.create_job(
         product_name=product_name,
         product_description=product_description,
-        script=script,
+        script=script_content,
         brand_style=brand_style,
         voice=selected_voice,
     )
@@ -129,17 +154,26 @@ async def create_livestream_video_job(
 
     await _save_upload(model_image, model_path)
     await _save_upload(product_image, product_path)
-    (input_dir / "script.txt").write_text(script, encoding="utf-8")
+    script_suffix = ".json" if script_content.lstrip().startswith("{") else ".txt"
+    (input_dir / f"master_script{script_suffix}").write_text(script_content, encoding="utf-8")
+
+    voice_reference_path: Path | None = None
+    if voice_reference is not None:
+        voice_suffix = _safe_audio_suffix(voice_reference.filename)
+        voice_reference_path = input_dir / f"voice_reference{voice_suffix}"
+        await _save_upload(voice_reference, voice_reference_path)
 
     request = LivestreamVideoRequest(
         product_name=product_name,
         product_description=product_description,
-        script=script,
+        script=script_content,
         brand_style=brand_style,
         model_image_path=str(model_path),
         product_image_path=str(product_path),
         job_dir=str(job_dir),
         voice=selected_voice,
+        voice_reference_audio_path=str(voice_reference_path) if voice_reference_path else None,
+        voice_reference_text=voice_reference_text,
     )
     await use_case.attach_inputs(job.id, request)
 
@@ -186,3 +220,10 @@ def _safe_image_suffix(filename: str | None) -> str:
     if suffix in {".png", ".jpg", ".jpeg", ".webp"}:
         return suffix
     return ".png"
+
+
+def _safe_audio_suffix(filename: str | None) -> str:
+    suffix = Path(filename or "").suffix.lower()
+    if suffix in {".wav", ".mp3", ".m4a", ".flac", ".ogg"}:
+        return suffix
+    return ".wav"

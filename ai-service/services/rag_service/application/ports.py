@@ -12,7 +12,7 @@ from services.rag_service.domain.models import (
 
 
 class KnowledgeRepository(Protocol):
-    """Searches product knowledge without exposing storage details."""
+    """Searches course knowledge without exposing storage details."""
 
     def search(self, query: str, top_k: int) -> list[RetrievedDocument]: ...
 

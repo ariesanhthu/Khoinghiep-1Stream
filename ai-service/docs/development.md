@@ -14,6 +14,7 @@ media dependencies and prevents the AI API from requiring Google ADK.
 
 ```bash
 ruff check services tests
+python -m compileall -q services scripts tests
 pytest -q
 docker compose config
 ```
@@ -47,6 +48,11 @@ names, release verification, and rollback behavior.
 Provider exceptions must not escape directly through HTTP. Map them to domain
 or application errors, then translate those errors in the FastAPI composition
 root.
+
+ComfyUI node graphs are an exception to ordinary Python adapter configuration:
+keep them as API-format JSON under the infrastructure adapter, use typed
+placeholders, and unit-test placeholder/output parsing without requiring a GPU.
+See [Local GPU Media Pipeline](comfyui-local-pipeline.md).
 
 ## Adding an Endpoint
 

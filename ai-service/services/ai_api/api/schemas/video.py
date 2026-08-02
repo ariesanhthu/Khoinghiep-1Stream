@@ -75,6 +75,13 @@ class LivestreamSceneOutput(BaseModel):
     overlay_text: str | None = None
     use_lipsync: bool = True
     use_product_overlay: bool = False
+    clip_id: str | None = None
+    start_anchor: str = ""
+    end_anchor: str = ""
+    korean_text: str = ""
+    romanization: str = ""
+    vietnamese_meaning: str = ""
+    comment_overlay: str = ""
     video_path: str | None = None
     url: str | None = None
 

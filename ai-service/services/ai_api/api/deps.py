@@ -72,6 +72,8 @@ ApiKeyDep = Annotated[str, Depends(verify_api_key_header)]
 _video_service: IVideoService | None = None
 _tts_service: ITTSService | None = None
 _storage_service: IStorageService | None = None
+_comfyui_client: object | None = None
+_omnivoice_engine: object | None = None
 
 
 def get_video_service() -> IVideoService:
@@ -152,6 +154,32 @@ def get_livestream_video_use_case(
         except ImportError:
             pass  # google-genai not installed; stay local
 
+    global _comfyui_client, _omnivoice_engine
+    if settings.comfyui_enabled and _comfyui_client is None:
+        from services.ai_api.infrastructure.ai_models.comfyui_client import ComfyUIClient
+
+        _comfyui_client = ComfyUIClient(
+            base_url=settings.comfyui_base_url,
+            api_prefix=settings.comfyui_api_prefix,
+            api_key=settings.comfyui_api_key,
+            bearer_token=settings.comfyui_bearer_token,
+            timeout_sec=settings.comfyui_timeout_sec,
+            poll_interval_sec=settings.comfyui_poll_interval_sec,
+            image_workflow_path=settings.comfyui_image_workflow_path,
+            flux_workflow_path=settings.comfyui_flux_workflow_path,
+            video_workflow_path=settings.comfyui_video_workflow_path,
+        )
+    if settings.omnivoice_enabled and _omnivoice_engine is None:
+        from services.ai_api.infrastructure.ai_models.omnivoice_engine import OmniVoiceEngine
+
+        _omnivoice_engine = OmniVoiceEngine(
+            model_id=settings.omnivoice_model_id,
+            language=settings.omnivoice_language,
+            speed=settings.omnivoice_speed,
+            num_steps=settings.omnivoice_num_steps,
+            device=settings.omnivoice_device,
+        )
+
     pipeline_config = MicroScenePipelineConfig(
         output_width=settings.livestream_output_width,
         output_height=settings.livestream_output_height,
@@ -168,6 +196,12 @@ def get_livestream_video_use_case(
         genai_use_imagen=settings.genai_use_imagen,
         genai_skip_wav2lip=settings.genai_skip_wav2lip,
         genai_enhance_prompt=settings.genai_enhance_prompt,
+        comfyui_client=_comfyui_client,
+        comfyui_image_provider=settings.comfyui_image_provider,
+        comfyui_seed=settings.comfyui_seed,
+        omnivoice_engine=_omnivoice_engine,
+        voice_reference_audio_path=settings.livestream_voice_reference_audio,
+        voice_reference_text=settings.livestream_voice_reference_text,
     )
     return GenerateLivestreamVideoUseCase(
         unit_of_work_factory=SQLAlchemyJobUnitOfWork,
