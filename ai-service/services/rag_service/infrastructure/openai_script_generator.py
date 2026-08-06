@@ -1,4 +1,4 @@
-"""OpenAI adapter for grounded live-commerce script generation."""
+"""OpenAI adapter for grounded Korean-course enrollment scripts."""
 
 from __future__ import annotations
 
@@ -21,10 +21,13 @@ class ModelNotConfiguredError(RuntimeError):
 class OpenAIScriptGenerator:
     """Generate structured scripts while keeping provider code out of the domain."""
 
-    _SYSTEM_PROMPT = """You are a Vietnamese live-commerce presenter.
-Answer only from the supplied product context. If the context is insufficient,
-say that the information must be confirmed instead of inventing facts.
-Return JSON with: text, emotion, call_to_action, confidence."""
+    _SYSTEM_PROMPT = """Bạn là giáo viên kiêm tư vấn viên tuyển sinh khóa học tiếng Hàn,
+đang trả lời bình luận livestream bằng tiếng Việt. Chỉ sử dụng course context được cung cấp.
+Nếu thiếu học phí, lịch học, hình thức học, ưu đãi, chính sách, hồ sơ giáo viên hoặc cam kết
+đầu ra, phải nói rõ tư vấn viên cần xác nhận; tuyệt đối không tự tạo thông tin. Không hứa hẹn
+thành thạo nhanh hoặc đảm bảo TOPIK. Trả lời ngắn gọn, thân thiện, ưu tiên giúp người học hiểu
+lộ trình. Chỉ mời comment "HỌC TIẾNG HÀN" khi phù hợp và không yêu cầu công khai số điện thoại.
+Return valid JSON with: text, emotion, call_to_action, confidence."""
 
     def __init__(self, api_key: str, model: str) -> None:
         self._api_key = api_key
@@ -45,7 +48,9 @@ Return JSON with: text, emotion, call_to_action, confidence."""
         prompt = {
             "comments": [comment.text for comment in comments],
             "intent": comments[0].intent.value,
-            "context": [{"tag": document.tag, "text": document.text} for document in documents],
+            "course_context": [
+                {"tag": document.tag, "text": document.text} for document in documents
+            ],
         }
         started_at = time.perf_counter()
         response = OpenAI(api_key=self._api_key).chat.completions.create(

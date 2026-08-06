@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
+import { ArrowLeft, BookOpenCheck, Radio, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -33,30 +33,46 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
-      {/* Decorative gradient blobs */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-primary/30 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl" />
-      </div>
+    <main className="grid min-h-[100dvh] bg-background lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,.95fr)]">
+      <section className="relative hidden overflow-hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="absolute inset-0 opacity-20 live-scanline" />
+        <Link to="/" className="relative flex items-center gap-3">
+          <img src="/images/1stream-mark.png" alt="" className="h-11 w-11 rounded-xl bg-white object-cover" />
+          <div><span className="block font-extrabold tracking-[.1em]">1STREAM</span><span className="text-[10px] font-bold uppercase tracking-[.18em] text-amber-300">Education studio</span></div>
+        </Link>
+        <div className="relative max-w-xl">
+          <p className="eyebrow text-amber-300">Từ dữ liệu đến phiên live</p>
+          <h1 className="mt-5 text-5xl font-bold leading-[1.04] tracking-[-.045em]">Một phòng điều khiển rõ ràng cho đội ngũ tuyển sinh.</h1>
+          <p className="mt-6 max-w-lg text-base leading-7 text-slate-300">Chuẩn bị nội dung, duyệt kịch bản và theo dõi phiên tư vấn trong cùng một workspace.</p>
+          <div className="mt-10 grid grid-cols-3 gap-3">
+            {[['Nội dung có duyệt', BookOpenCheck], ['Live đa nền tảng', Radio], ['Dữ liệu kiểm soát', ShieldCheck]].map(([label, Icon]) => {
+              const ItemIcon = Icon as typeof BookOpenCheck
+              return <div key={label as string} className="border-t border-white/20 pt-4"><ItemIcon className="h-5 w-5 text-amber-300" /><p className="mt-3 text-sm font-semibold text-slate-200">{label as string}</p></div>
+            })}
+          </div>
+        </div>
+        <p className="relative text-xs text-slate-500">1Stream · AI for education operations</p>
+      </section>
 
+      <section className="flex items-center justify-center px-4 py-10 sm:px-10">
       <div className="w-full max-w-md">
         <Link
           to="/"
-          className="mb-6 flex items-center justify-center gap-2 text-2xl font-bold"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground lg:hidden"
         >
-          <Sparkles className="h-6 w-6 text-primary" />
-          <span className="text-gradient">1STREAM</span>
+          <ArrowLeft className="h-4 w-4" />
+          Quay lại trang chủ
         </Link>
 
-        <Card>
-          <CardHeader className="text-center">
-            <CardTitle>Đăng nhập</CardTitle>
+        <Card className="border-0 bg-transparent shadow-none">
+          <CardHeader className="px-0 text-left">
+            <p className="eyebrow mb-2 text-primary">Workspace access</p>
+            <CardTitle className="text-3xl font-bold tracking-[-.035em]">Đăng nhập vào Studio</CardTitle>
             <CardDescription>
               Đăng nhập demo — nhập bất kỳ giá trị nào.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-0">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="account">Email hoặc tài khoản</Label>
@@ -84,7 +100,7 @@ export function LoginPage() {
 
             <div className="my-6 flex items-center gap-3">
               <Separator className="flex-1" />
-              <span className="text-xs text-muted-foreground">HOẶC</span>
+              <span className="text-[10px] font-bold uppercase tracking-[.16em] text-muted-foreground">Hoặc</span>
               <Separator className="flex-1" />
             </div>
 
@@ -105,13 +121,14 @@ export function LoginPage() {
               </Button>
             </div>
           </CardContent>
-          <CardFooter className="justify-center">
+          <CardFooter className="justify-start px-0">
             <Link to="/" className="text-sm text-muted-foreground hover:text-primary">
               ← Quay lại trang chủ
             </Link>
           </CardFooter>
         </Card>
       </div>
-    </div>
+      </section>
+    </main>
   )
 }

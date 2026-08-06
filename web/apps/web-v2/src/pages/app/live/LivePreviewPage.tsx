@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import {
   Flame,
@@ -71,6 +71,10 @@ export function LivePreviewPage() {
   const [comments, setComments] = useState<ChatItem[]>(() =>
     campaign.comments.slice(0, 4).map((text, index) => toChatItem(text, index, campaign))
   )
+  const latestCommentId = comments.at(-1)?.id
+  const previousCommentIdRef = useRef(latestCommentId)
+  const [isChatNearBottom, setIsChatNearBottom] = useState(true)
+  const [newCommentCount, setNewCommentCount] = useState(0)
   const [question, setQuestion] = useState('')
   const commentIndexRef = useRef(4)
   const chatListRef = useRef<HTMLDivElement>(null)
@@ -138,10 +142,36 @@ export function LivePreviewPage() {
     setCampaignSubtitle(campaign.subtitle)
   }, [campaign.subtitle, setCampaignSubtitle])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const chatList = chatListRef.current
-    if (chatList) chatList.scrollTop = chatList.scrollHeight
-  }, [comments.length])
+    const isNewComment = previousCommentIdRef.current !== latestCommentId
+
+    if (chatList && isChatNearBottom) {
+      chatList.scrollTop = chatList.scrollHeight
+      setNewCommentCount(0)
+    } else if (isNewComment) {
+      setNewCommentCount((count) => count + 1)
+    }
+
+    previousCommentIdRef.current = latestCommentId
+  }, [latestCommentId, isChatNearBottom])
+
+  function handleChatScroll() {
+    const chatList = chatListRef.current
+    if (!chatList) return
+    const distanceFromBottom = chatList.scrollHeight - chatList.scrollTop - chatList.clientHeight
+    const nearBottom = distanceFromBottom <= 80
+    setIsChatNearBottom(nearBottom)
+    if (nearBottom) setNewCommentCount(0)
+  }
+
+  function scrollToLatestComment() {
+    const chatList = chatListRef.current
+    if (!chatList) return
+    chatList.scrollTo({ top: chatList.scrollHeight, behavior: 'smooth' })
+    setIsChatNearBottom(true)
+    setNewCommentCount(0)
+  }
 
   // --- Handlers ---
 
@@ -439,6 +469,9 @@ export function LivePreviewPage() {
           comments={comments}
           manualQuestions={campaign.manualQuestions}
           chatListRef={chatListRef}
+          newCommentCount={newCommentCount}
+          onChatScroll={handleChatScroll}
+          onScrollToLatest={scrollToLatestComment}
           question={question}
           onQuestionChange={setQuestion}
           onSubmitQuestion={submitQuestion}

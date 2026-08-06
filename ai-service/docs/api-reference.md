@@ -30,6 +30,26 @@ curl -X POST http://localhost:8000/v1/tts/synthesize \
 Generated media is served under `/outputs`. In production this should be
 replaced by object storage rather than serving large files from the API process.
 
+Create a livestream job from an authored master-script JSON:
+
+```bash
+curl -X POST http://localhost:8000/v1/video/livestream/jobs \
+  -H "X-API-Key: replace-with-a-random-secret" \
+  -F "product_name=Korean beginner course" \
+  -F "product_description=Self-introduction lesson" \
+  -F "brand_style=clean educational livestream" \
+  -F "master_script=@input/master_script_test.json;type=application/json" \
+  -F "model_image=@input/teacher.png" \
+  -F "voice_reference=@path/to/consented-host.wav" \
+  -F "voice_reference_text=Optional exact sample transcript"
+```
+
+`script` (plain form text) and `master_script` (UTF-8 JSON upload) are
+alternatives. `voice_reference` is optional unless strict OmniVoice mode is
+configured. The response returns URLs for polling job state and outputs. Scene
+outputs preserve master fields including clip ID, start/end anchors, Korean
+text, romanization, and Vietnamese meaning.
+
 ## RAG Service (`:8001`)
 
 `POST /v1/retrieval/search` returns explainable knowledge chunks and requires no

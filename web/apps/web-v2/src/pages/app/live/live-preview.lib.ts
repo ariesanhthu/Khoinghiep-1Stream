@@ -54,32 +54,53 @@ export const COPILOT_COMMANDS = [
   { label: '💬 Đọc bình luận mới nhất', prompt: 'Đọc bình luận mới nhất và trả lời trong phạm vi dữ liệu tuyển sinh đã được trung tâm duyệt.' },
 ]
 
+function normalizeVietnamese(text: string) {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const PRICE_PATTERN = /\b(hoc phi|le phi|gia|xin gia|bao gia|gia khoa|gia ca|gia bao nhieu|bao nhieu tien|dong phi)\b/
+const PROMOTION_PATTERN = /\b(giam gia|uu dai|khuyen mai|ma giam|voucher)\b/
+const SCHEDULE_PATTERN = /\b(khai giang|lich|lich hoc|xin lich|lich khai giang|lich lop|gio hoc|khung gio|ca hoc|cuoi tuan|thu may)\b/
+const FORMAT_PATTERN = /\b(online|offline|truc tuyen|truc tiep|tai trung tam|hoc o dau)\b/
+const COURSE_PATTERN = /\b(mat goc|chua biet|nguoi moi|dau vao|trinh do|lo trinh|dau ra|topik|phu hop)\b/
+const LEAD_PATTERN = /\b(hoc thu|kiem tra|dang ky|tu van|lien he|giu cho)\b/
+
 export function detectIntent(text: string) {
-  if (/(học phí|bao nhiêu|giảm|ưu đãi|đóng phí)/i.test(text)) return 'Học phí & ưu đãi'
-  if (/(khai giảng|lịch học|cuối tuần|thứ mấy|online|trực tiếp|tại trung tâm)/i.test(text)) return 'Lịch & hình thức học'
-  if (/(mất gốc|chưa biết|đầu vào|trình độ|lộ trình|đầu ra|topik|phù hợp)/i.test(text)) return 'Tư vấn khóa học'
-  if (/(học thử|kiểm tra|đăng ký|tư vấn|liên hệ|giữ chỗ)/i.test(text)) return 'Lead tuyển sinh'
+  const normalized = normalizeVietnamese(text)
+  if (PRICE_PATTERN.test(normalized) || PROMOTION_PATTERN.test(normalized)) return 'Học phí & ưu đãi'
+  if (SCHEDULE_PATTERN.test(normalized) || FORMAT_PATTERN.test(normalized)) return 'Lịch & hình thức học'
+  if (COURSE_PATTERN.test(normalized)) return 'Tư vấn khóa học'
+  if (LEAD_PATTERN.test(normalized)) return 'Lead tuyển sinh'
   return 'Tương tác'
 }
 
 export function buildAnswer(text: string, campaign: Campaign) {
   const { product, schedule, learningFormat } = campaign
-  if (/(học phí|bao nhiêu|đóng phí)/i.test(text)) {
+  const normalized = normalizeVietnamese(text)
+  if (PRICE_PATTERN.test(normalized)) {
     return `Học phí ${product.name} là ${formatVND(product.price)}. Chính sách ưu đãi sẽ áp dụng theo thời hạn trung tâm công bố.`
   }
-  if (/(giảm|ưu đãi)/i.test(text)) {
+  if (PROMOTION_PATTERN.test(normalized)) {
     return `Trung tâm đang có ưu đãi đăng ký sớm cho ${product.name}. Tư vấn viên sẽ xác nhận mức áp dụng trước khi bạn đóng học phí.`
   }
-  if (/(khai giảng|lịch học|cuối tuần|thứ mấy)/i.test(text)) {
+  if (SCHEDULE_PATTERN.test(normalized)) {
     return `Lớp khai giảng ngày ${schedule.startDate}, học ${schedule.classTime}. ${learningFormat}.`
   }
-  if (/(online|trực tiếp|tại trung tâm|offline)/i.test(text)) {
+  if (FORMAT_PATTERN.test(normalized)) {
     return `${learningFormat}. Tư vấn viên sẽ giúp bạn chọn lớp phù hợp với lịch cá nhân.`
   }
-  if (/(mất gốc|chưa biết|đầu vào|trình độ|lộ trình|đầu ra|topik|phù hợp)/i.test(text)) {
+  if (COURSE_PATTERN.test(normalized)) {
     return `${product.description} ${campaign.outcome}`
   }
-  if (/(học thử|kiểm tra|đăng ký|tư vấn|liên hệ|giữ chỗ)/i.test(text)) {
+  if (LEAD_PATTERN.test(normalized)) {
     return `Bạn có thể để lại từ khóa HỌC THỬ để nhận biểu mẫu đăng ký ${product.name}. 1Stream chỉ ghi nhận thông tin liên hệ khi bạn đồng ý.`
   }
   return `Cảm ơn bạn đã quan tâm ${product.name}. Nếu câu hỏi nằm ngoài dữ liệu đã duyệt, tư vấn viên của trung tâm sẽ hỗ trợ thêm.`
@@ -87,7 +108,8 @@ export function buildAnswer(text: string, campaign: Campaign) {
 
 export function toChatItem(text: string, index: number, campaign: Campaign): ChatItem {
   const intent = detectIntent(text)
-  const hasBuyingSignal = /học phí|học thử|kiểm tra|đăng ký|tư vấn|giữ chỗ/i.test(text)
+  const normalized = normalizeVietnamese(text)
+  const hasBuyingSignal = PRICE_PATTERN.test(normalized) || LEAD_PATTERN.test(normalized)
   return {
     id: index,
     name: SHOPPERS[index % SHOPPERS.length],

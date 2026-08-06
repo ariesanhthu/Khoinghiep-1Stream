@@ -1,0 +1,6 @@
+-r ai-api.txt
+
+# Optional GPU pipeline dependencies. Install torch for the CUDA version that
+# matches the host driver before installing this file.
+omnivoice
+soundfile>=0.12.1

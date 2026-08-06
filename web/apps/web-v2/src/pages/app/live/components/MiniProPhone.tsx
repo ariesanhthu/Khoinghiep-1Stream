@@ -33,7 +33,7 @@ export function MiniProPhone({ visible, onClose, onUpgrade, mainPhoneHeight, pro
       className={`absolute right-4 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${visible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8 pointer-events-none'}`}
       style={{ width, height }}
     >
-      <div className="relative h-full w-full rounded-2xl border-[1.5px] border-violet-500 bg-[#0d1025] overflow-hidden shadow-[0_0_24px_rgba(139,92,246,0.35)]">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl border-[1.5px] border-amber-300/60 bg-ink shadow-[0_14px_34px_hsl(var(--ink)/.22)]">
 
         {/* Advanced preview video */}
         {proVideoSrc && (
@@ -51,7 +51,7 @@ export function MiniProPhone({ visible, onClose, onUpgrade, mainPhoneHeight, pro
         )}
 
         {/* Advanced badge */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 bg-gradient-to-r from-violet-500 to-purple-700 text-white text-[8px] font-extrabold px-2.5 py-1 rounded-full tracking-wide shadow-[0_2px_8px_rgba(139,92,246,0.4)]">
+        <div className="absolute left-1/2 top-3 z-10 flex -translate-x-1/2 items-center gap-1 rounded-md border border-amber-300/40 bg-amber-300/15 px-2.5 py-1 text-[9px] font-bold tracking-wide text-amber-100">
           <Crown className="h-2.5 w-2.5" /> BẢN NÂNG CAO
         </div>
 

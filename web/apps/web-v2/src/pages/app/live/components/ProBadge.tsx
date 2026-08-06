@@ -15,7 +15,7 @@ export function ProBadge({ size = 'sm', onClick, className = '' }: ProBadgeProps
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center rounded-full bg-gradient-to-r from-violet-500 to-purple-700 text-white font-extrabold tracking-wide cursor-pointer hover:opacity-90 transition shrink-0 ${sizeClasses} ${className}`}
+      className={`inline-flex shrink-0 cursor-pointer items-center rounded-md border border-amber-300/35 bg-amber-300/10 font-bold tracking-wide text-amber-700 transition hover:bg-amber-300/20 ${sizeClasses} ${className}`}
     >
       <Crown className={size === 'sm' ? 'h-2 w-2' : 'h-2.5 w-2.5'} />
       PRO

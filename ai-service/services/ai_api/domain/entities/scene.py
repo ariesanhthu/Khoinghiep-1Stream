@@ -13,6 +13,31 @@ SceneType = Literal[
     "PRODUCT_BEAUTY",
     "CTA",
     "TRANSITION",
+    "AUDIENCE_CHECK",
+    "BONUS",
+    "CAUSE",
+    "COMMENT_CORRECTION",
+    "COURSE_FIT",
+    "COURSE_OVERVIEW",
+    "DEADLINE",
+    "EXAMPLE",
+    "FAQ_ANSWER",
+    "GRAMMAR_DEMO",
+    "HOOK",
+    "INTERACTION_PROMPT",
+    "LEARNING_FLOW",
+    "LESSON_RECAP",
+    "MEANING",
+    "METHOD",
+    "METHOD_AND_COURSE",
+    "OFFER",
+    "PAIN_POINT",
+    "PROMISE",
+    "PRONUNCIATION_DEMO",
+    "RESET",
+    "SUPPORT",
+    "TEACHING_INTRO",
+    "VOCAB_DEMO",
 ]
 
 
@@ -35,3 +60,10 @@ class SceneChunk(BaseModel):
     overlay_text: str | None = None
     use_lipsync: bool = True
     use_product_overlay: bool = False
+    clip_id: str | None = None
+    start_anchor: str = ""
+    end_anchor: str = ""
+    korean_text: str = ""
+    romanization: str = ""
+    vietnamese_meaning: str = ""
+    comment_overlay: str = ""

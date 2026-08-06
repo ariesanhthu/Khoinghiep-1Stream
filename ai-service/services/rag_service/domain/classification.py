@@ -4,32 +4,47 @@ from __future__ import annotations
 
 import re
 
-from services.rag_service.domain.models import (
-    AudienceComment,
-    ClassifiedComment,
-    Intent,
-)
+from services.rag_service.domain.models import AudienceComment, ClassifiedComment, Intent
 
 _INTENT_PATTERNS: dict[Intent, tuple[str, ...]] = {
-    Intent.PRICE: (r"\bgi[aá]\b", r"bao nhi[eê]u", r"\bprice\b", r"\d+k\b"),
-    Intent.PRODUCT: (r"c[oó] lo[aạ]i", r"m[uù]i", r"th[aà]nh ph[aầ]n", r"c[oô]ng d[uụ]ng"),
-    Intent.SHIPPING: (r"\bship\b", r"giao h[aà]ng", r"ph[ií] v[aậ]n chuy[eể]n"),
-    Intent.PROMOTION: (r"khuy[eế]n m[aã]i", r"ưu [đd][aã]i", r"\bdeal\b", r"gi[aả]m"),
-    Intent.HEALTH: (r"mang thai", r"tr[eẻ] em", r"d[iị] [uứ]ng", r"an to[aà]n"),
-    Intent.SHELF_LIFE: (r"h[aạ]n s[uử] d[uụ]ng", r"b[aả]o qu[aả]n", r"\bhsd\b"),
-    Intent.ORDER: (r"[đd][aặ]t h[aà]ng", r"ch[oố]t [đd]ơn", r"mu[oố]n mua", r"\border\b"),
-    Intent.RESTOCK: (r"c[oò]n h[aà]ng", r"h[eế]t h[aà]ng", r"khi n[aà]o v[eề]"),
+    Intent.PRICE: (r"học phí", r"bao nhiêu", r"\bgiá\b", r"\d+k\b", r"\bprice\b"),
+    Intent.COURSE: (r"khóa học", r"lộ trình", r"nội dung học", r"học gì", r"giáo trình"),
+    Intent.LEVEL: (r"người mới", r"mất gốc", r"chưa biết", r"đầu vào", r"xếp lớp"),
+    Intent.SCHEDULE: (
+        r"lịch học",
+        r"khai giảng",
+        r"buổi tối",
+        r"cuối tuần",
+        r"mấy buổi",
+        r"thời lượng",
+    ),
+    Intent.FORMAT: (r"online", r"offline", r"trực tuyến", r"trực tiếp", r"học ở đâu"),
+    Intent.TEACHER: (r"giáo viên", r"giảng viên", r"người hàn", r"kinh nghiệm"),
+    Intent.TOPIK: (r"topik", r"chứng chỉ", r"đầu ra", r"du học", r"xin việc"),
+    Intent.PROMOTION: (r"khuyến mãi", r"ưu đãi", r"\bdeal\b", r"giảm", r"quà tặng"),
+    Intent.ORDER: (
+        r"đăng ký",
+        r"ghi danh",
+        r"tư vấn",
+        r"học thử",
+        r"muốn học",
+        r"học tiếng hàn",
+        r"\bregister\b",
+    ),
+    Intent.POLICY: (r"học bù", r"bảo lưu", r"hoàn học phí", r"chuyển lớp", r"chữa bài", r"hỗ trợ"),
 }
 
 _PRIORITY: dict[Intent, float] = {
     Intent.ORDER: 1.0,
     Intent.PRICE: 0.95,
     Intent.PROMOTION: 0.9,
-    Intent.SHIPPING: 0.85,
-    Intent.HEALTH: 0.85,
-    Intent.RESTOCK: 0.8,
-    Intent.SHELF_LIFE: 0.75,
-    Intent.PRODUCT: 0.7,
+    Intent.TOPIK: 0.9,
+    Intent.SCHEDULE: 0.85,
+    Intent.LEVEL: 0.85,
+    Intent.FORMAT: 0.8,
+    Intent.POLICY: 0.8,
+    Intent.TEACHER: 0.75,
+    Intent.COURSE: 0.7,
     Intent.GENERAL: 0.4,
     Intent.NOISE: 0.0,
 }
@@ -47,7 +62,7 @@ def _is_noise(text: str) -> bool:
 
 
 def classify_comment(comment: AudienceComment) -> ClassifiedComment:
-    """Classify one comment without calling an LLM."""
+    """Classify one Korean-course comment without calling an LLM."""
 
     text = re.sub(r"\s+", " ", comment.text).strip()
     if _is_noise(text):
@@ -63,9 +78,7 @@ def classify_comment(comment: AudienceComment) -> ClassifiedComment:
     return ClassifiedComment(text, intent, _PRIORITY[intent], comment.timestamp)
 
 
-def classify_actionable_comments(
-    comments: list[AudienceComment],
-) -> list[ClassifiedComment]:
+def classify_actionable_comments(comments: list[AudienceComment]) -> list[ClassifiedComment]:
     """Classify comments and remove entries that contain no actionable signal."""
 
     classified = [classify_comment(comment) for comment in comments]

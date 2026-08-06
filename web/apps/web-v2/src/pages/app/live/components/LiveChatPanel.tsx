@@ -1,4 +1,4 @@
-import { Radio, MessageSquareCode, Send } from 'lucide-react'
+import { ArrowDown, Radio, MessageSquareCode, Send } from 'lucide-react'
 import { PLATFORM_META } from '@/types'
 import type { PlatformId } from '@/types'
 import type { ChatItem } from '../live-preview.lib'
@@ -16,6 +16,9 @@ interface LiveChatPanelProps {
   comments: ChatItem[]
   manualQuestions: string[]
   chatListRef: React.RefObject<HTMLDivElement | null>
+  newCommentCount: number
+  onChatScroll: () => void
+  onScrollToLatest: () => void
   question: string
   onQuestionChange: (v: string) => void
   onSubmitQuestion: (text?: string) => void
@@ -30,6 +33,9 @@ export function LiveChatPanel({
   comments,
   manualQuestions,
   chatListRef,
+  newCommentCount,
+  onChatScroll,
+  onScrollToLatest,
   question,
   onQuestionChange,
   onSubmitQuestion,
@@ -90,10 +96,22 @@ export function LiveChatPanel({
           </span>
         </div>
 
-        <div ref={chatListRef} className="mb-3 min-h-0 flex-1 space-y-5 overflow-y-auto pr-1 scrollbar-thin">
-          {comments.map((item) => (
-            <CommentBubble key={item.id} item={item} />
-          ))}
+        <div className="relative mb-3 min-h-0 flex-1">
+          <div ref={chatListRef} onScroll={onChatScroll} className="h-full space-y-5 overflow-y-auto pr-1 scrollbar-thin">
+            {comments.map((item) => (
+              <CommentBubble key={item.id} item={item} />
+            ))}
+          </div>
+          {newCommentCount > 0 && (
+            <button
+              type="button"
+              onClick={onScrollToLatest}
+              className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-blue-200 bg-white px-3 py-1.5 text-[10px] font-bold text-blue-700 shadow-[0_8px_24px_rgba(15,23,42,.16)] transition hover:-translate-y-0.5 hover:bg-blue-50"
+            >
+              <ArrowDown className="h-3 w-3" />
+              Có {newCommentCount} bình luận mới
+            </button>
+          )}
         </div>
 
         <div className="mt-auto shrink-0 border-t border-slate-200 pt-3">

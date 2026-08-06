@@ -8,7 +8,7 @@ import {
   Share2,
   Radio,
   LogOut,
-  Sparkles,
+  X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/store/authStore'
@@ -24,32 +24,48 @@ const NAV = [
   { to: '/platforms', label: 'Nền tảng', icon: Share2 },
 ]
 
-export function Sidebar() {
+interface SidebarProps {
+  open?: boolean
+  onClose?: () => void
+}
+
+export function Sidebar({ open = false, onClose }: SidebarProps) {
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
 
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-border bg-card/50">
-      <div className="flex h-16 items-center gap-2 px-6 border-b border-border">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-gradient">
-          <Sparkles className="h-5 w-5 text-white" />
+    <>
+      {open && <button type="button" className="fixed inset-0 z-40 bg-ink/45 backdrop-blur-sm lg:hidden" onClick={onClose} aria-label="Đóng điều hướng" />}
+      <aside className={cn(
+        'fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-[280px] flex-col border-r border-white/10 bg-[#0b1729] text-white shadow-2xl shadow-slate-950/20 transition-transform duration-200 lg:static lg:z-auto lg:w-[268px] lg:translate-x-0',
+        open ? 'translate-x-0' : '-translate-x-full'
+      )}>
+      <div className="flex h-[72px] items-center gap-3 border-b border-white/10 px-5">
+        <img src="/images/1stream-mark.png" alt="" className="h-9 w-9 rounded-[10px] bg-white object-cover" />
+        <div className="min-w-0 flex-1">
+          <span className="block text-[15px] font-extrabold tracking-[.08em]">1STREAM</span>
+          <span className="block text-[9px] font-semibold uppercase tracking-[.18em] text-amber-300">Education studio</span>
         </div>
-        <span className="text-lg font-bold tracking-tight">1STREAM</span>
+        <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-xl text-slate-300 hover:bg-white/10 hover:text-white lg:hidden" aria-label="Đóng menu">
+          <X className="h-5 w-5" />
+        </button>
       </div>
 
-      <nav className="flex-1 space-y-1 p-3 overflow-y-auto">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5" aria-label="Điều hướng ứng dụng">
+        <p className="px-3 pb-2 pt-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Vận hành</p>
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                isActive ? 'bg-brand-gradient text-white shadow-lg shadow-primary/20' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                'group relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                isActive ? 'bg-white text-ink shadow-[0_8px_22px_-12px_rgba(0,0,0,.8)] before:absolute before:-left-3 before:h-5 before:w-1 before:rounded-r-full before:bg-amber-300' : 'text-slate-300 hover:translate-x-0.5 hover:bg-white/[.07] hover:text-white'
               )
             }
+            onClick={onClose}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4 opacity-80 group-hover:opacity-100" />
             {label}
           </NavLink>
         ))}
@@ -59,10 +75,11 @@ export function Sidebar() {
             to="/live/setup"
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors border',
-                isActive ? 'bg-brand-gradient text-white border-transparent' : 'border-primary/40 text-primary hover:bg-primary/10'
+                'flex items-center gap-3 rounded-[10px] border px-3 py-2.5 text-sm font-semibold transition-colors',
+                isActive ? 'border-amber-300 bg-amber-300 text-ink' : 'border-amber-300/30 text-amber-200 hover:bg-amber-300/10'
               )
             }
+            onClick={onClose}
           >
             <Radio className="h-4 w-4" />
             Thiết lập Live
@@ -70,27 +87,28 @@ export function Sidebar() {
         </div>
       </nav>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-3 rounded-lg px-2 py-2">
           <Avatar className="h-9 w-9">
             <AvatarFallback>{(user?.name?.[0] ?? 'U').toUpperCase()}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">{user?.name ?? 'Người dùng'}</p>
-            <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
+            <p className="truncate text-xs text-slate-400">{user?.email}</p>
           </div>
           <button
             onClick={() => {
               logout()
               navigate('/login')
             }}
-            className="text-muted-foreground hover:text-foreground"
+            className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white"
             title="Đăng xuất"
           >
             <LogOut className="h-4 w-4" />
           </button>
         </div>
       </div>
-    </aside>
+      </aside>
+    </>
   )
 }

@@ -12,8 +12,8 @@ export function LivePreviewLayout() {
   const [campaignSubtitle, setCampaignSubtitle] = useState('Tuyển sinh IELTS · Tháng 07/2026')
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f3f5f8] text-slate-950">
-      <header className="z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-[0_1px_0_rgba(15,23,42,.03)] sm:px-6">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background text-foreground">
+      <header className="z-30 flex h-[72px] shrink-0 items-center justify-between border-b border-border/80 bg-card/90 px-4 backdrop-blur-xl sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="h-9 gap-2 px-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" />
@@ -24,15 +24,15 @@ export function LivePreviewLayout() {
             <img src="/images/1stream-mark.png" alt="" className="h-9 w-9 rounded-xl border border-slate-200 bg-white object-cover" />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="truncate text-sm font-black tracking-[.08em] text-blue-700">1STREAM STUDIO</span>
-                <span className="hidden rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-blue-700 sm:inline-flex">Bản mô phỏng</span>
+                <span className="truncate text-sm font-extrabold tracking-[.08em] text-primary">1STREAM STUDIO</span>
+                <span className="hidden rounded-md border border-primary/20 bg-primary/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary sm:inline-flex">Bản mô phỏng</span>
               </div>
               <p className="hidden truncate text-[10px] font-medium text-slate-400 sm:block">{campaignSubtitle}</p>
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-4">
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 lg:flex">
+          <div className="hidden items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 lg:flex">
             <span className="relative flex h-2 w-2"><span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" /><span className="relative h-2 w-2 rounded-full bg-emerald-500" /></span>
             <span className="text-[11px] font-bold text-emerald-700">AI Agent sẵn sàng</span>
           </div>

@@ -16,7 +16,7 @@ interface MediaCardProps {
 
 export function MediaCard({ title, image, kind = 'image', subtitle, onEdit, onDelete, footer }: MediaCardProps) {
   return (
-    <Card className="overflow-hidden group">
+    <Card className="group overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
       <div className="relative aspect-video bg-secondary overflow-hidden">
         <img src={image} alt={title} className="h-full w-full object-cover transition-transform group-hover:scale-105" />
         {kind === 'video' && (

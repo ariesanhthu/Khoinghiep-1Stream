@@ -41,7 +41,7 @@ export function PlatformsPage() {
           return (
             <Card key={p.id} className="overflow-hidden">
               <div className="h-1 w-full" style={{ backgroundColor: meta.color }} />
-              <CardContent className="flex items-center gap-4 p-5">
+              <CardContent className="flex flex-wrap items-center gap-4 p-5 sm:flex-nowrap">
                 <div
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-bold text-white"
                   style={{ backgroundColor: meta.color }}
@@ -62,11 +62,11 @@ export function PlatformsPage() {
                   </p>
                 </div>
                 {p.connected ? (
-                  <Button variant="outline" onClick={() => setDisconnectId(p.id)}>
+                  <Button className="w-full sm:w-auto" variant="outline" onClick={() => setDisconnectId(p.id)}>
                     Ngắt kết nối
                   </Button>
                 ) : (
-                  <Button variant="brand" onClick={() => handleConnect(p.id)}>
+                  <Button className="w-full sm:w-auto" variant="brand" onClick={() => handleConnect(p.id)}>
                     <LinkIcon className="h-4 w-4" /> Kết nối
                   </Button>
                 )}

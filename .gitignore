@@ -1,3 +1,5 @@
 .venv
 ai-service/vendor/
-crawl
+.agents/
+crawl/
+skills-lock.json

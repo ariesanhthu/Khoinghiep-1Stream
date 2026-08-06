@@ -9,5 +9,6 @@ uvicorn services.ai_api.main:app --reload --port 8000
 ```
 
 The default video and TTS adapters are deterministic mocks suitable for API
-integration and architecture review. Configure the Google GenAI and local media
-pipeline settings to exercise external generation paths.
+integration and architecture review. The livestream path additionally supports
+local ComfyUI Qwen/Flux + Wan2.2 5B generation and single-reference OmniVoice
+cloning. See [Local GPU Media Pipeline](../../docs/comfyui-local-pipeline.md).

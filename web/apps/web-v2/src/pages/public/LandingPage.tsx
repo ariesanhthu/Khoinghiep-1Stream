@@ -177,7 +177,7 @@ export function LandingPage() {
 
   return (
     <div className="overflow-hidden bg-[#f7f8fb] text-slate-950">
-      <section id="hero" className="relative scroll-mt-20 border-b border-slate-200 bg-[#07172f] pt-28 text-white">
+      <section id="hero" className="relative scroll-mt-20 border-b border-slate-200 bg-ink pt-28 text-white">
         <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,.18)_1px,transparent_0)] [background-size:28px_28px]" />
         <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-blue-600/25 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-6 pb-20 lg:grid-cols-[1.03fr_.97fr] lg:items-center lg:px-8 lg:pb-28">
@@ -309,7 +309,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section id="workflow" className="scroll-mt-20 bg-[#07172f] py-24 text-white">
+      <section id="workflow" className="scroll-mt-20 bg-ink pb-28 pt-20 text-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
             <div>
@@ -489,7 +489,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-20 bg-amber-400 py-20">
+      <section id="contact" className="scroll-mt-20 bg-amber-300 pb-24 pt-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 lg:flex-row lg:items-center lg:px-8">
           <div>
             <p className="text-xs font-black uppercase tracking-[.2em] text-amber-900">Bắt đầu bằng một phiên mẫu</p>
@@ -503,7 +503,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <footer className="bg-[#07172f] py-10 text-slate-400">
+      <footer className="bg-ink py-10 text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div className="flex items-center gap-3"><img src="/images/1stream-mark.png" alt="" className="h-9 w-9 rounded-lg bg-white object-cover" /><div><p className="font-black tracking-wider text-white">1STREAM</p><p className="text-[10px] uppercase tracking-[.16em]">AI livestream for education</p></div></div>
           <div className="flex flex-wrap gap-5 text-xs font-semibold"><button type="button" onClick={() => document.getElementById('solutions')?.scrollIntoView({ behavior: 'smooth' })}>Giải pháp</button><button type="button" onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}>Gói pilot</button><a href="/samples/1stream-course-input-template.csv" download>Input mẫu</a></div>

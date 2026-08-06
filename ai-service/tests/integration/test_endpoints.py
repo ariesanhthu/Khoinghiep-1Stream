@@ -5,6 +5,9 @@ from __future__ import annotations
 import pytest
 from httpx import AsyncClient
 
+from services.ai_api.api.deps import get_livestream_video_use_case
+from services.ai_api.domain.entities.job import Job
+
 
 class TestHealthEndpoints:
     """Test health check endpoints."""
@@ -55,6 +58,51 @@ class TestVideoEndpoints:
         data = response.json()
         assert "job_id" in data
         assert data["status"] == "done"
+
+    @pytest.mark.asyncio
+    async def test_livestream_accepts_master_json_and_voice_reference(
+        self,
+        client: AsyncClient,
+        api_key_header: dict,
+    ):
+        captured = {}
+
+        class FakeLivestreamUseCase:
+            async def create_job(self, **_kwargs):
+                job = Job(id="master-json-job")
+                job.start_processing()
+                return job
+
+            async def attach_inputs(self, _job_id, request):
+                captured["request"] = request
+
+            async def run_job(self, _job_id, _request):
+                captured["ran"] = True
+
+        from services.ai_api.main import app
+
+        app.dependency_overrides[get_livestream_video_use_case] = FakeLivestreamUseCase
+        master = (
+            b'{"scenes":[{"scene_id":"S001","order":1,'
+            b'"scene_type":"HOOK","voiceover":"Xin chao",'
+            b'"visual_goal":"Host greets viewers"}]}'
+        )
+        response = await client.post(
+            "/v1/video/livestream/jobs",
+            headers=api_key_header,
+            data={"product_name": "Course"},
+            files={
+                "master_script": ("master.json", master, "application/json"),
+                "model_image": ("teacher.png", b"png", "image/png"),
+                "voice_reference": ("voice.wav", b"wav", "audio/wav"),
+            },
+        )
+
+        assert response.status_code == 200
+        assert response.json()["job_id"] == "master-json-job"
+        assert captured["request"].script.startswith('{"scenes"')
+        assert captured["request"].voice_reference_audio_path.endswith("voice_reference.wav")
+        assert captured["ran"] is True
 
 
 class TestTTSEndpoints:

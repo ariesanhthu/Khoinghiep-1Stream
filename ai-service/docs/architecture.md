@@ -28,8 +28,8 @@ The AI API is an orchestration service, not a model implementation. Its domain
 contains jobs, media results, scene plans, status transitions, and ports for
 video, TTS, storage, and persistence. Application use cases coordinate these
 ports. Infrastructure currently includes mock video/TTS adapters, local media
-storage, SQLAlchemy persistence, Google GenAI integration, and the local
-micro-scene pipeline.
+storage, SQLAlchemy persistence, Google GenAI integration, a ComfyUI workflow
+client, a lazy OmniVoice adapter, and the local micro-scene pipeline.
 
 Long-running livestream rendering uses a `JobUnitOfWork` port. Background
 progress updates therefore open independent transactions without importing
@@ -74,6 +74,13 @@ The media pipeline is currently retained under infrastructure because it
 contains FFmpeg, filesystem, TTS, Wav2Lip, and model-provider concerns. Its
 scene entities remain in the domain because they express provider-independent
 planning concepts.
+
+The ComfyUI and OmniVoice implementations are nested infrastructure adapters of
+the existing `LivestreamPipeline` implementation. API transport still maps
+uploads to `LivestreamVideoRequest`; the application use case still owns job
+state; and only the composition root selects GPU providers. API-format workflow
+JSON keeps provider node graphs replaceable without importing ComfyUI concerns
+into application or domain code.
 
 ## Persistence and Transactions
 

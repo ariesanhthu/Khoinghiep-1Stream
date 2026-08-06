@@ -38,10 +38,10 @@ export function ProTooltip({ feature, children, onOpenModal }: ProTooltipProps) 
         </TooltipTrigger>
         <TooltipContent
           side="top"
-          className="w-56 rounded-xl border-violet-500/50 bg-[#1e1e2e] p-3 shadow-[0_8px_24px_rgba(139,92,246,0.25)]"
+          className="w-56 rounded-xl border-amber-300/30 bg-ink p-3 shadow-[0_12px_30px_hsl(var(--ink)/.2)]"
         >
           <p className="text-[11px] font-bold text-white mb-1">{info.title}</p>
-          <p className="text-[10px] text-[#aaa] leading-relaxed mb-2">{info.description}</p>
+          <p className="mb-2 text-xs leading-relaxed text-slate-400">{info.description}</p>
           <button
             type="button"
             onClick={() => onOpenModal(feature)}
