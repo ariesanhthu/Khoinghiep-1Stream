@@ -102,8 +102,11 @@ export function LivePhoneFrame({
           <video
             ref={playbackRef}
             className={`absolute inset-0 h-full w-full object-contain pointer-events-none transition-opacity duration-500 ${filterClass} ${activePlaybackSrc && isLive ? 'opacity-100' : 'opacity-0'}`}
+            autoPlay
+            loop
             playsInline
-            muted={false}
+            muted
+            preload="auto"
           />
 
           {/* Webcam stream (shown when no AI playback) */}

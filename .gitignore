@@ -3,3 +3,4 @@ ai-service/vendor/
 .agents/
 crawl/
 skills-lock.json
+node_modules
