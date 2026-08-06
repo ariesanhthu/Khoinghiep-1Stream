@@ -14,6 +14,8 @@ import { ProductsPage } from '@/pages/app/ProductsPage'
 import { VoicesPage } from '@/pages/app/VoicesPage'
 import { ModelsPage } from '@/pages/app/ModelsPage'
 import { PlatformsPage } from '@/pages/app/PlatformsPage'
+import { FacebookChannelsPage } from '@/pages/app/FacebookChannelsPage'
+import { FacebookMultistreamPage } from '@/pages/app/FacebookMultistreamPage'
 import { LivePreviewPage } from '@/pages/app/live/LivePreviewPage'
 import { LiveSetupPage } from '@/pages/app/live/LiveSetupPage'
 import { LiveDashboardPage } from '@/pages/app/live/LiveDashboardPage'
@@ -45,6 +47,8 @@ export const router = createBrowserRouter([
           { path: '/voices', element: <VoicesPage /> },
           { path: '/models', element: <ModelsPage /> },
           { path: '/platforms', element: <PlatformsPage /> },
+          { path: '/facebook/channels', element: <FacebookChannelsPage /> },
+          { path: '/facebook/multistream', element: <FacebookMultistreamPage /> },
           { path: '/live/setup', element: <LiveSetupPage /> },
           { path: '/live/dashboard', element: <LiveDashboardPage /> },
         ],

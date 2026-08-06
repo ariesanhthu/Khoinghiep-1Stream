@@ -9,6 +9,8 @@ import {
   Radio,
   LogOut,
   X,
+  CircleUserRound,
+  RadioTower,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/store/authStore'
@@ -22,6 +24,8 @@ const NAV = [
   { to: '/voices', label: 'Giọng nói', icon: Mic },
   { to: '/models', label: 'Người mẫu', icon: Users },
   { to: '/platforms', label: 'Nền tảng', icon: Share2 },
+  { to: '/facebook/channels', label: 'Facebook Page', icon: CircleUserRound },
+  { to: '/facebook/multistream', label: 'Facebook Multistream', icon: RadioTower },
 ]
 
 interface SidebarProps {

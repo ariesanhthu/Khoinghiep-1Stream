@@ -3,7 +3,7 @@
 [![CI](https://github.com/sea-hackathon-2026/ai-service/actions/workflows/ci.yml/badge.svg)](https://github.com/sea-hackathon-2026/ai-service/actions/workflows/ci.yml)
 
 Backend-only AI platform for live-commerce automation. The monorepo contains
-three independently deployable Python services with explicit Clean Architecture
+four independently deployable Python services with explicit Clean Architecture
 boundaries, isolated dependencies, automated tests, and container delivery.
 
 ## Services
@@ -13,6 +13,7 @@ boundaries, isolated dependencies, automated tests, and container delivery.
 | AI API | 8000 | Video jobs, text-to-speech, media persistence, and WebSocket streaming |
 | RAG service | 8001 | Comment classification, retrieval, and grounded presenter-script generation |
 | Sales agent | 8002 | Stateful order collection through Google ADK with model-provider fallback |
+| Facebook gateway | 8003 | Facebook OAuth, Page channels, and FFmpeg multi-Page livestreaming |
 
 The repository deliberately contains no frontend package or npm lockfile. The
 previous experimental frontend and its vulnerable PostCSS dependency were
@@ -65,6 +66,7 @@ services/
   ai_api/              Media orchestration and async job service
   rag_service/         Retrieval and grounded generation service
   sales_agent/         Conversational sales-closing agent
+  facebook_gateway/    Facebook OAuth and multi-Page RTMPS gateway
 tests/
   unit/                Domain policies, use cases, and deterministic tools
   integration/         FastAPI wiring and persistence behavior
@@ -101,6 +103,7 @@ Run each service in a separate terminal:
 uvicorn services.ai_api.main:app --reload --port 8000
 uvicorn services.rag_service.main:app --reload --port 8001
 uvicorn services.sales_agent.main:app --reload --port 8002
+uvicorn services.facebook_gateway.main:app --reload --port 8003
 ```
 
 Or start the complete backend stack:

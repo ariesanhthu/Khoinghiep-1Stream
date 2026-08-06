@@ -27,3 +27,19 @@ services:
     ports:
       - "8002:8002"
     restart: unless-stopped
+
+  facebook-gateway:
+    build:
+      context: .
+      dockerfile: services/facebook_gateway/Dockerfile
+    env_file: .env
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
