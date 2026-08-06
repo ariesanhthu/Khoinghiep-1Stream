@@ -1,23 +1,43 @@
 {
   "job_id": "KOREAN_BEGINNER_LIVESTREAM_MASTER",
-  "base_visual_lock": "Một và chỉ một giáo viên nữ giống chính xác người trong teacher.png, giữ nguyên gương mặt, tóc, trang phục, lớp học, bàn, ánh sáng và góc máy trong mọi scene. Bảng và màn hình luôn để trống; mọi chữ được thêm bằng overlay hậu kỳ.",
+  "base_visual_lock": "Một giáo viên tiếng Hàn trẻ, thân thiện, phát âm rõ, mặc trang phục lịch sự và ngồi sau bàn học nhỏ. Không gian lớp học hiện đại, sáng, gọn; camera dọc chính diện, khung hình trung cận cố định. Bảng bên cạnh hiển thị chữ Hàn; điện thoại để đọc bình luận; giáo trình và tài liệu khóa học đặt trên bàn. Giữ nguyên gương mặt, tóc, trang phục, ánh sáng, bối cảnh, góc máy, bàn, đạo cụ, logo và nhận diện thương hiệu trong mọi scene; không xuất hiện thêm người.",
   "global_rules": {
-    "format": "vertical short-form livestream sales video",
     "aspect_ratio": "9:16",
-    "total_duration_sec": 95,
-    "scene_count": 19,
+    "camera": "medium close-up, fixed camera, direct front view",
+    "motion_level": "low",
     "scene_duration_sec": 5,
-    "consistency_rule": "Use the exact same canonical frame, host identity, outfit, classroom background, lighting, desk position and camera framing in every scene. Keep all boards and screens blank.",
-    "overlay_rule": "Never generate readable text inside an AI image. Render verified text only in post-production."
+    "transition": "0.2s crossfade",
+    "language": "Vietnamese with short Korean teaching examples",
+    "host_style": "friendly Korean teacher hosting an educational livestream",
+    "consistency_rule": "All scenes must use the same host face, hairstyle, outfit, classroom background, lighting, camera angle, desk position, teaching materials, and body framing.",
+    "sales_rule": "Teach useful content before introducing the course. Avoid aggressive selling, false urgency, unverifiable claims, and guaranteed learning outcomes.",
+    "lipsync_rule": "Voiceover must be short enough for natural delivery within five seconds.",
+    "korean_accuracy_rule": "All Korean vocabulary, grammar, spacing, romanization, pronunciation notes, and Vietnamese meanings must be linguistically accurate.",
+    "overlay_rule": "Overlay text must contain no more than seven words, except Korean teaching examples.",
+    "continuity_rule": "The end anchor of one scene should connect naturally to the start anchor of the next scene within the same clip."
   },
   "course_information": {
-    "course_name": "Tiếng Hàn cho người mới bắt đầu",
-    "teaching_topic": "Tự giới thiệu bản thân bằng tiếng Hàn"
+    "brand_name": "[THÔNG TIN CẦN ĐIỀN]",
+    "course_name": "[THÔNG TIN CẦN ĐIỀN]",
+    "course_level": "Tiếng Hàn cho người mới bắt đầu",
+    "target_audience": "Người chưa từng học, người mất gốc hoặc biết bảng chữ cái nhưng chưa giao tiếp được",
+    "teaching_topic": "Tự giới thiệu bản thân bằng tiếng Hàn",
+    "learning_outcome": "Biết chào hỏi và nói “Tôi là…” bằng tiếng Hàn",
+    "teaching_method": "Học theo tình huống, nghe mẫu, nói theo và tự thay đổi thông tin",
+    "course_format": "[THÔNG TIN CẦN ĐIỀN]",
+    "course_duration": "[THÔNG TIN CẦN ĐIỀN]",
+    "regular_price": "[THÔNG TIN CẦN ĐIỀN]",
+    "livestream_price": "[THÔNG TIN CẦN ĐIỀN]",
+    "bonus": "[THÔNG TIN CẦN ĐIỀN]",
+    "offer_deadline": "[THÔNG TIN CẦN ĐIỀN]",
+    "cta_keyword": "HỌC TIẾNG HÀN",
+    "host_profile": "Giáo viên trẻ, thân thiện, phát âm rõ, năng lượng tích cực",
+    "visual_assets": "Bảng học tiếng Hàn, giáo trình, slide bài học, điện thoại đọc comment"
   },
   "playlist": [
     {
       "clip_id": "MAIN_SHORT_LOOP",
-      "purpose": "Dạy nhanh một mẫu tự giới thiệu và mời người xem nhận tư vấn.",
+      "purpose": "Thu hút, dạy nhanh một mẫu tự giới thiệu và mời người xem nhận tư vấn.",
       "scenes": ["S001", "S002", "S003", "S004", "S005"]
     }
   ],
@@ -32,14 +52,16 @@
       "korean_text": "",
       "romanization": "",
       "vietnamese_meaning": "",
-      "visual_goal": "Host nhìn thẳng camera trong lớp học cố định; bảng và màn hình hoàn toàn trống.",
+      "visual_goal": "Host nhìn thẳng camera; câu hỏi hiện giữa màn hình, bảng học và giáo trình vẫn nằm trong khung.",
       "overlay_text": "Gặp người Hàn, nói gì?",
       "comment_overlay": "",
       "host_action": "Mở nhẹ hai bàn tay như đặt câu hỏi.",
-      "start_anchor": "Host nhìn thẳng camera, hai tay đặt trên bàn.",
+      "start_anchor": "Host nhìn thẳng camera, hai tay đặt cạnh giáo trình.",
       "end_anchor": "Host giữ ánh mắt camera, một tay mở nhẹ.",
       "needs_lipsync": true,
-      "needs_course_overlay": false
+      "needs_course_overlay": false,
+      "needs_korean_text_overlay": false,
+      "needs_comment_overlay": false
     },
     {
       "scene_id": "S002",
@@ -51,14 +73,16 @@
       "korean_text": "안녕하세요.",
       "romanization": "annyeonghaseyo",
       "vietnamese_meaning": "Xin chào.",
-      "visual_goal": "Host hướng nhẹ tay về bảng trống; không tạo chữ trong ảnh.",
+      "visual_goal": "Host chỉ vào câu 안녕하세요 cỡ lớn trên bảng; nghĩa tiếng Việt hiện ngay bên dưới.",
       "overlay_text": "안녕하세요 · Xin chào",
       "comment_overlay": "",
-      "host_action": "Chỉ nhẹ về bảng và đọc mẫu rõ một lần.",
+      "host_action": "Chỉ vào câu tiếng Hàn và đọc mẫu rõ một lần.",
       "start_anchor": "Host nhìn camera, một tay đang mở nhẹ.",
-      "end_anchor": "Tay host dừng tự nhiên cạnh bảng trống.",
+      "end_anchor": "Ngón tay host dừng cạnh câu 안녕하세요.",
       "needs_lipsync": true,
-      "needs_course_overlay": false
+      "needs_course_overlay": false,
+      "needs_korean_text_overlay": true,
+      "needs_comment_overlay": false
     },
     {
       "scene_id": "S003",
@@ -70,14 +94,16 @@
       "korean_text": "저는 린이에요.",
       "romanization": "jeoneun Rin-ieyo",
       "vietnamese_meaning": "Tôi là Linh.",
-      "visual_goal": "Host tiếp tục trong cùng lớp học và cùng góc máy; bảng để trống.",
+      "visual_goal": "Bảng chuyển sang câu tự giới thiệu; tên 린 được đóng khung để người xem hiểu có thể thay bằng tên mình.",
       "overlay_text": "저는 린이에요 · Tôi là Linh",
       "comment_overlay": "",
-      "host_action": "Chỉ nhẹ về vùng overlay rồi nhìn lại camera.",
-      "start_anchor": "Tay host ở gần bảng trống.",
-      "end_anchor": "Host nhìn lại camera.",
+      "host_action": "Chỉ lần lượt vào cấu trúc và phần tên được đóng khung.",
+      "start_anchor": "Ngón tay host ở cạnh câu chào trên bảng.",
+      "end_anchor": "Ngón tay host dừng tại phần tên 린.",
       "needs_lipsync": true,
-      "needs_course_overlay": false
+      "needs_course_overlay": false,
+      "needs_korean_text_overlay": true,
+      "needs_comment_overlay": false
     },
     {
       "scene_id": "S004",
@@ -89,14 +115,16 @@
       "korean_text": "",
       "romanization": "",
       "vietnamese_meaning": "",
-      "visual_goal": "Host giảng bài trong cùng background khóa cố định; không sinh sơ đồ hoặc chữ giả.",
+      "visual_goal": "Host chuyển tay sang sơ đồ ba bước trên bảng; giáo trình khóa học vẫn hiện rõ trên bàn.",
       "overlay_text": "Nghe · Nói · Đổi thông tin",
       "comment_overlay": "",
-      "host_action": "Đếm nhẹ ba bước bằng bàn tay.",
-      "start_anchor": "Host nhìn camera, tay gần mặt bàn.",
-      "end_anchor": "Host thu tay về và nhìn camera.",
+      "host_action": "Chỉ chậm lần lượt ba bước trên sơ đồ.",
+      "start_anchor": "Ngón tay host dừng tại phần tên 린.",
+      "end_anchor": "Host thu tay về, mắt nhìn lại camera.",
       "needs_lipsync": true,
-      "needs_course_overlay": true
+      "needs_course_overlay": true,
+      "needs_korean_text_overlay": false,
+      "needs_comment_overlay": false
     },
     {
       "scene_id": "S005",
@@ -108,14 +136,16 @@
       "korean_text": "",
       "romanization": "",
       "vietnamese_meaning": "",
-      "visual_goal": "Host nhìn thẳng camera trong cùng lớp học và mở lòng bàn tay.",
+      "visual_goal": "Host nhìn thẳng camera, mở lòng bàn tay; từ khóa CTA nổi bật cạnh điện thoại.",
       "overlay_text": "Comment “HỌC TIẾNG HÀN”",
       "comment_overlay": "",
       "host_action": "Mở lòng bàn tay mời người xem bình luận.",
       "start_anchor": "Host nhìn camera, hai tay đặt nhẹ trên bàn.",
-      "end_anchor": "Host giữ một tay mở.",
+      "end_anchor": "Host giữ một tay mở, tay kia gần điện thoại.",
       "needs_lipsync": true,
-      "needs_course_overlay": true
+      "needs_course_overlay": true,
+      "needs_korean_text_overlay": false,
+      "needs_comment_overlay": false
     }
   ]
 }

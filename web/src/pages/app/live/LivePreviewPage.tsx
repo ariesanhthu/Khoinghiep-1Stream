@@ -33,6 +33,8 @@ import { LiveChatPanel } from './components/LiveChatPanel'
 import { ProUpsellModal } from './components/ProUpsellModal'
 import type { ProFeatureId } from './components/ProTooltip'
 
+const DEFAULT_PREVIEW_VIDEO_SRC = '/images/education/final_video.mp4'
+
 export function LivePreviewPage() {
   const platforms = usePlatformStore((s) => s.platforms)
   const { setCampaignSubtitle } = useOutletContext<LivePreviewOutletContext>()
@@ -54,7 +56,7 @@ export function LivePreviewPage() {
   const [copilotStatus, setCopilotStatus] = useState<string | null>(null)
   const [liveChannelIds, setLiveChannelIds] = useState<PlatformId[]>([])
   const [showControls, setShowControls] = useState(false)
-  const [activePlaybackSrc, setActivePlaybackSrc] = useState<string | null>(null)
+  const [activePlaybackSrc, setActivePlaybackSrc] = useState<string | null>(DEFAULT_PREVIEW_VIDEO_SRC)
 
   const subscription = useSubscriptionStore((s) => s.subscription)
   const isPro = subscription?.planId === 'pro'
@@ -451,10 +453,10 @@ export function LivePreviewPage() {
           viewers={comments.length * 37 + 412}
           videoRef={videoRef}
           activePlaybackSrc={activePlaybackSrc}
-          onStart={() => { setIsLive(true); setIsWebcamActive(false); setActivePlaybackSrc(null) }}
+          onStart={() => { setIsLive(true); setIsWebcamActive(false); setActivePlaybackSrc(DEFAULT_PREVIEW_VIDEO_SRC) }}
           onWebcam={() => { setIsLive(true); setIsWebcamActive(true); setActivePlaybackSrc(null) }}
           onGenerate={generateVideo}
-          onToggleLive={() => { const next = !isLive; setIsLive(next); if (!next) { setIsWebcamActive(false); setActivePlaybackSrc(null) } }}
+          onToggleLive={() => { const next = !isLive; setIsLive(next); if (!next) setIsWebcamActive(false) }}
           isPro={isPro}
           proPhoneVisible={proPhoneVisible}
           onToggleProPhone={() => setProPhoneVisible((v) => !v)}
