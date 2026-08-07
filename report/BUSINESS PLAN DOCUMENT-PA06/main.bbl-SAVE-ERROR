@@ -1,0 +1,1580 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{web-002}{online}{}
+      \name{author}{1}{}{%
+        {{hash=45896d5dca744c336ad8eda9a6d8f910}{%
+           family={{AnyMind Group}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{45896d5dca744c336ad8eda9a6d8f910}
+      \strng{fullhash}{45896d5dca744c336ad8eda9a6d8f910}
+      \strng{bibnamehash}{45896d5dca744c336ad8eda9a6d8f910}
+      \strng{authorbibnamehash}{45896d5dca744c336ad8eda9a6d8f910}
+      \strng{authornamehash}{45896d5dca744c336ad8eda9a6d8f910}
+      \strng{authorfullhash}{45896d5dca744c336ad8eda9a6d8f910}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{AnyLive by AnyMind}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://anymindgroup.com/products/anylive/
+      \endverb
+      \verb{url}
+      \verb https://anymindgroup.com/products/anylive/
+      \endverb
+    \endentry
+    \entry{web-004}{online}{}
+      \name{author}{1}{}{%
+        {{hash=da243775dd9d37c708dce9a7cb78a9d0}{%
+           family={{Botcake}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{da243775dd9d37c708dce9a7cb78a9d0}
+      \strng{fullhash}{da243775dd9d37c708dce9a7cb78a9d0}
+      \strng{bibnamehash}{da243775dd9d37c708dce9a7cb78a9d0}
+      \strng{authorbibnamehash}{da243775dd9d37c708dce9a7cb78a9d0}
+      \strng{authornamehash}{da243775dd9d37c708dce9a7cb78a9d0}
+      \strng{authorfullhash}{da243775dd9d37c708dce9a7cb78a9d0}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Botcake}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://botcake.io/
+      \endverb
+      \verb{url}
+      \verb https://botcake.io/
+      \endverb
+    \endentry
+    \entry{web-029}{online}{}
+      \name{author}{1}{}{%
+        {{hash=060dd3056bae8bfec5a1319c4f08f704}{%
+           family={{CareerViet}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{060dd3056bae8bfec5a1319c4f08f704}
+      \strng{fullhash}{060dd3056bae8bfec5a1319c4f08f704}
+      \strng{bibnamehash}{060dd3056bae8bfec5a1319c4f08f704}
+      \strng{authorbibnamehash}{060dd3056bae8bfec5a1319c4f08f704}
+      \strng{authornamehash}{060dd3056bae8bfec5a1319c4f08f704}
+      \strng{authorfullhash}{060dd3056bae8bfec5a1319c4f08f704}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Facebook Ads là gì? Hướng dẫn chi tiết từ A đến Z}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://careerviet.vn/vi/talentcommunity/facebook-ads-la-gi-huong-dan-chi-tiet-tu-a-z.35A522A4.html
+      \endverb
+      \verb{url}
+      \verb https://careerviet.vn/vi/talentcommunity/facebook-ads-la-gi-huong-dan-chi-tiet-tu-a-z.35A522A4.html
+      \endverb
+    \endentry
+    \entry{web-031}{online}{}
+      \name{author}{1}{}{%
+        {{hash=176fd355c4fa7ce495b7dfce6f43ee19}{%
+           family={{EM360Tech}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{176fd355c4fa7ce495b7dfce6f43ee19}
+      \strng{fullhash}{176fd355c4fa7ce495b7dfce6f43ee19}
+      \strng{bibnamehash}{176fd355c4fa7ce495b7dfce6f43ee19}
+      \strng{authorbibnamehash}{176fd355c4fa7ce495b7dfce6f43ee19}
+      \strng{authornamehash}{176fd355c4fa7ce495b7dfce6f43ee19}
+      \strng{authorfullhash}{176fd355c4fa7ce495b7dfce6f43ee19}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{How to Turn MQLs into SQLs}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://em360tech.com/blog/mql-to-sql-guide
+      \endverb
+      \verb{url}
+      \verb https://em360tech.com/blog/mql-to-sql-guide
+      \endverb
+    \endentry
+    \entry{pa4-gemini-pricing}{online}{}
+      \name{author}{1}{}{%
+        {{hash=4834e1083c0565eac705b83dd1558f5f}{%
+           family={{Google AI for Developers}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{4834e1083c0565eac705b83dd1558f5f}
+      \strng{fullhash}{4834e1083c0565eac705b83dd1558f5f}
+      \strng{bibnamehash}{4834e1083c0565eac705b83dd1558f5f}
+      \strng{authorbibnamehash}{4834e1083c0565eac705b83dd1558f5f}
+      \strng{authornamehash}{4834e1083c0565eac705b83dd1558f5f}
+      \strng{authorfullhash}{4834e1083c0565eac705b83dd1558f5f}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Gemini API Pricing}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ai.google.dev/gemini-api/docs/pricing
+      \endverb
+      \verb{url}
+      \verb https://ai.google.dev/gemini-api/docs/pricing
+      \endverb
+    \endentry
+    \entry{web-003}{online}{}
+      \name{author}{1}{}{%
+        {{hash=3a6fe3eaae7a75d3e26ec69d603c94af}{%
+           family={{GoStream}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{3a6fe3eaae7a75d3e26ec69d603c94af}
+      \strng{fullhash}{3a6fe3eaae7a75d3e26ec69d603c94af}
+      \strng{bibnamehash}{3a6fe3eaae7a75d3e26ec69d603c94af}
+      \strng{authorbibnamehash}{3a6fe3eaae7a75d3e26ec69d603c94af}
+      \strng{authornamehash}{3a6fe3eaae7a75d3e26ec69d603c94af}
+      \strng{authorfullhash}{3a6fe3eaae7a75d3e26ec69d603c94af}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{GoStream}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://gostream.co/
+      \endverb
+      \verb{url}
+      \verb https://gostream.co/
+      \endverb
+    \endentry
+    \entry{web-005}{online}{}
+      \name{author}{1}{}{%
+        {{hash=ad7260953cb778e7563110391fd4adf2}{%
+           family={{Haravan}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{ad7260953cb778e7563110391fd4adf2}
+      \strng{fullhash}{ad7260953cb778e7563110391fd4adf2}
+      \strng{bibnamehash}{ad7260953cb778e7563110391fd4adf2}
+      \strng{authorbibnamehash}{ad7260953cb778e7563110391fd4adf2}
+      \strng{authornamehash}{ad7260953cb778e7563110391fd4adf2}
+      \strng{authorfullhash}{ad7260953cb778e7563110391fd4adf2}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Haravan/Harasocial}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.haravan.com/
+      \endverb
+      \verb{url}
+      \verb https://www.haravan.com/
+      \endverb
+    \endentry
+    \entry{web-ilive-pricing}{online}{}
+      \name{author}{1}{}{%
+        {{hash=6f265616c692a2fa91bc618a5d9b76e9}{%
+           family={{iLive}},
+           familyi={i\bibinitperiod}}}%
+      }
+      \strng{namehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{fullhash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{bibnamehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{authorbibnamehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{authornamehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{authorfullhash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \field{extraname}{1}
+      \field{sortinit}{i}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Bảng giá AI Livestream}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ilive.vn/pricing
+      \endverb
+      \verb{url}
+      \verb https://www.ilive.vn/pricing
+      \endverb
+    \endentry
+    \entry{web-001}{online}{}
+      \name{author}{1}{}{%
+        {{hash=6f265616c692a2fa91bc618a5d9b76e9}{%
+           family={{iLive}},
+           familyi={i\bibinitperiod}}}%
+      }
+      \strng{namehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{fullhash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{bibnamehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{authorbibnamehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{authornamehash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \strng{authorfullhash}{6f265616c692a2fa91bc618a5d9b76e9}
+      \field{extraname}{2}
+      \field{sortinit}{i}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{iLive by SHOPNOW}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ilive.vn/
+      \endverb
+      \verb{url}
+      \verb https://www.ilive.vn/
+      \endverb
+    \endentry
+    \entry{web-020}{online}{}
+      \name{author}{1}{}{%
+        {{hash=732f22f00a78ea9a4bc22a9ee9eca883}{%
+           family={{Indeed}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{fullhash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{bibnamehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{authorbibnamehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{authornamehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{authorfullhash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Việc làm Host Livestream tại TP.HCM}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vn.indeed.com/q-host-livestream-l-thanh-pho-ho-chi-minh-viec-lam.html
+      \endverb
+      \verb{url}
+      \verb https://vn.indeed.com/q-host-livestream-l-thanh-pho-ho-chi-minh-viec-lam.html
+      \endverb
+    \endentry
+    \entry{web-043}{online}{}
+      \name{author}{1}{}{%
+        {{hash=732f22f00a78ea9a4bc22a9ee9eca883}{%
+           family={{Indeed}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{fullhash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{bibnamehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{authorbibnamehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{authornamehash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \strng{authorfullhash}{732f22f00a78ea9a4bc22a9ee9eca883}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Việc làm Nhân viên tư vấn trung tâm ngoại ngữ -- Indeed}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vn.indeed.com/q-nh%C3%A2n-vi%C3%AAn-t%C6%B0-v%E1%BA%A5n-trung-t%C3%A2m-ngo%E1%BA%A1i-ng%E1%BB%AF-vi%E1%BB%87c-l%C3%A0m.html
+      \endverb
+      \verb{url}
+      \verb https://vn.indeed.com/q-nh%C3%A2n-vi%C3%AAn-t%C6%B0-v%E1%BA%A5n-trung-t%C3%A2m-ngo%E1%BA%A1i-ng%E1%BB%AF-vi%E1%BB%87c-l%C3%A0m.html
+      \endverb
+    \endentry
+    \entry{web-036}{online}{}
+      \name{author}{1}{}{%
+        {{hash=b6f827a6ba6ccd6d18e23c6d7f2c5e44}{%
+           family={{Joboko}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{b6f827a6ba6ccd6d18e23c6d7f2c5e44}
+      \strng{fullhash}{b6f827a6ba6ccd6d18e23c6d7f2c5e44}
+      \strng{bibnamehash}{b6f827a6ba6ccd6d18e23c6d7f2c5e44}
+      \strng{authorbibnamehash}{b6f827a6ba6ccd6d18e23c6d7f2c5e44}
+      \strng{authornamehash}{b6f827a6ba6ccd6d18e23c6d7f2c5e44}
+      \strng{authorfullhash}{b6f827a6ba6ccd6d18e23c6d7f2c5e44}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Giáo viên Tiếng Anh Host Livestream -- Joboko}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vn.joboko.com/viec-lam/giao-vien-tieng-anh-host-livestream-xvi6575019
+      \endverb
+      \verb{url}
+      \verb https://vn.joboko.com/viec-lam/giao-vien-tieng-anh-host-livestream-xvi6575019
+      \endverb
+    \endentry
+    \entry{web-030}{online}{}
+      \name{author}{1}{}{%
+        {{hash=7fc85aed71e1136f72ecd9fe679ceaa7}{%
+           family={{Konabayev}},
+           familyi={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{7fc85aed71e1136f72ecd9fe679ceaa7}
+      \strng{fullhash}{7fc85aed71e1136f72ecd9fe679ceaa7}
+      \strng{bibnamehash}{7fc85aed71e1136f72ecd9fe679ceaa7}
+      \strng{authorbibnamehash}{7fc85aed71e1136f72ecd9fe679ceaa7}
+      \strng{authornamehash}{7fc85aed71e1136f72ecd9fe679ceaa7}
+      \strng{authorfullhash}{7fc85aed71e1136f72ecd9fe679ceaa7}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{B2B SaaS Conversion Rate Benchmarks 2026 by Funnel Stage}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://konabayev.com/blog/b2b-saas-conversion-benchmarks-2026/
+      \endverb
+      \verb{url}
+      \verb https://konabayev.com/blog/b2b-saas-conversion-benchmarks-2026/
+      \endverb
+    \endentry
+    \entry{web-045}{online}{}
+      \name{author}{1}{}{%
+        {{hash=f9255f53a0dbfe456ea33cb419c9bc7b}{%
+           family={{Langmaster}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{f9255f53a0dbfe456ea33cb419c9bc7b}
+      \strng{fullhash}{f9255f53a0dbfe456ea33cb419c9bc7b}
+      \strng{bibnamehash}{f9255f53a0dbfe456ea33cb419c9bc7b}
+      \strng{authorbibnamehash}{f9255f53a0dbfe456ea33cb419c9bc7b}
+      \strng{authornamehash}{f9255f53a0dbfe456ea33cb419c9bc7b}
+      \strng{authorfullhash}{f9255f53a0dbfe456ea33cb419c9bc7b}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Học phí tại Langmaster bao nhiêu tiền? Bảng giá các khóa học}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://langmaster.edu.vn/cap-nhat-moi-nhat-hoc-phi-langmaster-hien-nay-co-gia-bao-nhieu
+      \endverb
+      \verb{url}
+      \verb https://langmaster.edu.vn/cap-nhat-moi-nhat-hoc-phi-langmaster-hien-nay-co-gia-bao-nhieu
+      \endverb
+    \endentry
+    \entry{web-028}{online}{}
+      \name{author}{1}{}{%
+        {{hash=29ca157cebe88b03f08355d88f0fe0b7}{%
+           family={{LingGo}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{29ca157cebe88b03f08355d88f0fe0b7}
+      \strng{fullhash}{29ca157cebe88b03f08355d88f0fe0b7}
+      \strng{bibnamehash}{29ca157cebe88b03f08355d88f0fe0b7}
+      \strng{authorbibnamehash}{29ca157cebe88b03f08355d88f0fe0b7}
+      \strng{authornamehash}{29ca157cebe88b03f08355d88f0fe0b7}
+      \strng{authorfullhash}{29ca157cebe88b03f08355d88f0fe0b7}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Học tiếng Hàn giao tiếp hiệu quả}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://linggo.edu.vn/trung-tam-tieng-han-linggo-hoc-tieng-han-giao-tiep-hieu-qua/
+      \endverb
+      \verb{url}
+      \verb https://linggo.edu.vn/trung-tam-tieng-han-linggo-hoc-tieng-han-giao-tiep-hieu-qua/
+      \endverb
+    \endentry
+    \entry{web-034}{online}{}
+      \name{author}{1}{}{%
+        {{hash=bb699a5c77ad0d916ab933eee0094bed}{%
+           family={{Luật Minh Thịnh}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{bb699a5c77ad0d916ab933eee0094bed}
+      \strng{fullhash}{bb699a5c77ad0d916ab933eee0094bed}
+      \strng{bibnamehash}{bb699a5c77ad0d916ab933eee0094bed}
+      \strng{authorbibnamehash}{bb699a5c77ad0d916ab933eee0094bed}
+      \strng{authornamehash}{bb699a5c77ad0d916ab933eee0094bed}
+      \strng{authorfullhash}{bb699a5c77ad0d916ab933eee0094bed}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Cấu trúc nhân sự trung tâm ngoại ngữ: Giám đốc, giáo viên và các bộ phận chuyên môn}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://luatminhthinh.vn/cau-truc-nhan-su-trung-tam-ngoai-ngu-giam-doc-giao-vien-va-cac-bo-phan-chuyen-mon/
+      \endverb
+      \verb{url}
+      \verb https://luatminhthinh.vn/cau-truc-nhan-su-trung-tam-ngoai-ngu-giam-doc-giao-vien-va-cac-bo-phan-chuyen-mon/
+      \endverb
+    \endentry
+    \entry{web-035}{online}{}
+      \name{author}{1}{}{%
+        {{hash=ae6ffd6e5f11af555359db9dca7bcfb0}{%
+           family={{Luật Thành Đô}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{ae6ffd6e5f11af555359db9dca7bcfb0}
+      \strng{fullhash}{ae6ffd6e5f11af555359db9dca7bcfb0}
+      \strng{bibnamehash}{ae6ffd6e5f11af555359db9dca7bcfb0}
+      \strng{authorbibnamehash}{ae6ffd6e5f11af555359db9dca7bcfb0}
+      \strng{authornamehash}{ae6ffd6e5f11af555359db9dca7bcfb0}
+      \strng{authorfullhash}{ae6ffd6e5f11af555359db9dca7bcfb0}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Điều kiện của bộ máy nhân sự trung tâm ngoại ngữ -- Luật Thành Đô}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://luatthanhdo.com.vn/dieu-kien-cua-bo-may-nhan-su-trung-tam-ngoai-ngu
+      \endverb
+      \verb{url}
+      \verb https://luatthanhdo.com.vn/dieu-kien-cua-bo-may-nhan-su-trung-tam-ngoai-ngu
+      \endverb
+    \endentry
+    \entry{web-009}{online}{}
+      \name{author}{1}{}{%
+        {{hash=3c0c18e6f97a02aedc1708ce25de9f2b}{%
+           family={{Mailchimp}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{3c0c18e6f97a02aedc1708ce25de9f2b}
+      \strng{fullhash}{3c0c18e6f97a02aedc1708ce25de9f2b}
+      \strng{bibnamehash}{3c0c18e6f97a02aedc1708ce25de9f2b}
+      \strng{authorbibnamehash}{3c0c18e6f97a02aedc1708ce25de9f2b}
+      \strng{authornamehash}{3c0c18e6f97a02aedc1708ce25de9f2b}
+      \strng{authorfullhash}{3c0c18e6f97a02aedc1708ce25de9f2b}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Mailchimp Marketing Pricing}
+      \field{urlday}{20}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://mailchimp.com/pricing/marketing/
+      \endverb
+      \verb{url}
+      \verb https://mailchimp.com/pricing/marketing/
+      \endverb
+    \endentry
+    \entry{web-007}{online}{}
+      \name{author}{1}{}{%
+        {{hash=6e65c15091db536ee2b87d366750d250}{%
+           family={{Mắt Bão}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{6e65c15091db536ee2b87d366750d250}
+      \strng{fullhash}{6e65c15091db536ee2b87d366750d250}
+      \strng{bibnamehash}{6e65c15091db536ee2b87d366750d250}
+      \strng{authorbibnamehash}{6e65c15091db536ee2b87d366750d250}
+      \strng{authornamehash}{6e65c15091db536ee2b87d366750d250}
+      \strng{authorfullhash}{6e65c15091db536ee2b87d366750d250}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Bảng giá tên miền}
+      \field{urlday}{20}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.matbao.net/ten-mien/bang-gia-ten-mien.html
+      \endverb
+      \verb{url}
+      \verb https://www.matbao.net/ten-mien/bang-gia-ten-mien.html
+      \endverb
+    \endentry
+    \entry{web-026}{online}{}
+      \name{author}{1}{}{%
+        {{hash=eb6ee26cef23f0094966b50c719a6ea0}{%
+           family={{Ngôi Sao Media}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{eb6ee26cef23f0094966b50c719a6ea0}
+      \strng{fullhash}{eb6ee26cef23f0094966b50c719a6ea0}
+      \strng{bibnamehash}{eb6ee26cef23f0094966b50c719a6ea0}
+      \strng{authorbibnamehash}{eb6ee26cef23f0094966b50c719a6ea0}
+      \strng{authornamehash}{eb6ee26cef23f0094966b50c719a6ea0}
+      \strng{authorfullhash}{eb6ee26cef23f0094966b50c719a6ea0}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Facebook Ads cho giáo dục: Checklist hoàn chỉnh 2026}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ngoisaomedia.net/bai-viet/facebook-ads-cho-giao-duc-checklist-hoan-chinh-2026-1780978680408-9hta1/
+      \endverb
+      \verb{url}
+      \verb https://ngoisaomedia.net/bai-viet/facebook-ads-cho-giao-duc-checklist-hoan-chinh-2026-1780978680408-9hta1/
+      \endverb
+    \endentry
+    \entry{web-023}{online}{}
+      \name{author}{1}{}{%
+        {{hash=a22df0d461ccf12bfcbc6ef608988eca}{%
+           family={{Nguyễn Trí Hiển}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{a22df0d461ccf12bfcbc6ef608988eca}
+      \strng{fullhash}{a22df0d461ccf12bfcbc6ef608988eca}
+      \strng{bibnamehash}{a22df0d461ccf12bfcbc6ef608988eca}
+      \strng{authorbibnamehash}{a22df0d461ccf12bfcbc6ef608988eca}
+      \strng{authornamehash}{a22df0d461ccf12bfcbc6ef608988eca}
+      \strng{authorfullhash}{a22df0d461ccf12bfcbc6ef608988eca}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Giáo dục trực tuyến EdTech, e-learning và đào tạo online}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.nguyentrihien.com/
+      \endverb
+      \verb{url}
+      \verb https://www.nguyentrihien.com/
+      \endverb
+    \endentry
+    \entry{internal-financial-model}{online}{}
+      \name{author}{1}{}{%
+        {{hash=5aa9df9686a8842979cce24a4e42b901}{%
+           family={{Nhóm 05 -- 1Stream}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{fullhash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{bibnamehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{authorbibnamehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{authornamehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{authorfullhash}{5aa9df9686a8842979cce24a4e42b901}
+      \field{extraname}{1}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Nguồn dữ liệu và công thức tài chính nội bộ}
+      \field{title}{Bảng tính tài chính 1Stream}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.google.com/spreadsheets/d/1yNhISo4ttDG57ADeBGgVN5B06B395UI_SW_YFjtIJBk/edit?usp=sharing
+      \endverb
+      \verb{url}
+      \verb https://docs.google.com/spreadsheets/d/1yNhISo4ttDG57ADeBGgVN5B06B395UI_SW_YFjtIJBk/edit?usp=sharing
+      \endverb
+    \endentry
+    \entry{internal-business-plan-v36}{online}{}
+      \name{author}{1}{}{%
+        {{hash=5aa9df9686a8842979cce24a4e42b901}{%
+           family={{Nhóm 05 -- 1Stream}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{fullhash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{bibnamehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{authorbibnamehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{authornamehash}{5aa9df9686a8842979cce24a4e42b901}
+      \strng{authorfullhash}{5aa9df9686a8842979cce24a4e42b901}
+      \field{extraname}{2}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Tài liệu kế hoạch kinh doanh nội bộ}
+      \field{title}{Business Plan 1Stream, phiên bản 3.6.0}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://drive.google.com/file/d/1poJFoDGGiupzSgejJaE6ZqKi-kJdrTKr/view?usp=sharing
+      \endverb
+      \verb{url}
+      \verb https://drive.google.com/file/d/1poJFoDGGiupzSgejJaE6ZqKi-kJdrTKr/view?usp=sharing
+      \endverb
+    \endentry
+    \entry{web-039}{online}{}
+      \name{author}{1}{}{%
+        {{hash=796c5ebb81661cae07ba7ae04dc25c81}{%
+           family={{NIXXIS}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{796c5ebb81661cae07ba7ae04dc25c81}
+      \strng{fullhash}{796c5ebb81661cae07ba7ae04dc25c81}
+      \strng{bibnamehash}{796c5ebb81661cae07ba7ae04dc25c81}
+      \strng{authorbibnamehash}{796c5ebb81661cae07ba7ae04dc25c81}
+      \strng{authornamehash}{796c5ebb81661cae07ba7ae04dc25c81}
+      \strng{authorfullhash}{796c5ebb81661cae07ba7ae04dc25c81}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Học Viên Hỏi -- Chatbot Trả Lời: Gỡ Tắc Nghẽn Thông Tin Học Vụ -- NIXXIS}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://nixxis.vn/chatbot-tu-van-hoc-vu-cho-hoc-vien/
+      \endverb
+      \verb{url}
+      \verb https://nixxis.vn/chatbot-tu-van-hoc-vu-cho-hoc-vien/
+      \endverb
+    \endentry
+    \entry{web-025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=e9e7b9950eb47ade747c37e55dc0171e}{%
+           family={{On Digitals}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{e9e7b9950eb47ade747c37e55dc0171e}
+      \strng{fullhash}{e9e7b9950eb47ade747c37e55dc0171e}
+      \strng{bibnamehash}{e9e7b9950eb47ade747c37e55dc0171e}
+      \strng{authorbibnamehash}{e9e7b9950eb47ade747c37e55dc0171e}
+      \strng{authornamehash}{e9e7b9950eb47ade747c37e55dc0171e}
+      \strng{authorfullhash}{e9e7b9950eb47ade747c37e55dc0171e}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Chạy quảng cáo Facebook bao nhiêu tiền?}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ondigitals.com/vi/chay-quang-cao-facebook-bao-nhieu-tien/
+      \endverb
+      \verb{url}
+      \verb https://ondigitals.com/vi/chay-quang-cao-facebook-bao-nhieu-tien/
+      \endverb
+    \endentry
+    \entry{web-027}{online}{}
+      \name{author}{1}{}{%
+        {{hash=62115a01bbb47ee19101cc2987723704}{%
+           family={{OneZ Digital}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{62115a01bbb47ee19101cc2987723704}
+      \strng{fullhash}{62115a01bbb47ee19101cc2987723704}
+      \strng{bibnamehash}{62115a01bbb47ee19101cc2987723704}
+      \strng{authorbibnamehash}{62115a01bbb47ee19101cc2987723704}
+      \strng{authornamehash}{62115a01bbb47ee19101cc2987723704}
+      \strng{authorfullhash}{62115a01bbb47ee19101cc2987723704}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{GMV Max là gì? AI campaign của TikTok Shop 2026}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://onezdigital.vn/blog/gmv-max-tiktok-shop-la-gi-2026
+      \endverb
+      \verb{url}
+      \verb https://onezdigital.vn/blog/gmv-max-tiktok-shop-la-gi-2026
+      \endverb
+    \endentry
+    \entry{pa4-openai-pricing}{online}{}
+      \name{author}{1}{}{%
+        {{hash=0523b13262b12c215d8009938f5c14f1}{%
+           family={{OpenAI}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{0523b13262b12c215d8009938f5c14f1}
+      \strng{fullhash}{0523b13262b12c215d8009938f5c14f1}
+      \strng{bibnamehash}{0523b13262b12c215d8009938f5c14f1}
+      \strng{authorbibnamehash}{0523b13262b12c215d8009938f5c14f1}
+      \strng{authornamehash}{0523b13262b12c215d8009938f5c14f1}
+      \strng{authorfullhash}{0523b13262b12c215d8009938f5c14f1}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{API Pricing}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://developers.openai.com/api/docs/pricing
+      \endverb
+      \verb{url}
+      \verb https://developers.openai.com/api/docs/pricing
+      \endverb
+    \endentry
+    \entry{pa4-sapo-host-pricing}{online}{}
+      \name{author}{1}{}{%
+        {{hash=91408e6c823cc0973a64a6485c5f884a}{%
+           family={{Sapo}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{fullhash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{bibnamehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{authorbibnamehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{authornamehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{authorfullhash}{91408e6c823cc0973a64a6485c5f884a}
+      \field{extraname}{1}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Giá thuê người livestream: Các hình thức và mức chi phí tham khảo}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.sapo.vn/blog/gia-thue-nguoi-livestream
+      \endverb
+      \verb{url}
+      \verb https://www.sapo.vn/blog/gia-thue-nguoi-livestream
+      \endverb
+    \endentry
+    \entry{web-006}{online}{}
+      \name{author}{1}{}{%
+        {{hash=91408e6c823cc0973a64a6485c5f884a}{%
+           family={{Sapo}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{fullhash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{bibnamehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{authorbibnamehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{authornamehash}{91408e6c823cc0973a64a6485c5f884a}
+      \strng{authorfullhash}{91408e6c823cc0973a64a6485c5f884a}
+      \field{extraname}{2}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Sapo -- Nền tảng quản lý bán hàng}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.sapo.vn/
+      \endverb
+      \verb{url}
+      \verb https://www.sapo.vn/
+      \endverb
+    \endentry
+    \entry{web-033}{online}{}
+      \name{author}{1}{}{%
+        {{hash=860d569c28bad277b170f60b4c4ed966}{%
+           family={{Scribd}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{860d569c28bad277b170f60b4c4ed966}
+      \strng{fullhash}{860d569c28bad277b170f60b4c4ed966}
+      \strng{bibnamehash}{860d569c28bad277b170f60b4c4ed966}
+      \strng{authorbibnamehash}{860d569c28bad277b170f60b4c4ed966}
+      \strng{authornamehash}{860d569c28bad277b170f60b4c4ed966}
+      \strng{authorfullhash}{860d569c28bad277b170f60b4c4ed966}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Sách trắng EdTech Việt Nam 2025 | PDF -- Scribd}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.scribd.com/document/996258987/Sa-ch-tra-ng-EdTech-Vi%E1%BB%87t-Nam-2025
+      \endverb
+      \verb{url}
+      \verb https://www.scribd.com/document/996258987/Sa-ch-tra-ng-EdTech-Vi%E1%BB%87t-Nam-2025
+      \endverb
+    \endentry
+    \entry{web-022}{online}{}
+      \name{author}{1}{}{%
+        {{hash=08cb43306867b2965305aa2971ddae29}{%
+           family={{SEODO}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{08cb43306867b2965305aa2971ddae29}
+      \strng{fullhash}{08cb43306867b2965305aa2971ddae29}
+      \strng{bibnamehash}{08cb43306867b2965305aa2971ddae29}
+      \strng{authorbibnamehash}{08cb43306867b2965305aa2971ddae29}
+      \strng{authornamehash}{08cb43306867b2965305aa2971ddae29}
+      \strng{authorfullhash}{08cb43306867b2965305aa2971ddae29}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Chi phí quảng cáo Facebook năm 2026}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://seodo.vn/chi-phi-quang-cao-facebook/
+      \endverb
+      \verb{url}
+      \verb https://seodo.vn/chi-phi-quang-cao-facebook/
+      \endverb
+    \endentry
+    \entry{web-024}{online}{}
+      \name{author}{1}{}{%
+        {{hash=224d7c22b88e2a738e87c61c5877f791}{%
+           family={{Sở Giáo dục và Đào tạo TP.HCM}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{224d7c22b88e2a738e87c61c5877f791}
+      \strng{fullhash}{224d7c22b88e2a738e87c61c5877f791}
+      \strng{bibnamehash}{224d7c22b88e2a738e87c61c5877f791}
+      \strng{authorbibnamehash}{224d7c22b88e2a738e87c61c5877f791}
+      \strng{authornamehash}{224d7c22b88e2a738e87c61c5877f791}
+      \strng{authorfullhash}{224d7c22b88e2a738e87c61c5877f791}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{TP.HCM: Khuyến khích mô hình câu lạc bộ của trung tâm ngoại ngữ, tin học}
+      \field{urlday}{26}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://gdthuongxuyen.hcm.edu.vn/tin-hoat-dong/tphcm-khuyen-khich-mo-hinh-cau-lac-bo-cua-trung-tam-ngoai-ngu-tin-hoc/ctmb/42180/82845
+      \endverb
+      \verb{url}
+      \verb https://gdthuongxuyen.hcm.edu.vn/tin-hoat-dong/tphcm-khuyen-khich-mo-hinh-cau-lac-bo-cua-trung-tam-ngoai-ngu-tin-hoc/ctmb/42180/82845
+      \endverb
+    \endentry
+    \entry{web-019}{online}{}
+      \name{author}{1}{}{%
+        {{hash=a13df9d6a128d186644df7f8dc910a0b}{%
+           family={{SPEAK NOW}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{a13df9d6a128d186644df7f8dc910a0b}
+      \strng{fullhash}{a13df9d6a128d186644df7f8dc910a0b}
+      \strng{bibnamehash}{a13df9d6a128d186644df7f8dc910a0b}
+      \strng{authorbibnamehash}{a13df9d6a128d186644df7f8dc910a0b}
+      \strng{authornamehash}{a13df9d6a128d186644df7f8dc910a0b}
+      \strng{authorfullhash}{a13df9d6a128d186644df7f8dc910a0b}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Chiến dịch quảng cáo khóa học tiếng Anh trên Facebook}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://speaknow.vn/phu-kim-quy-chia-se-chien-dich-quang-cao-khoa-hoc-tieng-anh-tren-facebook/
+      \endverb
+      \verb{url}
+      \verb https://speaknow.vn/phu-kim-quy-chia-se-chien-dich-quang-cao-khoa-hoc-tieng-anh-tren-facebook/
+      \endverb
+    \endentry
+    \entry{web-040}{online}{}
+      \name{author}{1}{}{%
+        {{hash=5847b0c86a06d5ff14abd5e59dbc592d}{%
+           family={{Studocu}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{5847b0c86a06d5ff14abd5e59dbc592d}
+      \strng{fullhash}{5847b0c86a06d5ff14abd5e59dbc592d}
+      \strng{bibnamehash}{5847b0c86a06d5ff14abd5e59dbc592d}
+      \strng{authorbibnamehash}{5847b0c86a06d5ff14abd5e59dbc592d}
+      \strng{authornamehash}{5847b0c86a06d5ff14abd5e59dbc592d}
+      \strng{authorfullhash}{5847b0c86a06d5ff14abd5e59dbc592d}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Báo Cáo Thực Tập Tổng Hợp K57C -- Nguyễn Thị Hảo, ĐH Thương Mại}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/phan-tich-bctc/27lop57c2nguyen-thi-hao-bctttn/107980845
+      \endverb
+      \verb{url}
+      \verb https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/phan-tich-bctc/27lop57c2nguyen-thi-hao-bctttn/107980845
+      \endverb
+    \endentry
+    \entry{web-021}{online}{}
+      \name{author}{1}{}{%
+        {{hash=3654d730f459826f5051f9ce82b0b7c0}{%
+           family={{Teachera}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{3654d730f459826f5051f9ce82b0b7c0}
+      \strng{fullhash}{3654d730f459826f5051f9ce82b0b7c0}
+      \strng{bibnamehash}{3654d730f459826f5051f9ce82b0b7c0}
+      \strng{authorbibnamehash}{3654d730f459826f5051f9ce82b0b7c0}
+      \strng{authornamehash}{3654d730f459826f5051f9ce82b0b7c0}
+      \strng{authorfullhash}{3654d730f459826f5051f9ce82b0b7c0}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Quảng cáo TikTok cho trung tâm ngoại ngữ}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://teachera.edu.vn/dich-vu-quang-cao-tiktok-trung-tam-ngoai-ngu/
+      \endverb
+      \verb{url}
+      \verb https://teachera.edu.vn/dich-vu-quang-cao-tiktok-trung-tam-ngoai-ngu/
+      \endverb
+    \endentry
+    \entry{web-014}{online}{}
+      \name{author}{1}{}{%
+        {{hash=8ff6cc3b800beeb174079a4d6924f3f8}{%
+           family={{TopCV}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{fullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{bibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorbibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authornamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorfullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \field{extraname}{1}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{CTV Giáo viên Livestream dạy tiếng Anh -- Casalink}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.topcv.vn/viec-lam/cong-tac-vien-giao-vien-livestream-day-tieng-anh/2153769.html
+      \endverb
+      \verb{url}
+      \verb https://www.topcv.vn/viec-lam/cong-tac-vien-giao-vien-livestream-day-tieng-anh/2153769.html
+      \endverb
+    \endentry
+    \entry{web-046}{online}{}
+      \name{author}{1}{}{%
+        {{hash=8ff6cc3b800beeb174079a4d6924f3f8}{%
+           family={{TopCV}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{fullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{bibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorbibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authornamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorfullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \field{extraname}{2}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Tuyển dụng 413 việc làm Vận hành Livestream [Update 15/07/2026] -- TopCV}
+      \field{urlday}{15}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.topcv.vn/tim-viec-lam-van-hanh-livestream-cr1cb8cl618
+      \endverb
+      \verb{url}
+      \verb https://www.topcv.vn/tim-viec-lam-van-hanh-livestream-cr1cb8cl618
+      \endverb
+    \endentry
+    \entry{web-047}{online}{}
+      \name{author}{1}{}{%
+        {{hash=8ff6cc3b800beeb174079a4d6924f3f8}{%
+           family={{TopCV}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{fullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{bibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorbibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authornamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorfullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \field{extraname}{3}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Tuyển Nhân Viên Tư Vấn Giáo Dục làm việc tại TRUNG TÂM ANH NGỮ EASY EDU}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.topcv.vn/viec-lam/nhan-vien-tu-van-giao-duc/1562009.html
+      \endverb
+      \verb{url}
+      \verb https://www.topcv.vn/viec-lam/nhan-vien-tu-van-giao-duc/1562009.html
+      \endverb
+    \endentry
+    \entry{web-015}{online}{}
+      \name{author}{1}{}{%
+        {{hash=8ff6cc3b800beeb174079a4d6924f3f8}{%
+           family={{TopCV}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{fullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{bibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorbibnamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authornamehash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \strng{authorfullhash}{8ff6cc3b800beeb174079a4d6924f3f8}
+      \field{extraname}{4}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Việc làm Livestream TikTok}
+      \field{urlday}{15}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.topcv.vn/tim-viec-lam-livestream-tiktok
+      \endverb
+      \verb{url}
+      \verb https://www.topcv.vn/tim-viec-lam-livestream-tiktok
+      \endverb
+    \endentry
+    \entry{web-044}{online}{}
+      \name{author}{1}{}{%
+        {{hash=5e2b7e95325ce7028484fb00a629f087}{%
+           family={{Trung tâm Ngoại ngữ ECE}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{5e2b7e95325ce7028484fb00a629f087}
+      \strng{fullhash}{5e2b7e95325ce7028484fb00a629f087}
+      \strng{bibnamehash}{5e2b7e95325ce7028484fb00a629f087}
+      \strng{authorbibnamehash}{5e2b7e95325ce7028484fb00a629f087}
+      \strng{authornamehash}{5e2b7e95325ce7028484fb00a629f087}
+      \strng{authorfullhash}{5e2b7e95325ce7028484fb00a629f087}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Khoá học IELTS cơ bản, học phí từ 5.920.000 -- Trung tâm Ngoại ngữ ECE}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ece.edu.vn/1-khoa-hoc-ielts-bao-nhieu-tien/
+      \endverb
+      \verb{url}
+      \verb https://ece.edu.vn/1-khoa-hoc-ielts-bao-nhieu-tien/
+      \endverb
+    \endentry
+    \entry{web-017}{online}{}
+      \name{author}{1}{}{%
+        {{hash=3833d4a2fb73ad566536d3cd61a33884}{%
+           family={{Trường Đại học Sư phạm Hà Nội 2}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{3833d4a2fb73ad566536d3cd61a33884}
+      \strng{fullhash}{3833d4a2fb73ad566536d3cd61a33884}
+      \strng{bibnamehash}{3833d4a2fb73ad566536d3cd61a33884}
+      \strng{authorbibnamehash}{3833d4a2fb73ad566536d3cd61a33884}
+      \strng{authornamehash}{3833d4a2fb73ad566536d3cd61a33884}
+      \strng{authorfullhash}{3833d4a2fb73ad566536d3cd61a33884}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Livestream tư vấn tuyển sinh đại học năm 2026}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://english.hpu2.edu.vn/livestream-tu-van-tuyen-sinh-dai-hoc-nam-2026.html
+      \endverb
+      \verb{url}
+      \verb https://english.hpu2.edu.vn/livestream-tu-van-tuyen-sinh-dai-hoc-nam-2026.html
+      \endverb
+    \endentry
+    \entry{web-042}{online}{}
+      \name{author}{1}{}{%
+        {{hash=0a786140c5e19119d8bb4ade541ea3c8}{%
+           family={{Tuổi Trẻ}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{fullhash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{bibnamehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{authorbibnamehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{authornamehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{authorfullhash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \field{extraname}{1}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Chi chục triệu học livestream bán hàng -- Báo Tuổi Trẻ}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tuoitre.vn/nld/chi-chuc-trieu-hoc-livestream-ban-hang-196231203114313834.htm
+      \endverb
+      \verb{url}
+      \verb https://tuoitre.vn/nld/chi-chuc-trieu-hoc-livestream-ban-hang-196231203114313834.htm
+      \endverb
+    \endentry
+    \entry{web-016}{online}{}
+      \name{author}{1}{}{%
+        {{hash=0a786140c5e19119d8bb4ade541ea3c8}{%
+           family={{Tuổi Trẻ}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{fullhash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{bibnamehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{authorbibnamehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{authornamehash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \strng{authorfullhash}{0a786140c5e19119d8bb4ade541ea3c8}
+      \field{extraname}{2}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Gần 2.000 trung tâm ngoại ngữ, tin học được cấp phép}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tuoitre.vn/plo/gan-2000-trung-tam-ngoai-ngu-tin-hoc-duoc-cap-phep-mot-so-noi-quang-cao-sai-su-that-post872241.html
+      \endverb
+      \verb{url}
+      \verb https://tuoitre.vn/plo/gan-2000-trung-tam-ngoai-ngu-tin-hoc-duoc-cap-phep-mot-so-noi-quang-cao-sai-su-that-post872241.html
+      \endverb
+    \endentry
+    \entry{web-041}{online}{}
+      \name{author}{1}{}{%
+        {{hash=f00bfbbd9afbe10884cd8e5469aaadf3}{%
+           family={{UEH Youth}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{f00bfbbd9afbe10884cd8e5469aaadf3}
+      \strng{fullhash}{f00bfbbd9afbe10884cd8e5469aaadf3}
+      \strng{bibnamehash}{f00bfbbd9afbe10884cd8e5469aaadf3}
+      \strng{authorbibnamehash}{f00bfbbd9afbe10884cd8e5469aaadf3}
+      \strng{authornamehash}{f00bfbbd9afbe10884cd8e5469aaadf3}
+      \strng{authorfullhash}{f00bfbbd9afbe10884cd8e5469aaadf3}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{CÔNG TY TRÁCH NHIỆM HỮU HẠN TRUNG TÂM NGOẠI NGỮ AMA VŨNG TÀU tuyển dụng Trưởng phòng Tư vấn tuyển sinh -- UEH Youth}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://youth.ueh.edu.vn/ho-tro-sinh-vien-2/cong-ty-trach-nhiem-huu-han-trung-tam-ngoai-ngu-ama-vung-tau-tuyen-dung-truong-phong-tu-van-tuyen-sinh/
+      \endverb
+      \verb{url}
+      \verb https://youth.ueh.edu.vn/ho-tro-sinh-vien-2/cong-ty-trach-nhiem-huu-han-trung-tam-ngoai-ngu-ama-vung-tau-tuyen-dung-truong-phong-tu-van-tuyen-sinh/
+      \endverb
+    \endentry
+    \entry{web-008}{online}{}
+      \name{author}{1}{}{%
+        {{hash=dc173d57136dbe619cbccee88ee6421c}{%
+           family={{Vercel}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{fullhash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{bibnamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorbibnamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authornamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorfullhash}{dc173d57136dbe619cbccee88ee6421c}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Vercel Pricing -- Gói Hobby}
+      \field{urlday}{20}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vercel.com/pricing
+      \endverb
+      \verb{url}
+      \verb https://vercel.com/pricing
+      \endverb
+    \endentry
+    \entry{web-037}{online}{}
+      \name{author}{1}{}{%
+        {{hash=cdfce8843fdfc754eb9759f509912233}{%
+           family={{Việc Ơi}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{cdfce8843fdfc754eb9759f509912233}
+      \strng{fullhash}{cdfce8843fdfc754eb9759f509912233}
+      \strng{bibnamehash}{cdfce8843fdfc754eb9759f509912233}
+      \strng{authorbibnamehash}{cdfce8843fdfc754eb9759f509912233}
+      \strng{authornamehash}{cdfce8843fdfc754eb9759f509912233}
+      \strng{authorfullhash}{cdfce8843fdfc754eb9759f509912233}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Tuyển dụng NHÂN VIÊN TƯ VẤN TUYỂN SINH TRUNG TÂM TIẾNG ANH tại Hà Nội}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://viecoi.vn/viec-lam/nhan-vien-tu-van-tuyen-sinh-trung-tam-tieng-anh-45976.html
+      \endverb
+      \verb{url}
+      \verb https://viecoi.vn/viec-lam/nhan-vien-tu-van-tuyen-sinh-trung-tam-tieng-anh-45976.html
+      \endverb
+    \endentry
+    \entry{web-032}{online}{}
+      \name{author}{1}{}{%
+        {{hash=fde54f191f18883da1bcb7d534df3e8c}{%
+           family={{VnEconomy}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{fde54f191f18883da1bcb7d534df3e8c}
+      \strng{fullhash}{fde54f191f18883da1bcb7d534df3e8c}
+      \strng{bibnamehash}{fde54f191f18883da1bcb7d534df3e8c}
+      \strng{authorbibnamehash}{fde54f191f18883da1bcb7d534df3e8c}
+      \strng{authornamehash}{fde54f191f18883da1bcb7d534df3e8c}
+      \strng{authorfullhash}{fde54f191f18883da1bcb7d534df3e8c}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Việt Nam nằm trong top 10 thị trường EdTech thế giới, top 3 thị trường Đông Nam Á}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vneconomy.vn/techconnect/viet-nam-nam-trong-top-10-thi-truong-edtech-the-gioi-top-3-thi-truong-dong-nam-a.htm
+      \endverb
+      \verb{url}
+      \verb https://vneconomy.vn/techconnect/viet-nam-nam-trong-top-10-thi-truong-edtech-the-gioi-top-3-thi-truong-dong-nam-a.htm
+      \endverb
+    \endentry
+    \entry{web-012}{online}{}
+      \name{author}{1}{}{%
+        {{hash=e395935fa39597e3997b916a295f23e4}{%
+           family={{VTV}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{fullhash}{e395935fa39597e3997b916a295f23e4}
+      \strng{bibnamehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{authorbibnamehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{authornamehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{authorfullhash}{e395935fa39597e3997b916a295f23e4}
+      \field{extraname}{1}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Công nghệ giáo dục chuyển động thực tiễn tại Việt Nam}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vtv.vn/cong-nghe-giao-duc-chuyen-dong-thuc-tien-tai-viet-nam-100251126151950065.htm
+      \endverb
+      \verb{url}
+      \verb https://vtv.vn/cong-nghe-giao-duc-chuyen-dong-thuc-tien-tai-viet-nam-100251126151950065.htm
+      \endverb
+    \endentry
+    \entry{web-013}{online}{}
+      \name{author}{1}{}{%
+        {{hash=e395935fa39597e3997b916a295f23e4}{%
+           family={{VTV}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{fullhash}{e395935fa39597e3997b916a295f23e4}
+      \strng{bibnamehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{authorbibnamehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{authornamehash}{e395935fa39597e3997b916a295f23e4}
+      \strng{authorfullhash}{e395935fa39597e3997b916a295f23e4}
+      \field{extraname}{2}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Việt Nam nằm trong top 10 thị trường EdTech thế giới}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vtv.vn/viet-nam-nam-trong-top-10-thi-truong-edtech-the-gioi-100250818170306599.htm
+      \endverb
+      \verb{url}
+      \verb https://vtv.vn/viet-nam-nam-trong-top-10-thi-truong-edtech-the-gioi-100250818170306599.htm
+      \endverb
+    \endentry
+    \entry{web-038}{online}{}
+      \name{author}{1}{}{%
+        {{hash=45b281dcb0770354c1e54ae86b387b45}{%
+           family={{WISE English}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{45b281dcb0770354c1e54ae86b387b45}
+      \strng{fullhash}{45b281dcb0770354c1e54ae86b387b45}
+      \strng{bibnamehash}{45b281dcb0770354c1e54ae86b387b45}
+      \strng{authorbibnamehash}{45b281dcb0770354c1e54ae86b387b45}
+      \strng{authornamehash}{45b281dcb0770354c1e54ae86b387b45}
+      \strng{authorfullhash}{45b281dcb0770354c1e54ae86b387b45}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{[Mới Nhất] TOP 10 TRUNG TÂM TIẾNG ANH CHO NGƯỜI ĐI LÀM TẠI ĐÀ NẴNG}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://wiseenglish.edu.vn/trung-tam-tieng-anh-cho-nguoi-di-lam
+      \endverb
+      \verb{url}
+      \verb https://wiseenglish.edu.vn/trung-tam-tieng-anh-cho-nguoi-di-lam
+      \endverb
+    \endentry
+    \entry{web-018}{online}{}
+      \name{author}{1}{}{%
+        {{hash=f64d5263e3d6f84edb5ccd04ade84477}{%
+           family={{YBOX}},
+           familyi={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{f64d5263e3d6f84edb5ccd04ade84477}
+      \strng{fullhash}{f64d5263e3d6f84edb5ccd04ade84477}
+      \strng{bibnamehash}{f64d5263e3d6f84edb5ccd04ade84477}
+      \strng{authorbibnamehash}{f64d5263e3d6f84edb5ccd04ade84477}
+      \strng{authornamehash}{f64d5263e3d6f84edb5ccd04ade84477}
+      \strng{authorfullhash}{f64d5263e3d6f84edb5ccd04ade84477}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{IGEMS tuyển Thực tập sinh dạy tiếng Anh -- Livestream}
+      \field{urlday}{16}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ybox.vn/tuyen-dung/online-trung-tam-tieng-anh-igems-tuyen-dung-thuc-tap-sinh-day-tieng-anh-full-time-2025-67dd13aff49350455812bb8e
+      \endverb
+      \verb{url}
+      \verb https://ybox.vn/tuyen-dung/online-trung-tam-tieng-anh-igems-tuyen-dung-thuc-tap-sinh-day-tieng-anh-full-time-2025-67dd13aff49350455812bb8e
+      \endverb
+    \endentry
+    \entry{web-010}{online}{}
+      \name{author}{1}{}{%
+        {{hash=6181c95e83bc42740afd777846877faa}{%
+           family={{Zalo Business Solutions}},
+           familyi={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{6181c95e83bc42740afd777846877faa}
+      \strng{fullhash}{6181c95e83bc42740afd777846877faa}
+      \strng{bibnamehash}{6181c95e83bc42740afd777846877faa}
+      \strng{authorbibnamehash}{6181c95e83bc42740afd777846877faa}
+      \strng{authornamehash}{6181c95e83bc42740afd777846877faa}
+      \strng{authorfullhash}{6181c95e83bc42740afd777846877faa}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Bảng giá Zalo OA và ZNS}
+      \field{urlday}{20}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://zalo.solutions/oa/pricing
+      \endverb
+      \verb{url}
+      \verb https://zalo.solutions/oa/pricing
+      \endverb
+    \endentry
+    \entry{web-011}{online}{}
+      \name{author}{1}{}{%
+        {{hash=4252b72e6ebcd4d4b4c2e46a786f03d2}{%
+           family={{Zoom}},
+           familyi={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{4252b72e6ebcd4d4b4c2e46a786f03d2}
+      \strng{fullhash}{4252b72e6ebcd4d4b4c2e46a786f03d2}
+      \strng{bibnamehash}{4252b72e6ebcd4d4b4c2e46a786f03d2}
+      \strng{authorbibnamehash}{4252b72e6ebcd4d4b4c2e46a786f03d2}
+      \strng{authornamehash}{4252b72e6ebcd4d4b4c2e46a786f03d2}
+      \strng{authorfullhash}{4252b72e6ebcd4d4b4c2e46a786f03d2}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Zoom Workplace Pricing}
+      \field{urlday}{20}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://zoom.us/pricing
+      \endverb
+      \verb{url}
+      \verb https://zoom.us/pricing
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

@@ -1,0 +1,72 @@
+\section{Danh sách thành viên và vai trò cụ thể trong dự án}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\membercell}[2]{\begin{minipage}[t]{\linewidth}\raggedright\textbf{#1}\\{\footnotesize\color{textMuted}#2}\end{minipage}}
+\newcommand{\rolecell}[5]{\begin{minipage}[t]{\linewidth}\raggedright\textbf{#1:}
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt,parsep=0pt]
+    \item #2
+    \item #3
+    \item #4
+    \item #5
+\end{itemize}
+\end{minipage}}
+
+\rowcolors{3}{paperBg}{white}
+\begin{longtable}{@{}L{0.27\linewidth}L{0.68\linewidth}@{}}
+\caption{Danh sách thành viên và vai trò cụ thể trong dự án}
+\label{tab:danh-sach-thanh-vien-vai-tro}\\
+\toprule
+\rowcolor{softBlue}
+\textbf{Tên} & \textbf{Vai trò cụ thể trong dự án} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{softBlue}
+\textbf{Tên} & \textbf{Vai trò cụ thể trong dự án} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\membercell{Nguyễn Anh Thư}{23127266}
+& \rolecell{CEO/Project Lead}
+{Giữ định vị dự án bám vào mô hình service-enabled software cho tuyển sinh giáo dục.}
+{Điều phối Business Plan, phân chia nhiệm vụ, theo dõi tiến độ và kiểm soát chất lượng.}
+{Rà logic giữa sản phẩm, khách hàng mục tiêu, quy trình vận hành, tài chính và gọi vốn.}
+{Chuẩn bị pitch, quản lý phạm vi pilot và quyết định điều chỉnh khi giả định chưa được kiểm chứng.} \\
+
+\membercell{Lê Nguyên Nhật}{23127239}
+& \rolecell{CTO/Product Lead}
+{Nghiên cứu quy trình livestream tuyển sinh, luồng FAQ, dữ liệu khóa học và điểm nghẽn trong ghi nhận/chuyển lead.}
+{Thiết kế AI Lead Assistant, kịch bản tương tác, guardrails và lộ trình tính năng MVP.}
+{Đề xuất kiến trúc hệ thống, pipeline video AI, xử lý dữ liệu và dashboard quản lý tập trung.}
+{Đánh giá độ chính xác theo dữ liệu đã duyệt, tốc độ phản hồi và cơ chế chuyển người thật.} \\
+
+\membercell{Trần Minh Quang}{23127464}
+& \rolecell{Marketing Lead}
+{Phỏng vấn giám đốc trung tâm, quản lý marketing và tư vấn tuyển sinh để hiểu vấn đề vận hành thực tế.}
+{Triển khai landing page, video demo và nội dung mô tả quy trình livestream AI theo lịch có hỗ trợ.}
+{Thu hút nhóm khách hàng audit/demo/paid pilot đầu tiên và theo dõi hành vi chuyển đổi.}
+{Tối ưu thông điệp quảng bá cho gói đầu ra, dịch vụ vận hành và lợi ích giảm việc lặp lại.} \\
+
+\membercell{Nguyễn Công Toàn}{23127500}
+& \rolecell{Finance Lead}
+{Ước lượng chi phí cố định và biến đổi: hosting, LLM/API, GPU, lưu trữ media và công cụ vận hành.}
+{Tính chi phí onboarding một trung tâm, tạo/chỉnh sửa video, một giờ-kênh, giám sát thủ công và hỗ trợ khách hàng.}
+{Xây dựng mô hình doanh thu theo gói vận hành, phí khởi tạo, phí video/giờ-kênh và biên lợi nhuận từng gói.}
+{Chuẩn bị ngân sách MVP, nhu cầu vốn và kịch bản tài chính theo năng lực delivery thực tế.} \\
+
+\membercell{Nguyễn Ngọc Cảnh}{23127161}
+& \rolecell{Operations \& Customer Success Lead}
+{Thiết kế checklist onboarding trung tâm, checklist dữ liệu khóa học và quy trình duyệt nội dung.}
+{Xây dựng SOP lên lịch, giám sát phiên, ghi nhận sự cố và báo cáo sau pilot.}
+{Tạo test case học phí, lịch học, đầu vào, ưu đãi và quy tắc chuyển câu hỏi cho người thật.}
+{Theo dõi chất lượng dịch vụ, phản hồi khách hàng, rủi ro vận hành và khả năng mở rộng delivery.} \\
+
+\end{longtable}
+\rowcolors{2}{}{}
+\endgroup

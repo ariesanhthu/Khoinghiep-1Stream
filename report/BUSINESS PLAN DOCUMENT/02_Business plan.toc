@@ -1,0 +1,202 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{Thông tin tài liệu}{i}{chapter*.1}%
+\contentsline {subsection}{Lịch sử chỉnh sửa}{i}{section*.2}%
+\contentsline {chapter}{\numberline {1}Đội ngũ}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Tóm tắt ý tưởng khởi nghiệp}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Danh sách thành viên và vai trò cụ thể trong dự án}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Năng lực, kinh nghiệm, kỹ năng liên quan của từng thành viên}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Lý do đội ngũ phù hợp để triển khai ý tưởng}{3}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Cơ cấu tổ chức rõ ràng và toàn diện}{3}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Văn hóa phối hợp linh hoạt và gắn kết}{4}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Kỷ luật tự giác và cam kết hành động}{4}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Cơ cấu tổ chức nhóm/startup dự kiến}{4}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Các vị trí hoặc năng lực còn thiếu trong đội ngũ}{5}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Kế hoạch bổ sung nhân sự, cố vấn hoặc đối tác}{6}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Sản phẩm}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Mô tả sản phẩm hoặc dịch vụ}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Vấn đề của khách hàng mà sản phẩm giải quyết}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Chân dung khách hàng mục tiêu}{9}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Cách tiếp cận phân khúc và lựa chọn khách hàng mục tiêu}{9}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Phạm vi thị trường mục tiêu}{10}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Tiêu chí nhận diện ICP cốt lõi}{11}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Tiêu chí đánh giá mức độ hấp dẫn kinh tế của phân khúc}{12}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Mô hình chấm điểm và sàng lọc khách hàng}{13}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}Đơn vị ra quyết định mua hàng}{14}{subsection.2.3.6}%
+\contentsline {subsection}{\numberline {2.3.7}Nhu cầu, vấn đề và kết quả khách hàng mong muốn}{15}{subsection.2.3.7}%
+\contentsline {subsection}{\numberline {2.3.8}Mức độ phù hợp giữa ICP và các gói dịch vụ}{16}{subsection.2.3.8}%
+\contentsline {subsection}{\numberline {2.3.9}Tiêu chí loại trừ}{16}{subsection.2.3.9}%
+\contentsline {subsection}{\numberline {2.3.10}Chỉ số kiểm chứng ICP trong giai đoạn pilot}{17}{subsection.2.3.10}%
+\contentsline {section}{\numberline {2.4}Giá trị cốt lõi mà sản phẩm mang lại}{17}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Các tính năng chính của sản phẩm}{18}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Điểm khác biệt so với giải pháp hiện có trên thị trường}{19}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Mô hình hoạt động cơ bản của sản phẩm/dịch vụ}{19}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Phiên bản sản phẩm tối thiểu khả thi, gọi là MVP}{22}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Lộ trình phát triển sản phẩm trong các giai đoạn tiếp theo}{25}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Minh họa giao diện, sơ đồ hoạt động hoặc prototype đơn giản.}{26}{section.2.10}%
+\contentsline {section}{\numberline {2.11}Phân tích đối thủ cạnh tranh}{29}{section.2.11}%
+\contentsline {subsection}{\numberline {2.11.1}Nguyên tắc phân loại đối thủ}{29}{subsection.2.11.1}%
+\contentsline {subsection}{\numberline {2.11.2}Lớp 1: Đối thủ trực tiếp}{30}{subsection.2.11.2}%
+\contentsline {subsubsection}{iLive by SHOPNOW.}{30}{subsubsection*.26}%
+\contentsline {subsubsection}{AnyLive by AnyMind.}{30}{subsubsection*.27}%
+\contentsline {subsection}{\numberline {2.11.3}Lớp 2: Giải pháp thay thế theo từng cấu phần}{31}{subsection.2.11.3}%
+\contentsline {subsubsection}{GoStream -- thay thế khâu phát.}{31}{subsubsection*.29}%
+\contentsline {subsubsection}{Botcake -- thay thế khâu hội thoại và lead.}{31}{subsubsection*.30}%
+\contentsline {subsection}{\numberline {2.11.4}Lớp 3: Giải pháp gián tiếp}{32}{subsection.2.11.4}%
+\contentsline {subsubsection}{Harasocial.}{32}{subsubsection*.31}%
+\contentsline {subsubsection}{Sapo.}{32}{subsubsection*.32}%
+\contentsline {subsection}{\numberline {2.11.5}Kết luận cạnh tranh}{32}{subsection.2.11.5}%
+\contentsline {section}{\numberline {2.12}So sánh sản phẩm với các giải pháp hiện có}{32}{section.2.12}%
+\contentsline {subsection}{\numberline {2.12.1}So sánh nhóm đối thủ trực tiếp}{32}{subsection.2.12.1}%
+\contentsline {subsection}{\numberline {2.12.2}Phân tích giải pháp thay thế theo cấu phần}{33}{subsection.2.12.2}%
+\contentsline {subsection}{\numberline {2.12.3}Phân tích giải pháp gián tiếp}{34}{subsection.2.12.3}%
+\contentsline {subsection}{\numberline {2.12.4}Kết luận phương pháp so sánh}{34}{subsection.2.12.4}%
+\contentsline {section}{\numberline {2.13}Phản hồi ban đầu từ người dùng tiềm năng (Q\&A thể hiện)}{34}{section.2.13}%
+\contentsline {chapter}{\numberline {3}Quảng bá và chiến lược tiếp cận thị trường}{37}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Mục tiêu quảng bá trong giai đoạn đầu}{37}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Ưu tiên trong phễu quảng bá}{38}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Lời kêu gọi hành động chính}{38}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Giới hạn trong hoạt động quảng bá}{39}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Kết quả quảng bá cần đạt được}{39}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Thị trường mục tiêu}{40}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Bối cảnh vĩ mô và kiến trúc phân lớp thị trường chiến lược (TAM -- SAM -- SOM)}{40}{subsection.3.2.1}%
+\contentsline {subsubsection}{Quy mô thị trường nền tảng (TAM -- Total Addressable Market)}{40}{subsubsection*.37}%
+\contentsline {subsubsection}{Phân khúc có thể phục vụ (SAM -- Serviceable Available Market)}{40}{subsubsection*.38}%
+\contentsline {subsubsection}{Mục tiêu thâm nhập ban đầu (SOM -- Mục tiêu thâm nhập năm 2027)}{40}{subsubsection*.39}%
+\contentsline {subsection}{\numberline {3.2.2}Giải mã chân dung và hành vi thị trường tiếp cận thực tế (Phân khúc MVP)}{41}{subsection.3.2.2}%
+\contentsline {subsubsection}{Thị trường mà 1Stream thực sự có thể tiếp cận trong 6--12 tháng đầu là gì?}{41}{subsubsection*.41}%
+\contentsline {subsubsection}{Phạm vi địa lý ban đầu là TP.HCM, toàn quốc hay một khu vực nhỏ hơn?}{41}{subsubsection*.42}%
+\contentsline {subsubsection}{Nhóm trung tâm nào có nhu cầu livestream và tuyển sinh thường xuyên nhất?}{42}{subsubsection*.43}%
+\contentsline {subsubsection}{Họ livestream với tần suất bao nhiêu và áp lực vận hành đằng sau những con số?}{43}{subsubsection*.45}%
+\contentsline {subsubsection}{Khách hàng đang sử dụng những kênh phát sóng nào?}{45}{subsubsection*.47}%
+\contentsline {subsection}{\numberline {3.2.3}Hệ thống hóa bảng cấu trúc thị trường mục tiêu}{45}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Hàm ý quản trị chiến lược marketing và định hướng đóng gói sản phẩm (MVP)}{46}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Kết luận khái quát}{47}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Phân khúc khách hàng ưu tiên}{47}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Bối cảnh ngành giáo dục ngoại ngữ năm 2026}{47}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Ba câu hỏi xác định khách hàng mục tiêu (ICP)}{48}{subsection.3.3.2}%
+\contentsline {subsubsection}{Đặc điểm nào nhận diện khách hàng phù hợp với 1Stream?}{48}{subsubsection*.49}%
+\contentsline {subsubsection}{Những khách hàng nào cần loại khỏi giai đoạn pilot?}{48}{subsubsection*.50}%
+\contentsline {subsubsection}{Vì sao trung tâm luyện thi là nhóm ưu tiên?}{49}{subsubsection*.51}%
+\contentsline {subsection}{\numberline {3.3.3}Khung phân khúc khách hàng giai đoạn Pilot}{49}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Mô hình Hóa Phễu Thị trường Phân cấp (TAM -- SAM -- SOM) và Chiến lược Định vị Không gian Giai đoạn Pilot}{52}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Nghệ thuật Tiếp cận Trinh sát số (Digital Reconnaissance) và Dẫn dắt Go-To-Market (GTM) qua Lăng kính Đánh giá Tiềm năng}{53}{subsection.3.3.5}%
+\contentsline {subsubsection}{Cơ chế ``Săn'' ICP Cốt lõi trên không gian Digital (Digital Footprint Reconnaissance)}{54}{subsubsection*.53}%
+\contentsline {subsubsection}{Khái niệm lại Khung Phân loại Lead: Sự khác biệt giữa MQL và SQL trong Đặc thù ngành EdTech}{55}{subsubsection*.54}%
+\contentsline {subsection}{\numberline {3.3.6}Kiến trúc Hệ thống Chấm điểm Định lượng ICP (Lead Scoring Matrix) Dành cho Giai đoạn Pilot}{56}{subsection.3.3.6}%
+\contentsline {subsubsection}{Thang điểm 100 và tiêu chí đánh giá}{56}{subsubsection*.56}%
+\contentsline {subsubsection}{Ngưỡng phân loại và quy trình chuyển giao}{58}{subsubsection*.57}%
+\contentsline {subsection}{\numberline {3.3.7}Khuyến nghị triển khai}{59}{subsection.3.3.7}%
+\contentsline {section}{\numberline {3.4}Chân dung khách hàng điển hình}{59}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Phần 1: Năm câu hỏi trọng tâm}{60}{subsection.3.4.1}%
+\contentsline {subsubsection}{1. Ai là người duyệt ngân sách?}{60}{subsubsection*.58}%
+\contentsline {subsubsection}{2. Ai là người sử dụng trực tiếp sản phẩm?}{61}{subsubsection*.60}%
+\contentsline {subsubsection}{3. Ai cung cấp dữ liệu khóa học cho hệ thống?}{61}{subsubsection*.61}%
+\contentsline {subsubsection}{4. Khách hàng cần có bao nhiêu nhân sự marketing, livestream và tư vấn?}{61}{subsubsection*.62}%
+\contentsline {subsubsection}{5. Nội dung nào thường xuyên bị lặp lại trong các phiên tiếp thị?}{63}{subsubsection*.64}%
+\contentsline {subsection}{\numberline {3.4.2}Chân dung Người MUA HÀNG (Buying Persona)}{64}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Phần 2: Chân dung Người DÙNG TRỰC TIẾP (User Persona)}{66}{subsection.3.4.3}%
+\contentsline {subsubsection}{Persona 2.1: Trưởng phòng Marketing (Người bảo trợ nội bộ -- Internal Sponsor)}{66}{subsubsection*.66}%
+\contentsline {subsubsection}{Persona 2.2: Nhân viên / Quản lý Tư vấn Tuyển sinh (Direct User)}{66}{subsubsection*.67}%
+\contentsline {subsubsection}{Persona 2.3: Nhân viên / Host Vận hành Livestream (Direct User)}{67}{subsubsection*.68}%
+\contentsline {subsubsection}{Persona 2.4: Bộ phận Học vụ / Người Cung cấp dữ liệu (Data Provider)}{67}{subsubsection*.69}%
+\contentsline {subsection}{\numberline {3.4.4}Phần 3: Đơn vị ra quyết định mua (Buying Center)}{68}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Chiến lược thực thi GTM}{70}{subsection.3.4.5}%
+\contentsline {section}{\numberline {3.5}Định vị và thông điệp truyền thông}{70}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Tuyên bố định vị}{71}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Thông điệp truyền thông chính}{71}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Các thông điệp hỗ trợ}{71}{subsection.3.5.3}%
+\contentsline {subsubsection}{Giảm công việc lặp lại}{71}{subsubsection*.70}%
+\contentsline {subsubsection}{Mở rộng thời lượng livestream}{72}{subsubsection*.71}%
+\contentsline {subsubsection}{Chuẩn hóa tư vấn và thu lead}{72}{subsubsection*.72}%
+\contentsline {subsection}{\numberline {3.5.4}Khác biệt so với các giải pháp hiện có}{72}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.5}Thông điệp theo từng vai trò trong đơn vị mua}{72}{subsection.3.5.5}%
+\contentsline {subsection}{\numberline {3.5.6}Phân biệt lời hứa, cơ chế tạo giá trị, bằng chứng và giả định}{73}{subsection.3.5.6}%
+\contentsline {subsection}{\numberline {3.5.7}Bằng chứng hỗ trợ thông điệp}{73}{subsection.3.5.7}%
+\contentsline {subsection}{\numberline {3.5.8}Các giả định cần kiểm chứng qua pilot}{76}{subsection.3.5.8}%
+\contentsline {section}{\numberline {3.6}Chiến lược lựa chọn kênh quảng bá}{76}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Ma trận đánh giá kênh quảng bá}{76}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Lựa chọn kênh chính thức}{78}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Những kênh chưa sử dụng trong giai đoạn MVP}{79}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Vai trò, CTA và chỉ số của từng kênh trong phễu}{79}{subsection.3.6.4}%
+\contentsline {subsection}{\numberline {3.6.5}Kế hoạch thử nghiệm kênh trong 90 ngày}{80}{subsection.3.6.5}%
+\contentsline {section}{\numberline {3.7}Chiến lược thu hút khách hàng đầu tiên}{81}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Nguyên tắc lựa chọn khách hàng đầu tiên}{82}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Nguồn tìm kiếm danh sách khách hàng}{83}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Thứ tự ưu tiên tiếp cận}{84}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}Cách liên hệ khách hàng}{84}{subsection.3.7.4}%
+\contentsline {subsection}{\numberline {3.7.5}Chuỗi tiếp cận khách hàng}{85}{subsection.3.7.5}%
+\contentsline {subsection}{\numberline {3.7.6}Chương trình khách hàng đồng hành ban đầu}{85}{subsection.3.7.6}%
+\contentsline {subsubsection}{Quyền lợi của khách hàng tham gia}{85}{subsubsection*.83}%
+\contentsline {subsubsection}{Cam kết của khách hàng}{86}{subsubsection*.84}%
+\contentsline {subsection}{\numberline {3.7.7}Phạm vi đề nghị pilot}{86}{subsection.3.7.7}%
+\contentsline {subsection}{\numberline {3.7.8}Hình thức ưu đãi và giảm rủi ro}{86}{subsection.3.7.8}%
+\contentsline {subsection}{\numberline {3.7.9}Điều kiện tham gia pilot}{87}{subsection.3.7.9}%
+\contentsline {subsection}{\numberline {3.7.10}Quy trình từ tiếp cận đến pilot}{88}{subsection.3.7.10}%
+\contentsline {subsection}{\numberline {3.7.11}Tiêu chí hoàn tất pilot}{88}{subsection.3.7.11}%
+\contentsline {subsection}{\numberline {3.7.12}Điều kiện chuyển sang trả phí}{89}{subsection.3.7.12}%
+\contentsline {subsection}{\numberline {3.7.13}Các trường hợp chưa chuyển sang trả phí}{89}{subsection.3.7.13}%
+\contentsline {subsection}{\numberline {3.7.14}Chiến lược tạo khách hàng tiếp theo từ khách hàng đầu tiên}{90}{subsection.3.7.14}%
+\contentsline {subsection}{\numberline {3.7.15}Chỉ số đánh giá chiến lược khách hàng đầu tiên}{90}{subsection.3.7.15}%
+\contentsline {subsection}{\numberline {3.7.16}Kết luận}{90}{subsection.3.7.16}%
+\contentsline {section}{\numberline {3.8}Phễu tiếp cận và chuyển đổi khách hàng}{91}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Khung phễu chuyển đổi cần được hệ thống ghi nhận}{91}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Landing page và form chuyển đổi}{92}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Danh sách sự kiện tracking}{95}{subsection.3.8.3}%
+\contentsline {subsection}{\numberline {3.8.4}Luồng dữ liệu lead và phân công xử lý}{95}{subsection.3.8.4}%
+\contentsline {subsection}{\numberline {3.8.5}Bảng dữ liệu đo lường cho phễu chuyển đổi}{97}{subsection.3.8.5}%
+\contentsline {section}{\numberline {3.9}Kế hoạch ra mắt sản phẩm}{97}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}Định vị sản phẩm tại thời điểm ra mắt và Quy trình hỗ trợ}{98}{subsection.3.9.1}%
+\contentsline {subsection}{\numberline {3.9.2}Danh sách tài sản cần chuẩn bị trước ra mắt}{99}{subsection.3.9.2}%
+\contentsline {subsection}{\numberline {3.9.3}Kế hoạch ra mắt theo 3 giai đoạn}{99}{subsection.3.9.3}%
+\contentsline {subsection}{\numberline {3.9.4}Timeline triển khai chi tiết}{100}{subsection.3.9.4}%
+\contentsline {subsection}{\numberline {3.9.5}Checklist sẵn sàng ra mắt (Launch Readiness Checklist)}{101}{subsection.3.9.5}%
+\contentsline {section}{\numberline {3.10}Hoạt động marketing trong giai đoạn đầu}{101}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Lịch hoạt động marketing giai đoạn đầu}{101}{subsection.3.10.1}%
+\contentsline {subsection}{\numberline {3.10.2}Quy trình vận hành pilot (Mô hình Service-Enabled Software)}{102}{subsection.3.10.2}%
+\contentsline {subsection}{\numberline {3.10.3}Chăm sóc Lead và thu thập phản hồi}{103}{subsection.3.10.3}%
+\contentsline {subsection}{\numberline {3.10.4}Tiêu chí dừng chiến dịch hoặc thay đổi thông điệp (Pivot/Kill Triggers)}{103}{subsection.3.10.4}%
+\contentsline {section}{\numberline {3.11}Ngân sách và nguồn lực quảng bá}{104}{section.3.11}%
+\contentsline {subsection}{\numberline {3.11.1}Phân loại chi phí quảng bá}{104}{subsection.3.11.1}%
+\contentsline {subsection}{\numberline {3.11.2}Bảng ngân sách theo kênh}{105}{subsection.3.11.2}%
+\contentsline {subsection}{\numberline {3.11.3}Ba kịch bản ngân sách}{106}{subsection.3.11.3}%
+\contentsline {subsection}{\numberline {3.11.4}Chi phí có một khách hàng mới (CAC) dự kiến}{107}{subsection.3.11.4}%
+\contentsline {section}{\numberline {3.12}Chỉ số đo lường hiệu quả}{108}{section.3.12}%
+\contentsline {subsection}{\numberline {3.12.1}Phân biệt các trạng thái khách hàng trong phễu}{108}{subsection.3.12.1}%
+\contentsline {subsection}{\numberline {3.12.2}Bảng chỉ số KPI theo nhóm mục tiêu}{108}{subsection.3.12.2}%
+\contentsline {subsection}{\numberline {3.12.3}Công thức phễu cơ bản}{110}{subsection.3.12.3}%
+\contentsline {subsection}{\numberline {3.12.4}Điều kiện tiếp tục hoặc dừng một kênh}{111}{subsection.3.12.4}%
+\contentsline {section}{\numberline {3.13}Rủi ro, giả định và kế hoạch kiểm chứng}{112}{section.3.13}%
+\contentsline {subsection}{\numberline {3.13.1}Phân biệt thông tin đã xác nhận và giả định cần kiểm chứng}{112}{subsection.3.13.1}%
+\contentsline {subsection}{\numberline {3.13.2}Nguyên tắc quản lý rủi ro trong giai đoạn pilot}{113}{subsection.3.13.2}%
+\contentsline {subsection}{\numberline {3.13.3}Phân cấp mức độ sự cố}{113}{subsection.3.13.3}%
+\contentsline {subsection}{\numberline {3.13.4}Quy trình xử lý sự cố}{113}{subsection.3.13.4}%
+\contentsline {subsection}{\numberline {3.13.5}Bảng rủi ro vận hành}{114}{subsection.3.13.5}%
+\contentsline {subsection}{\numberline {3.13.6}Điều kiện dừng hoặc điều chỉnh chiến dịch}{116}{subsection.3.13.6}%
+\contentsline {subsection}{\numberline {3.13.7}Danh sách giả định cần kiểm chứng}{116}{subsection.3.13.7}%
+\contentsline {subsection}{\numberline {3.13.8}Kế hoạch kiểm chứng giả định}{118}{subsection.3.13.8}%
+\contentsline {subsection}{\numberline {3.13.9}Cơ chế ghi nhận kết quả kiểm chứng}{120}{subsection.3.13.9}%
+\contentsline {subsection}{\numberline {3.13.10}Kiểm tra tính nhất quán với Chương Sản phẩm}{121}{subsection.3.13.10}%
+\contentsline {subsection}{\numberline {3.13.11}Điều kiện mở rộng sau pilot}{121}{subsection.3.13.11}%
+\contentsline {subsection}{\numberline {3.13.12}Kết luận}{122}{subsection.3.13.12}%
+\contentsline {chapter}{\numberline {4}Tài chính và Gọi vốn}{123}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Cơ sở lập kế hoạch tài chính}{123}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Mô hình doanh thu}{124}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Gói dịch vụ và định giá}{125}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Kế hoạch tăng trưởng khách hàng}{127}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Các nguồn doanh thu dự kiến}{128}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Các nhóm chi phí chính}{129}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Chi phí biến đổi và kinh tế đơn vị}{129}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Chi phí cố định}{130}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}Dự kiến doanh thu và chi phí giai đoạn đầu}{131}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Dự kiến doanh thu và chi phí theo tháng, quý}{132}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Dòng tiền và nhu cầu gọi vốn}{133}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Mục đích và kế hoạch sử dụng vốn}{134}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Các cột mốc phát triển sau khi nhận vốn}{136}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Điểm hòa vốn}{137}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Nguyên tắc gọi vốn và quản trị sau đầu tư}{138}{section.4.13}%
+\contentsline {section}{\numberline {4.14}Giá trị đề xuất cho nhà đầu tư}{140}{section.4.14}%
+\contentsline {section}{\numberline {4.15}Rủi ro chính và phương án giảm thiểu}{141}{section.4.15}%
+\contentsline {chapter}{\numberline {A}Nguồn dữ liệu và vị trí kiểm chứng}{144}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Bản đồ đối chiếu với bảng tính tài chính}{144}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Ảnh kiểm chứng từ Google Sheet}{145}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Quy ước nguồn}{146}{section.A.3}%

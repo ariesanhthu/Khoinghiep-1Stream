@@ -1,0 +1,28 @@
+\section{Mô hình doanh thu}
+
+1Stream áp dụng mô hình \textbf{Service-Enabled Software}: khách hàng trả phí định kỳ để sử dụng nền tảng, đồng thời nhận hỗ trợ onboarding, chuẩn hóa dữ liệu và vận hành trong giai đoạn đầu. Cấu trúc này phù hợp với MVP vì chất lượng dữ liệu khóa học, kịch bản và quy tắc phản hồi cần được kiểm soát trước khi mở rộng tự phục vụ.
+
+\begin{table}[H]
+\centering
+\caption{Cấu trúc mô hình doanh thu của 1Stream}
+\begin{tabularx}{\textwidth}{L{3.3cm}L{3.7cm}Y}
+\toprule
+\TableHeader Lớp doanh thu & \color{white}\sffamily\bfseries Cơ chế tính phí & \color{white}\sffamily\bfseries Giá trị cung cấp \\
+\midrule
+Thuê bao AI Lead Assistant & Phí tháng theo số kênh và hạn mức phản hồi AI & Trả lời FAQ đã duyệt, phân loại hội thoại, ghi nhận và chuyển lead cho tư vấn viên. \\
+Thuê bao Livestream & Phí tháng theo số kênh, giờ-kênh, video AI và hạn mức phản hồi & Tạo video, lên lịch, vận hành phiên, giám sát, hỗ trợ phản hồi và báo cáo sau phiên. \\
+Vượt hạn mức & Tính theo video, giờ-kênh hoặc gói 1.000 lượt phản hồi & Cho phép khách hàng mở rộng mức sử dụng mà không cần đổi gói ngay. \\
+Phí khởi tạo & Phí một lần cho khách hàng mới & Chuẩn hóa dữ liệu, thiết lập Knowledge Base, cấu hình FAQ và kiểm thử luồng đầu tiên. \\
+Gói doanh nghiệp & Báo giá theo phạm vi sau giai đoạn chuẩn hóa & Dành cho chuỗi nhiều chi nhánh hoặc yêu cầu tích hợp sâu; chưa đưa vào dự phóng cơ sở. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\SheetRef{Giả định}{mục B và I; Doanh thu \& Chi phí, dòng 5--13}
+
+\begin{infobox}[Logic tạo doanh thu]
+\textbf{Doanh thu thuê bao} = khách hàng bình quân từng gói $\times$ giá tháng $\times$ 12.\\
+\textbf{Doanh thu vượt hạn mức} = 5\% doanh thu thuê bao.\\
+\textbf{Phí khởi tạo} = khách hàng mới $\times$ 1,5 triệu VNĐ; miễn cho khách pilot trong năm 2027.
+\end{infobox}
+
+Doanh thu được thiết kế theo hướng định kỳ, nhưng vẫn giữ phần doanh thu theo mức sử dụng để phản ánh đúng chi phí video và giờ-kênh. Cấu trúc này giúp 1Stream bảo vệ biên lợi nhuận, đồng thời cho khách hàng bắt đầu ở phạm vi nhỏ trước khi nâng gói.

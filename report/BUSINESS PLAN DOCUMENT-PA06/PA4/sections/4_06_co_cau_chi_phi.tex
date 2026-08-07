@@ -1,0 +1,69 @@
+\section{Các nhóm chi phí chính}
+
+Chi phí của 1Stream được chia thành chi phí biến đổi theo mức sử dụng, chi phí triển khai/vận hành khách hàng và chi phí cố định để duy trì tổ chức. Việc tách các nhóm này giúp theo dõi biên lợi nhuận gộp, xác định điểm hòa vốn và kiểm soát thời điểm tăng nhân sự trong mô hình phần mềm có dịch vụ vận hành kèm theo.
+
+\subsection{Chi phí biến đổi và kinh tế đơn vị}
+
+\begin{table}[H]
+\centering
+\caption{Chi phí đơn vị cốt lõi}
+\begin{tabularx}{\textwidth}{L{5.0cm}L{3.4cm}Y}
+\toprule
+\TableHeader Đơn vị chi phí & \color{white}\sffamily\bfseries Chi phí kế hoạch & \color{white}\sffamily\bfseries Thành phần chính \\
+\midrule
+Một lượt phản hồi AI & 4,60 VNĐ & Token input/output, buffer retry và tool-call. \\
+Một video livestream AI & 154.848 VNĐ & TTS, dựng avatar, biên tập và duyệt nội dung. \\
+Một giờ-kênh livestream & 34.269 VNĐ & Hạ tầng kỹ thuật, băng thông và thời gian giám sát phiên. \\
+Triển khai một khách hàng mới & 840.000 VNĐ & Chuẩn hóa dữ liệu, Knowledge Base, video đầu tiên và kiểm thử. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\SheetRef{Giả định}{mục E-a, E-b và E-c}
+
+Đơn giá phản hồi AI được đối chiếu định kỳ với bảng giá API chính thức của
+Google AI và OpenAI \cite{pa4-gemini-pricing,pa4-openai-pricing}; mô hình
+nội bộ bổ sung buffer cho retry và tool-call trước khi tính chi phí đơn vị.
+
+\begin{table}[H]
+\centering
+\caption{Chi phí biến đổi theo gói mỗi tháng}
+\begin{tabularx}{\textwidth}{L{4.0cm}R R R}
+\toprule
+\TableHeader Gói & \color{white}\sffamily\bfseries Giá bán & \color{white}\sffamily\bfseries Chi phí biến đổi & \color{white}\sffamily\bfseries Biên lợi nhuận gộp \\
+\midrule
+Lead Assistant Basic & 399.000 & 18.921 & 95,3\% \\
+Lead Assistant Growth & 799.000 & 40.603 & 94,9\% \\
+Livestream Starter & 3.200.000 & 737.758 & 76,9\% \\
+Livestream Growth & 5.900.000 & 1.409.279 & 76,1\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\SheetRef{Giả định}{mục E-c; So sánh gói dịch vụ, dòng 23--24}
+
+Các tỷ lệ biên gộp trên chỉ phản ánh chi phí biến đổi trực tiếp đã đưa vào mô hình tài chính. Trong thực tế pilot, nhóm phải ghi nhận thêm thời gian chuẩn hóa dữ liệu, cấu hình Knowledge Base, kiểm thử câu trả lời, giám sát phiên và hỗ trợ khách hàng. Nếu thời gian hỗ trợ vượt giả định, biên lợi nhuận thực tế cần được điều chỉnh trước khi mở rộng số khách hàng.
+
+\subsection{Chi phí cố định}
+
+\begin{table}[H]
+\centering
+\caption{Chi phí cố định theo nhóm, đơn vị: triệu VNĐ}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+\TableHeader Hạng mục & \color{white}\sffamily\bfseries 2027 & \color{white}\sffamily\bfseries 2028 & \color{white}\sffamily\bfseries 2029 & \color{white}\sffamily\bfseries 2030 & \color{white}\sffamily\bfseries 2031 & \color{white}\sffamily\bfseries 2032 \\
+\midrule
+Quỹ lương & 111,0 & 212,2 & 337,5 & 485,9 & 645,8 & 817,6 \\
+Quản lý và hành chính & 23,3 & 44,6 & 70,9 & 102,0 & 135,6 & 171,7 \\
+Văn phòng và coworking & 3,3 & 6,4 & 10,1 & 14,6 & 19,4 & 24,5 \\
+Hạ tầng, công cụ và tích hợp & 33,9 & 59,0 & 98,6 & 129,4 & 163,2 & 200,2 \\
+Marketing & 10,0 & 9,6 & 21,6 & 31,5 & 43,2 & 50,0 \\
+Pháp lý, khấu hao và dự phòng & 11,4 & 14,8 & 21,4 & 32,1 & 47,4 & 67,7 \\
+\midrule
+\textbf{Tổng OPEX} & \textbf{192,9} & \textbf{346,5} & \textbf{560,0} & \textbf{795,6} & \textbf{1.054,5} & \textbf{1.331,6} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\SheetRef{Doanh thu \& Chi phí}{A25:G36}
+
+Nhân sự là khoản chi phí lớn nhất trong ba năm đầu, đặc biệt ở các vai trò Operations, Livestream Operations và Customer Success. Kế hoạch tăng người được gắn với số hợp đồng mới, doanh thu và tải hỗ trợ thực tế, nhằm tránh mở rộng đội ngũ trước khi có đủ nhu cầu vận hành. Chi phí hạ tầng được mở theo hệ số quy mô, trong khi chi phí video, giờ-kênh và phần công sức phục vụ khách hàng phải được ghi nhận theo mức sử dụng thực tế.

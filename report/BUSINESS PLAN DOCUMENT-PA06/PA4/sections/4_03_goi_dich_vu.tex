@@ -1,0 +1,48 @@
+\section{Gói dịch vụ và định giá}
+
+Bốn gói dịch vụ được thiết kế theo hai nhu cầu chính: hỗ trợ phản hồi câu hỏi tuyển sinh lặp lại và vận hành livestream có hỗ trợ. Hai gói AI Lead Assistant là cửa vào chi phí thấp; hai gói Livestream là nguồn doanh thu lõi cho ICP đã có tần suất phát định kỳ.
+
+\begin{table}[H]
+\centering
+\caption{Giá, hạn mức và biên lợi nhuận gộp theo gói}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+\TableHeader Gói & \color{white}\sffamily\bfseries Giá/tháng & \color{white}\sffamily\bfseries Kênh & \color{white}\sffamily\bfseries Giờ-kênh & \color{white}\sffamily\bfseries Video AI & \color{white}\sffamily\bfseries AI reply & \color{white}\sffamily\bfseries Biên LN gộp \\
+\midrule
+Lead Assistant Basic & 399.000 & 1 & 0 & 0 & 200 & 95,3\% \\
+Lead Assistant Growth & 799.000 & 3 & 0 & 0 & 1.000 & 94,9\% \\
+Livestream Starter & 3.200.000 & 1 & 16 & 1 & 1.000 & 76,9\% \\
+Livestream Growth & 5.900.000 & 2 & 30 & 2 & 2.500 & 76,1\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\SheetRef{So sánh gói dịch vụ}{A4:E25; giá, hạn mức, tính năng và chi phí biến đổi}
+
+Biên lợi nhuận gộp trong bảng là biên trên chi phí biến đổi trực tiếp như token AI, video, giờ-kênh và phần triển khai đã lượng hóa. Vì 1Stream ở giai đoạn đầu là mô hình phần mềm có dịch vụ vận hành kèm theo, các chi phí thời gian cho onboarding, giám sát phiên, Customer Success và xử lý ngoại lệ phải được theo dõi thêm trong OPEX và báo cáo vận hành, không diễn giải các tỷ lệ trên như biên của một SaaS tự phục vụ hoàn toàn.
+
+\begin{table}[H]
+\centering
+\caption{Dịch vụ cộng thêm và phí một lần}
+\begin{tabularx}{\textwidth}{L{5.2cm}L{3.5cm}Y}
+\toprule
+\TableHeader Hạng mục & \color{white}\sffamily\bfseries Đơn giá & \color{white}\sffamily\bfseries Chính sách áp dụng \\
+\midrule
+Video livestream AI lẻ & 900.000 VNĐ/video & Dùng khi khách vượt số video đi kèm gói. \\
+Giờ-kênh ngoài hạn mức & 250.000 VNĐ/giờ-kênh & Mức giá cao hơn đơn giá quy đổi trong gói để khuyến khích mua thuê bao. \\
+Gói 1.000 lượt phản hồi AI & 300.000 VNĐ/gói & Bổ sung khi lượng bình luận hoặc tin nhắn vượt quota. \\
+Phí khởi tạo và chuẩn hóa dữ liệu & 1.500.000 VNĐ/khách mới & Miễn trong chương trình pilot năm 2027; thu từ 2028. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\SheetRef{Giả định}{mục B, bảng Dịch vụ cộng thêm và phí một lần}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{PA4/assets/sheet_packages.png}
+\caption{Bảng kiểm chứng chi tiết các gói dịch vụ trong mô hình tài chính}
+\end{figure}
+\SheetRef{So sánh gói dịch vụ}{A1:E25}
+
+Giá gói Livestream Starter tương đương 200.000 VNĐ/giờ-kênh và Livestream Growth tương đương khoảng 196.667 VNĐ/giờ-kênh. Mức định giá này thấp hơn giá công bố của gói AI Starter trên iLive và thấp hơn chi phí thuê host theo giờ được công bố trên thị trường \cite{web-ilive-pricing,pa4-sapo-host-pricing}; so sánh được sử dụng để xác định vị trí giá, không thay thế việc kiểm chứng willingness-to-pay trong pilot.

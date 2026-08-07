@@ -1,0 +1,178 @@
+% ============================================================
+% PHẦN 3.11 — NGÂN SÁCH VÀ NGUỒN LỰC QUẢNG BÁ
+% ------------------------------------------------------------
+% Thuộc: PA3-05
+% Người phụ trách chính: Nguyễn Công Toàn – Finance Lead
+% Phối hợp dữ liệu: Lê Nguyên Nhật
+%
+% CÂU HỎI CẦN TRẢ LỜI:
+%   - Tổng ngân sách quảng bá thử nghiệm là bao nhiêu?
+%   - Nhóm có thể chi bao nhiêu tiền để tìm một lead?
+%   - Chi phí nào là chi phí tiền mặt? Chi phí nào là thời gian của thành viên?
+%   - Kênh nào có chi phí cố định? Kênh nào có chi phí theo mỗi lượt tiếp cận/lead?
+%   - Công thức tính CAC là gì?
+%   - Khi chưa có khách hàng trả phí, có thể tính CAC dự kiến như thế nào?
+%
+% OUTPUT BẮT BUỘC:
+%   1. Bảng ngân sách theo kênh:
+%      Kênh | Hoạt động | Chi phí dự kiến | Nhân lực |
+%      Thời gian thực hiện | Kết quả kỳ vọng | Giới hạn chi tiêu
+%
+%   2. Ba kịch bản ngân sách:
+%      - Tối thiểu
+%      - Cơ sở
+%      - Mở rộng
+%
+%   Lưu ý:
+%     CAC = Tổng chi phí bán hàng và quảng bá / Số khách hàng trả phí mới
+%     (Khi chưa có dữ liệu thật → ghi là "mục tiêu thử nghiệm" hoặc "giả định ban đầu")
+%
+% TIÊU CHÍ HOÀN THÀNH:
+%   - Khi chưa có dữ liệu thật, phải ghi là GIẢ ĐỊNH BAN ĐẦU
+%   - Phân biệt lead / lead phù hợp ICP / người đăng ký demo /
+%     người dùng thử / khách hàng trả phí
+% ============================================================
+
+\section{Ngân sách và nguồn lực quảng bá}
+
+% ============================================================
+% GHI CHÚ TRẠNG THÁI (20/07/2026):
+%   Mục 3.6, 3.9, 3.10 ĐÃ chốt. Bảng ngân sách bám 5 kênh chính thức của 3.6,
+%   mốc thời gian theo timeline 3.9, hoạt động theo 3.10; MVP KHÔNG chạy ads.
+%   Đối tác giới thiệu: không phát sinh tiền mặt (quan hệ + tặng template, 3.10).
+%   Còn lại: số giờ và tổng ngân sách là ĐỀ XUẤT của Finance Lead, chờ Thư/nhóm
+%   duyệt. Chi phí API/cloud vận hành pilot là chi phí sản phẩm, theo dõi riêng.
+% ============================================================
+
+Ngân sách quảng bá của 1Stream được lập cho giai đoạn Pilot kéo dài khoảng ba tháng, dưới ràng buộc nguồn lực của một nhóm khởi nghiệp sinh viên: dòng tiền mặt hạn chế và nhân lực kiêm nhiệm. Do đó, nguyên tắc xuyên suốt là ưu tiên các kênh có chi phí tiền mặt thấp và tận dụng chi phí thời gian của thành viên, chỉ chi tiền mặt cho những hạng mục có khả năng đo lường rõ ràng và có thể dừng nhanh khi không hiệu quả. Mục này chỉ bao gồm chi phí quảng bá; chi phí vận hành sản phẩm khi chạy pilot (API mô hình AI, cloud/GPU để sinh video và chạy AI Lead Assistant) được theo dõi riêng như chi phí sản phẩm theo phân công ở mục 3.9.
+
+Bảng ngân sách trong mục này bám theo danh sách kênh đã chốt ở mục 3.6, timeline triển khai ở mục 3.9 và các hoạt động marketing ở mục 3.10. Kế thừa từ 3.6: trong giai đoạn MVP, nhóm \textbf{không chạy quảng cáo trả phí} (Facebook và TikTok chỉ dùng để trình diễn năng lực, không phải kênh chuyển đổi cuối cùng), nên chi phí tiền mặt gần như chỉ đến từ công cụ nền tảng như tên miền, hosting, công cụ email/Zalo và nền tảng tổ chức webinar, và ở mức thấp. Các hoạt động marketing ở 3.10 (bài giới thiệu, video demo, workshop, outreach, chăm sóc lead) đều do nhóm tự thực hiện nên chủ yếu là chi phí thời gian; đối tác giới thiệu dựa trên quan hệ và tặng template miễn phí nên không phát sinh tiền mặt. Các con số tổng ngân sách và số giờ là đề xuất của người phụ trách tài chính, chờ Thư và nhóm duyệt.
+
+\subsection{Phân loại chi phí quảng bá}
+
+Trước khi lập bảng, nhóm phân biệt rõ hai cặp loại chi phí để tránh nhầm lẫn giữa tiền thực chi và công sức bỏ ra, cũng như giữa chi phí không đổi và chi phí tăng theo quy mô. Cách phân loại này quyết định cột ``Chi phí dự kiến'' và ``Giới hạn chi tiêu'' trong bảng ngân sách.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Phân loại chi phí quảng bá áp dụng cho 1Stream}
+    \label{tab:pa3-ns-phanloai}
+    \begin{tabularx}{\linewidth}{@{}L{0.22\linewidth} L{0.34\linewidth} Y@{}}
+        \toprule
+        \rowcolor{softBlue}
+        \textbf{Loại chi phí} & \textbf{Định nghĩa} & \textbf{Ví dụ trong 1Stream} \\ \midrule
+        \textbf{Chi phí tiền mặt} & Khoản tiền thực sự chi ra khỏi ngân sách. & Tên miền và hosting cho landing page, công cụ email/Zalo, nền tảng tổ chức webinar. \\
+        \textbf{Chi phí thời gian} & Thời gian và công sức của thành viên; không xuất tiền mặt nhưng có chi phí cơ hội. & Gọi và nhắn tin tiếp cận trực tiếp, sản xuất video, trực và vận hành phiên livestream. \\
+        \textbf{Chi phí cố định} & Không thay đổi theo số lead hay lượt tiếp cận. & Tên miền, hosting, chi phí thiết lập landing page ban đầu. \\
+        \textbf{Chi phí biến đổi} & Tăng theo mỗi lượt tiếp cận hoặc mỗi lead. & Chi phí tổ chức mỗi buổi workshop. Vì giai đoạn MVP không chạy quảng cáo trả phí (theo 3.6), phần chi phí biến đổi theo lượt gần như bằng 0. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Bảng ngân sách theo kênh}
+
+Bảng dưới đây liệt kê đúng năm kênh chính thức đã chốt ở mục 3.6 (ba kênh chính và hai kênh hỗ trợ) cùng hoạt động, chi phí, nhân lực, thời gian và kết quả kỳ vọng. Cột ``Kết quả kỳ vọng'' liên kết trực tiếp với các KPI ở mục 3.12 để mỗi hoạt động đều gắn với một chỉ số đo được. Các con số tiền mặt và số giờ trong bảng là đề xuất của người phụ trách tài chính, chờ nhóm chốt.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}
+    >{\raggedright\arraybackslash}p{2.2cm}
+    >{\raggedright\arraybackslash}p{2.9cm}
+    >{\raggedright\arraybackslash}p{2.6cm}
+    >{\raggedright\arraybackslash}p{2.2cm}
+    >{\raggedright\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}p{2.5cm}
+    >{\raggedright\arraybackslash}p{1.4cm}@{}}
+\caption{Ngân sách quảng bá theo năm kênh chính thức của mục 3.6 giai đoạn Pilot}
+\label{tab:pa3-ns-kenh}\\
+\toprule
+\rowcolor{softBlue}
+\textbf{Kênh} & \textbf{Hoạt động chính} & \textbf{Chi phí dự kiến} & \textbf{Nhân lực (thời gian)} & \textbf{Thời gian} & \textbf{Kết quả kỳ vọng} & \textbf{Giới hạn chi tiêu} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\footnotesize\itshape (tiếp theo Bảng~\ref{tab:pa3-ns-kenh})}\\
+\toprule
+\rowcolor{softBlue}
+\textbf{Kênh} & \textbf{Hoạt động chính} & \textbf{Chi phí dự kiến} & \textbf{Nhân lực (thời gian)} & \textbf{Thời gian} & \textbf{Kết quả kỳ vọng} & \textbf{Giới hạn chi tiêu} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{@{}r@{}}{\footnotesize\itshape Còn tiếp \dots}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+Tiếp cận trực tiếp / ABM (kênh chính 1) & Lập danh sách 50--80 tài khoản mục tiêu, chấm điểm ICP; gửi tin nhắn/email cá nhân hóa nêu đúng nỗi đau vận hành và mời demo 20--30 phút & Tiền mặt gần bằng 0; chủ yếu là chi phí thời gian & Thư, Quang --- khoảng 3--4 giờ/tuần mỗi người & Lập danh sách ngày 5--10; outreach ngày 16--21 (theo 3.9) & 15--20 lead đạt ngưỡng; tỷ lệ phản hồi 20--30\% (mục 3.12) & 0đ (chỉ chi phí thời gian) \\
+Cộng đồng giáo dục và đối tác giới thiệu (kênh chính 2) & Đăng bài phân tích và checklist trong cộng đồng chủ trung tâm; xây quan hệ với agency, mentor, đơn vị CRM/chatbot để lấy lead giới thiệu & Tiền mặt bằng 0; đối tác giới thiệu dựa trên quan hệ, tặng template miễn phí (theo 3.10) & Quang --- khoảng 2--3 giờ/tuần & Suốt pilot & Số lead đúng ngành và số lead giới thiệu; góp vào chỉ tiêu lead phù hợp ICP (mục 3.12) & 0đ (không chi tiền mặt) \\
+Workshop/\allowbreak webinar kết hợp demo (kênh chính 3) & Tổ chức buổi workshop chuyên đề, demo trên dữ liệu mẫu ngành ngoại ngữ, phần Q\&A và CTA đặt lịch kiểm tra dữ liệu miễn phí & Tiền mặt ước tính: 0đ nếu dùng Google Meet hoặc Zoom bản miễn phí (giới hạn thời lượng); khoảng 350.000đ/tháng nếu dùng Zoom Pro cho buổi dài & Thư, Quang --- khoảng 4--6 giờ/buổi & 1 buổi ngày 15--18 (theo 3.9) & Số người tham dự, tỷ lệ ở lại, số yêu cầu demo/pilot (mục 3.12) & $\leq$ 350.000đ/\allowbreak buổi \\
+Landing page, form và email/Zalo chăm sóc (kênh hỗ trợ 1) & Dựng landing page một lời hứa hẹp kèm video demo, form và lịch đặt demo; email/Zalo nhắc lịch, gửi tài liệu và nuôi dưỡng lead & Tiền mặt ước tính: tên miền .com 249.000đ (năm đầu); hosting 0đ trên nền miễn phí; email và Zalo OA gói cơ bản 0đ --- chi phí cố định thấp & Nhật (dựng trang) khoảng 8--12 giờ ban đầu, Quang (email/Zalo) khoảng 1--2 giờ/tuần & Hoàn thiện ngày 1--7 (theo 3.9); vận hành suốt & Nơi ghi nhận nguồn lead và điểm khởi đầu phễu (mục 3.8); tỷ lệ chuyển đổi của form & $\leq$ 300.000đ (tên miền + hosting) \\
+Facebook/\allowbreak TikTok trình diễn năng lực (kênh hỗ trợ 2) & Đăng video mẫu, tình huống trước--sau khi AI trả lời bình luận và clip từ workshop để làm bằng chứng cho đội sales; \textbf{không chạy quảng cáo trả phí} & Tiền mặt bằng 0 (organic); chủ yếu là chi phí thời gian & Nhật, Quang --- khoảng 2--3 giờ/tuần & Suốt pilot & Số người tiếp cận, lượt tương tác, lượt xem đủ lâu (mục 3.12) & Không chi tiền mặt \\
+\end{longtable}
+\endgroup
+
+{\footnotesize\itshape Năm kênh trên là danh sách chính thức đã chốt ở mục 3.6. Chi phí tiền mặt cho công cụ đã ước tính theo giá thị trường; số giờ nhân lực và hạn mức chi tiêu là đề xuất của người phụ trách tài chính, chờ nhóm chốt. Theo 3.6, giai đoạn MVP không có chi phí quảng cáo trả phí; đối tác giới thiệu (theo 3.10) không phát sinh tiền mặt.}
+
+Cơ sở của các con số tiền mặt nêu trên (giá tham khảo tại thời điểm 20/07/2026):
+
+\begin{itemize}
+    \item Tên miền \texttt{.com}: 249.000đ cho năm đăng ký đầu tiên, 369.000đ mỗi năm gia hạn.\cite{web-007}
+    \item Hosting cho landing page: có thể dùng bản miễn phí như gói Hobby của Vercel hoặc Google Sites.\cite{web-008}
+    \item Công cụ email chăm sóc: Mailchimp bản miễn phí cho tối đa 250 liên hệ; gói trả phí Essentials từ khoảng 13 USD/tháng (xấp xỉ 340.000đ).\cite{web-009}
+    \item Zalo OA (Zalo Official Account --- tài khoản doanh nghiệp trên Zalo để nhắn tin, gửi tài liệu và chăm sóc khách hàng): gói Cơ bản miễn phí, tin tư vấn trong khung 48 giờ miễn phí; tin ZNS ngoài khung tính phí khoảng 200--800đ mỗi tin.\cite{web-010}
+    \item Nền tảng webinar: Google Meet và Zoom có bản miễn phí (giới hạn thời lượng); Zoom Pro khoảng 13,33 USD/tháng (xấp xỉ 350.000đ) khi trả theo năm.\cite{web-011}
+\end{itemize}
+
+Với các mức trên, tổng chi phí tiền mặt cho công cụ nền tảng trong ba tháng dao động từ khoảng \textbf{250.000đ} (chỉ trả tiền tên miền, còn lại dùng bản miễn phí) đến khoảng \textbf{1,5 triệu đồng} (khi dùng thêm Zoom Pro cho nhiều buổi workshop và thuê thiết kế landing page/video), tương ứng ba kịch bản ngân sách ở phần sau. Con số này chưa bao gồm các hoạt động phát sinh chi từ mục 3.10 và chỉ là ước tính của người phụ trách tài chính để nhóm tham khảo khi chốt tổng ngân sách.
+
+\subsection{Ba kịch bản ngân sách}
+
+Nhóm chuẩn bị ba kịch bản để chủ động theo mức nguồn lực thực tế. Cả ba dùng chung năm kênh ở Bảng~\ref{tab:pa3-ns-kenh} và đều \textbf{không chạy quảng cáo trả phí} (theo 3.6); điểm khác nhau nằm ở việc dùng công cụ bản miễn phí hay trả phí và ở tần suất workshop, chứ không phải ở việc bật thêm kênh quảng cáo. Cần lưu ý rằng chi thêm tiền không đồng nghĩa có thêm pilot theo tỷ lệ thuận: ở bán hàng B2B giai đoạn đầu, số pilot bị giới hạn bởi chu kỳ ra quyết định của khách và quỹ thời gian của nhóm, nên các kịch bản chủ yếu khác nhau về tốc độ và độ thuận tiện, không phải về kết quả cuối. Các con số lead và pilot dưới đây lấy theo mốc 90 ngày của 3.6 và mang tính giả định ban đầu; các mức tổng ngân sách tiền mặt là đề xuất của người phụ trách tài chính, chờ nhóm chốt.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Ba kịch bản ngân sách quảng bá giai đoạn Pilot}
+    \label{tab:pa3-ns-kichban}
+    \begin{tabularx}{\linewidth}{@{}L{0.20\linewidth} Y Y Y@{}}
+        \toprule
+        \rowcolor{softBlue}
+        \textbf{Chỉ tiêu} & \textbf{Tối thiểu} & \textbf{Cơ sở} & \textbf{Mở rộng} \\ \midrule
+        \textbf{Tổng ngân sách tiền mặt (3 tháng)} & khoảng 250.000đ & khoảng 600.000đ & khoảng 1.500.000đ \\
+        \textbf{Công cụ sử dụng} & Toàn bộ bản miễn phí, chỉ trả tiền tên miền; workshop dùng Google Meet hoặc Zoom bản free & Trả tên miền và Zoom Pro cho 1 buổi workshop; hosting, email và Zalo vẫn bản miễn phí & Zoom Pro cho 2--3 buổi workshop và thuê thiết kế landing page/video; email và Zalo vẫn dùng bản miễn phí --- vẫn không chạy ads \\
+        \textbf{Số lead đạt ngưỡng (theo 3.6)} & 12--16 & 15--20 & 15--20 \\
+        \textbf{Số pilot kỳ vọng} & 1--2 & 2--3 & 2--3 \\
+        \textbf{Số khách trả phí kỳ vọng} & 0--1 & 1--2 & 1--2 \\
+        \textbf{CAC thử nghiệm dự kiến} & khoảng 250.000đ nếu có 1 khách; không xác định nếu 0 & khoảng 300--600 nghìn/khách & khoảng 0,75--1,5 triệu/khách \\
+        \textbf{Điều kiện áp dụng} & Khi nguồn lực tiền mặt gần như bằng 0, ưu tiên kiểm chứng nhu cầu & Kịch bản mặc định cho giai đoạn Pilot & Khi có thêm ngân sách hoặc kết quả pilot ban đầu đủ tốt để tăng tốc \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Cách tính tổng ngân sách cho ba tháng pilot được diễn giải như sau, để tránh nhầm giữa chi phí trả một lần và chi phí theo tháng:
+
+\begin{itemize}
+    \item \textbf{Tên miền}: trả một lần cho cả năm (khoảng 249.000đ), không nhân theo tháng.
+    \item \textbf{Zoom Pro}: tính theo tháng (khoảng 350.000đ/tháng) và chỉ trả cho tháng có workshop --- kịch bản Cơ sở 1 buổi (1 tháng $\approx$ 350.000đ), kịch bản Mở rộng 2--3 buổi (khoảng 2 tháng $\approx$ 700.000đ).
+    \item \textbf{Email và Zalo}: dùng bản miễn phí ở cả ba kịch bản, vì số liên hệ trong pilot (15--25 lead) nằm dưới hạn mức miễn phí 250 liên hệ của Mailchimp; do đó không phát sinh chi phí theo tháng.
+    \item \textbf{Thiết kế landing page/video} (chỉ ở kịch bản Mở rộng): khoản thuê ngoài trả một lần, ước tính khoảng 0,5 triệu đồng.
+\end{itemize}
+
+Cộng lại: Tối thiểu $\approx$ 250.000đ (chỉ tên miền); Cơ sở $\approx$ 250.000 + 350.000 = 600.000đ; Mở rộng $\approx$ 250.000 + 700.000 + 500.000 = 1.450.000đ, làm tròn khoảng 1,5 triệu đồng.
+
+\subsection{Chi phí có một khách hàng mới (CAC) dự kiến}
+
+CAC được tính theo công thức đã thống nhất ở mục 3.12: tổng chi phí bán hàng và quảng bá chia cho số khách hàng trả phí mới. Ở giai đoạn Pilot, do chưa có khách hàng trả phí thực tế, nhóm chỉ tính \textbf{CAC thử nghiệm} mang tính giả định ban đầu:
+
+\begin{NoteBox}[CAC thử nghiệm giai đoạn Pilot]
+$$\text{CAC thử nghiệm} = \dfrac{\text{Tổng ngân sách tiền mặt của kịch bản}}{\text{Số khách hàng trả phí kỳ vọng}}$$
+\end{NoteBox}
+
+Ví dụ với kịch bản Cơ sở: tổng ngân sách khoảng 600.000đ chia cho 1--2 khách trả phí kỳ vọng, tức CAC thử nghiệm vào khoảng 300.000--600.000đ mỗi khách.
+
+Hai lưu ý khi đọc con số này. Thứ nhất, tử số ở đây chỉ tính \emph{chi phí tiền mặt}; chi phí thời gian của thành viên được ghi nhận riêng ở cột nhân lực của Bảng~\ref{tab:pa3-ns-kenh} chứ không quy đổi thành tiền, nên CAC thực tế (nếu tính cả công sức) sẽ cao hơn. Thứ hai, vì số khách hàng trả phí kỳ vọng rất nhỏ (giả định 0--2 đơn vị trong 90 ngày), CAC thử nghiệm dao động rất mạnh --- thậm chí không xác định nếu chưa có khách trả phí --- nên chỉ dùng làm mốc so sánh thô giữa các kịch bản, không dùng để kết luận về khả năng sinh lời của mô hình.

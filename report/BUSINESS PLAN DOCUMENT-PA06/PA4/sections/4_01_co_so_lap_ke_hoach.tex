@@ -1,0 +1,34 @@
+\section{Cơ sở lập kế hoạch tài chính}
+
+Kế hoạch tài chính của 1Stream được xây dựng cho giai đoạn 2027--2032, bám theo phạm vi sản phẩm MVP, chiến lược tiếp cận khách hàng có chọn lọc và chương trình pilot đã xác định trong Chương 3. Trọng tâm năm đầu là hoàn thiện workflow livestream AI, triển khai pilot có hỗ trợ, đo chất lượng vận hành và chuyển đổi khách hàng đầu tiên sang trả phí.
+
+\begin{keybox}[Nguyên tắc lập kế hoạch]
+\begin{itemize}
+    \item Doanh thu được tính từ số khách hàng bình quân theo từng gói, doanh thu vượt hạn mức và phí khởi tạo.
+    \item Chi phí biến đổi được tính theo mức sử dụng AI, video, giờ-kênh, hỗ trợ và chi phí triển khai khách hàng mới.
+    \item Chi phí cố định gồm nhân sự, quản lý, văn phòng, hạ tầng, marketing, pháp lý, khấu hao và dự phòng vận hành.
+    \item Nhu cầu vốn được xác định từ dòng tiền hoạt động, mức tiền mặt tối thiểu và dự phòng tài chính; không phân bổ vốn theo tỷ lệ định sẵn.
+    \item Mọi thay đổi về giá, churn, cơ cấu gói, nhân sự hoặc chi phí đơn vị phải được cập nhật tại sheet \textbf{Giả định} trước khi chạy lại mô hình.
+\end{itemize}
+\end{keybox}
+
+\begin{table}[H]
+\centering
+\caption{Các giả định quản trị trọng yếu của mô hình}
+\begin{tabularx}{\textwidth}{L{4.0cm}L{3.4cm}Y}
+\toprule
+\TableHeader Nhóm giả định & \color{white}\sffamily\bfseries Giá trị kế hoạch & \color{white}\sffamily\bfseries Vai trò trong mô hình \\
+\midrule
+Giai đoạn dự phóng & 2027--2032 & Theo dõi từ giai đoạn MVP đến khi mô hình đạt quy mô vận hành ổn định. \\
+Lạm phát chi phí & 4\%/năm & Điều chỉnh quỹ lương và một số khoản chi phí vận hành theo thời gian. \\
+Tỷ lệ rời bỏ & 2,5\%/tháng & Xác định khách hàng cuối kỳ và khách hàng bình quân trong năm. \\
+Dự phòng tài chính & 15\% & Bảo đảm vòng gọi vốn đầu tiên có biên an toàn trước biến động tiến độ và doanh thu. \\
+Tiền mặt tối thiểu & 40 triệu VNĐ & Ngưỡng kiểm soát thanh khoản để quyết định thời điểm chuẩn bị vòng vốn tiếp theo. \\
+Thị trường thâm nhập & Trung tâm ngoại ngữ tại TP.HCM & Đồng nhất với ICP, chiến lược pilot và năng lực hỗ trợ trực tiếp trong PA3. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\SheetRef{Giả định}{mục A, C1 và các dòng giả định chung}
+\BPRef{Chương 3, trang 39--41, 84--94 và 119--127}
+
+Mô hình được rà soát theo ba lớp: kiểm tra công thức, đối chiếu số dư dòng tiền và kiểm tra khả năng thực thi theo nguồn lực bán hàng. Các chỉ tiêu doanh thu, EBIT, tiền mặt và điểm hòa vốn được trình bày theo cùng một tập giả định để tránh sai lệch giữa kế hoạch kinh doanh và nhu cầu gọi vốn.
